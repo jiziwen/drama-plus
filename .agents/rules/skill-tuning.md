@@ -22,7 +22,7 @@ description: 当用户要求执行短剧三段式创作（小说转剧本、剧�
    - **01 转剧本新 Skill**：按该 Skill 的戏剧/台词法则改编剧情，但在落盘 `data/agy-studio/<剧名>/epNNN.md` 时外层统一采用小李短剧可分集解析的 `第N集：标题` + `**场次**：N-01` 结构，调用 `pack-stage1` 打包；
    - **02 提资产新 Skill（零代码塞词 · 100% 尊重各 Skill 自身排版）**：
      - **外部/新增资产 Skill**（如韩系灰底八格、小苏记五色色卡或任意第三方资产 Skill）：100% 按该 Skill 自身的拼版构图、底色与光学规则写出完整 `imagePrompt` 落盘至 `assets-raw/batch_NN.json`（仅将包内 `@CHR-` / `<node>` / `{{...}}` 占位符替换为真实设定，并按该场真实日/夜时段匹配光影，不把白昼色温套进夜戏），随后调用公共桥接 `drama-plus-bridge` 的 `pack-stage2` **原样零篡改直通打包**（公共层绝不注入三视图代码模板、绝不硬拼外部画风词、绝不误拦该流派自有方位或月光词汇）；
-     - **仅限选用站内原装 `drama-asset-pack`（标准 0.618 三视图）时**：按其规范写 `visualDescription`，调用其目录内专属脚本 `.agents/skills/02-assets/drama-asset-pack/scripts/compile_and_pack.ts` 完成按类裁剪全局画风、0.618 三视图/入口相对坐标三宫格组装与专属门禁打包；
+     - **仅限选用站内原装 `drama-asset-pack`（标准 0.618 三视图）时**：按其规范写 `visualDescription`，调用其目录内专属脚本 `.agents/skills/02-assets/drama-asset-pack/scripts/compile_and_pack.mjs` 完成按类裁剪全局画风、0.618 三视图/入口相对坐标三宫格组装与专属门禁打包；
    - **03 转分镜新 Skill**：100% 保留该 Skill 自己的分镜提示词写法（七段式、三类分块或任意格式，`pack-stage3` 自动标记 `preservePromptFormat: true` 防止站内篡改排版），**唯一外层对齐动作**是将包内占位符（如 `@CHR-角色` / `<node>` / `参考资产：`）替换为 `pull-project` 拉取的真实项目白名单 `@资产原名` 并填入 `assetNames`，写入 `storyboard-out/episodes/epNNN.json` 后调用 `pack-stage3` 自动做白名单校验与合并打包。
 
 ## 二、对话聊完后自动沉淀写回对应 Skill（与网页面板实时互通）

@@ -2,17 +2,22 @@ import fs from 'node:fs/promises'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { buildDirectoryZipBuffer, extractSkillZipBuffer } from './drama-skill-archive.js'
+import {
+  readSkillSubfileHistoryDetail,
+  resetSkillToBaseline,
+  seedCopiedSkillBaseline,
+  syncAndInspectSkillHistory,
+  undoSkillRecentChanges,
+  type DramaSkillSubfileWithHistory,
+} from './drama-skill-history.js'
 import { pruneDramaSkillSuitesBySkill } from './drama-skill-suites-novels.js'
 import {
   DRAMA_SKILL_STAGES,
   DramaSkillError,
   STAGE_DIR_MAP,
   ensureSkillTuningAndBridgeBinding,
-  hasSkillBackup,
   parseSkillMetadata,
   parseTuningFile,
-  restoreSkillBackup,
-  saveSkillBackup,
   serializeTuningMarkdown,
   slugifySkillId,
   type DramaSkillRule,
@@ -25,9 +30,29 @@ export const DEFAULT_REPO_ROOT = path.resolve(__dirname, '../../..')
 const SKILL_ID_RE = /^[a-z0-9][a-z0-9_-]{0,63}$/u
 const EDITABLE_TEXT_EXT = /\.(?:md|txt|json|ya?ml|py|ts|js|mjs|sh)$/iu
 
+const BUILTIN_SKILL_KEYS = new Set<string>([
+  'novel:novel-to-standard-script',
+  'novel:female-novel-to-script',
+  'novel:anwei-shiqi-drama',
+  'novel:xiaosuji-script',
+  'novel:korean-cinema-script',
+  'assets:drama-asset-pack',
+  'assets:xiaosuji-assets',
+  'assets:korean-cinema-assets',
+  'storyboard:fengzi-storyboard-pack',
+  'storyboard:female-storyboard-pack',
+  'storyboard:xiaosuji-aesthetic-asset-storyboard',
+  'storyboard:short-drama-director-custom',
+])
+
+export function isBuiltinDramaSkill(stage: DramaSkillStage, id: string): boolean {
+  return BUILTIN_SKILL_KEYS.has(`${stage}:${id}`)
+}
+
 export interface DramaSkillCatalogItem {
   id: string
   stage: DramaSkillStage
+  builtin: boolean
   relDir: string
   displayName: string
   summary: string
@@ -35,6 +60,11 @@ export interface DramaSkillCatalogItem {
   activeRuleCount: number
   files: string[]
   hasUndo: boolean
+  hasBaselineDiff: boolean
+  revisionHash: string
+  lastModifiedAt: string | null
+  recentChangedFiles: string[]
+  baselineChangedFiles: string[]
 }
 
 function skillsBaseDir(rootDir = DEFAULT_REPO_ROOT): string {
@@ -56,7 +86,7 @@ function resolveSafeSubfile(skillDir: string, relFile: string): { abs: string; n
   if (!normalized || normalized === '.' || normalized.startsWith('..') || path.posix.isAbsolute(normalized)) {
     throw new DramaSkillError('非法的文件路径', 400)
   }
-  if (normalized === '.backup.json' || !EDITABLE_TEXT_EXT.test(normalized)) {
+  if (normalized === '.backup.json' || normalized === '.history.json' || !EDITABLE_TEXT_EXT.test(normalized)) {
     throw new DramaSkillError('仅支持读写文本或脚本文件（.md / .txt / .json / .py / .ts 等）', 400)
   }
   const abs = path.resolve(skillDir, normalized)
@@ -128,18 +158,24 @@ export async function listDramaSkills(rootDir = DEFAULT_REPO_ROOT): Promise<Dram
       const tuning = parseTuningFile(tuningRaw)
       const rules = tuning.rules
       const files = await listEditableFiles(skillDir)
-      const hasUndo = await hasSkillBackup(skillDir)
+      const history = await syncAndInspectSkillHistory(skillDir, files)
 
       items.push({
         id: entry.name,
         stage,
+        builtin: isBuiltinDramaSkill(stage, entry.name),
         relDir: `.agents/skills/${stageFolder}/${entry.name}`,
         displayName: tuning.title || meta.displayName,
         summary: tuning.summary || meta.summary,
         rules,
         activeRuleCount: rules.filter(r => r.enabled).length,
         files,
-        hasUndo,
+        hasUndo: history.hasUndo,
+        hasBaselineDiff: history.hasBaselineDiff,
+        revisionHash: history.revisionHash,
+        lastModifiedAt: history.lastModifiedAt,
+        recentChangedFiles: history.recentChangedFiles,
+        baselineChangedFiles: history.baselineChangedFiles,
       })
     }
   }
@@ -182,7 +218,7 @@ export async function createBlankOrCopiedDramaSkill(
 
     await fs.cp(srcDir, destDir, {
       recursive: true,
-      filter: src => path.basename(src) !== '.backup.json',
+      filter: src => !['.backup.json', '.history.json'].includes(path.basename(src)),
     })
     const existingTuning = await fs.readFile(path.join(destDir, 'TUNING.md'), 'utf8').catch(() => '')
     const parsedTuning = parseTuningFile(existingTuning)
@@ -191,6 +227,8 @@ export async function createBlankOrCopiedDramaSkill(
       serializeTuningMarkdown(parsedTuning.rules, { title, summary: parsedTuning.summary }),
       'utf8',
     )
+    const [srcFiles, destFiles] = await Promise.all([listEditableFiles(srcDir), listEditableFiles(destDir)])
+    await seedCopiedSkillBaseline(srcDir, destDir, srcFiles, destFiles)
   } else {
     await fs.mkdir(destDir, { recursive: true })
     const initialBody = `# ${title}\n\n## 核心创作规范\n\n请在此编写本流派的专属规则（也可以直接在 Agy 聊天中让我帮你补全或持续追加调优要求）。\n`
@@ -294,7 +332,8 @@ export async function updateDramaSkillRules(
   const exists = await fs.stat(path.join(skillDir, 'SKILL.md')).then(() => true).catch(() => false)
   if (!exists) throw new DramaSkillError('目标 Skill 不存在', 404)
 
-  await saveSkillBackup(skillDir, ['TUNING.md'])
+  const beforeFiles = await listEditableFiles(skillDir)
+  await syncAndInspectSkillHistory(skillDir, beforeFiles)
   const prevRaw = await fs.readFile(path.join(skillDir, 'TUNING.md'), 'utf8').catch(() => '')
   const prevMeta = parseTuningFile(prevRaw)
   await fs.writeFile(
@@ -312,12 +351,13 @@ export async function readDramaSkillSubfile(
   id: string,
   relFile: string,
   rootDir = DEFAULT_REPO_ROOT,
-): Promise<{ path: string; content: string }> {
+): Promise<DramaSkillSubfileWithHistory> {
   const skillDir = resolveSkillDir(stage, id, rootDir)
   const { abs, normalized } = resolveSafeSubfile(skillDir, relFile)
   const content = await fs.readFile(abs, 'utf8').catch(() => null)
   if (content === null) throw new DramaSkillError(`文件不存在：${normalized}`, 404)
-  return { path: normalized, content }
+  const editableFiles = await listEditableFiles(skillDir)
+  return readSkillSubfileHistoryDetail(skillDir, editableFiles, normalized, content)
 }
 
 export async function writeDramaSkillSubfile(
@@ -332,9 +372,11 @@ export async function writeDramaSkillSubfile(
   if (!exists) throw new DramaSkillError('目标 Skill 不存在', 404)
 
   const { abs, normalized } = resolveSafeSubfile(skillDir, relFile)
-  await saveSkillBackup(skillDir, [normalized])
+  const beforeFiles = await listEditableFiles(skillDir)
+  await syncAndInspectSkillHistory(skillDir, beforeFiles)
   await fs.mkdir(path.dirname(abs), { recursive: true })
   await fs.writeFile(abs, content, 'utf8')
+  void normalized
 
   const all = await listDramaSkills(rootDir)
   return all.find(s => s.stage === stage && s.id === id)!
@@ -346,7 +388,24 @@ export async function undoDramaSkillLastChange(
   rootDir = DEFAULT_REPO_ROOT,
 ): Promise<DramaSkillCatalogItem> {
   const skillDir = resolveSkillDir(stage, id, rootDir)
-  await restoreSkillBackup(skillDir)
+  const editableFiles = await listEditableFiles(skillDir)
+  await undoSkillRecentChanges(skillDir, editableFiles)
+  const all = await listDramaSkills(rootDir)
+  const item = all.find(s => s.stage === stage && s.id === id)
+  if (!item) throw new DramaSkillError('Skill 读取失败', 404)
+  return item
+}
+
+export async function resetDramaSkillBaseline(
+  stage: DramaSkillStage,
+  id: string,
+  rootDir = DEFAULT_REPO_ROOT,
+): Promise<DramaSkillCatalogItem> {
+  const skillDir = resolveSkillDir(stage, id, rootDir)
+  const exists = await fs.stat(path.join(skillDir, 'SKILL.md')).then(() => true).catch(() => false)
+  if (!exists) throw new DramaSkillError('目标 Skill 不存在', 404)
+  const editableFiles = await listEditableFiles(skillDir)
+  await resetSkillToBaseline(skillDir, editableFiles)
   const all = await listDramaSkills(rootDir)
   const item = all.find(s => s.stage === stage && s.id === id)
   if (!item) throw new DramaSkillError('Skill 读取失败', 404)
@@ -358,6 +417,9 @@ export async function deleteDramaSkill(
   id: string,
   rootDir = DEFAULT_REPO_ROOT,
 ): Promise<void> {
+  if (isBuiltinDramaSkill(stage, id)) {
+    throw new DramaSkillError('系统内置规则不可删除；如需还原初始内容可使用「恢复为出厂初始原版」', 400)
+  }
   const all = await listDramaSkills(rootDir)
   const sameStage = all.filter(s => s.stage === stage)
   if (!sameStage.some(s => s.id === id)) throw new DramaSkillError('目标 Skill 不存在', 404)

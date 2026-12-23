@@ -1,5 +1,4 @@
 import type { ScriptVideoPromptMode } from '../../../backend/src/services/video-prompt-mode'
-import type { DownmarketDrama, DownmarketDramaListItem, DownmarketDramaProgress, DramaCommand, DramaModelOption } from '../../../backend/src/services/downmarket-drama-types'
 import type { NovelChapter, NovelCommand, NovelPace, NovelProject, NovelProjectSummary } from '../../../backend/src/services/novel-storyboard-types'
 import type { ChatModelOption, ChatModelSelection, ChatSession, ChatSessionSummary } from '../../../backend/src/services/ai-chat-types'
 import type { ProjectModelOption } from '../../../backend/src/services/project-model-options'
@@ -51,24 +50,6 @@ export const api = {
   post: <T = any>(p: string, b?: any) => req<T>('POST', p, b),
   put: <T = any>(p: string, b?: any) => req<T>('PUT', p, b),
   del: <T = any>(p: string) => req<T>('DELETE', p),
-}
-
-export const downmarketDramaAPI = {
-  list: () => api.get<DownmarketDramaListItem[]>('/downmarket-drama'),
-  models: () => api.get<DramaModelOption[]>('/downmarket-drama/models'),
-  get: (id: string) => api.get<DownmarketDrama>('/downmarket-drama/' + encodeURIComponent(id)),
-  delete: (id: string) => api.del<{ id: string }>('/downmarket-drama/' + encodeURIComponent(id)),
-  progress: (id: string, revision: number) =>
-    req<DownmarketDramaProgress>('GET', '/downmarket-drama/' + encodeURIComponent(id) + '/progress?revision=' + revision, undefined, false),
-  create: (title: string) => req<DownmarketDrama>('POST', '/downmarket-drama', { title }, false),
-  importReference: (id: string, revision: number, file: File) => {
-    const form = new FormData()
-    form.set('file', file)
-    form.set('revision', String(revision))
-    return req<DownmarketDrama>('PUT', '/downmarket-drama/' + encodeURIComponent(id) + '/reference', form, false)
-  },
-  command: (id: string, revision: number, command: DramaCommand) =>
-    req<DownmarketDrama>('POST', '/downmarket-drama/' + encodeURIComponent(id) + '/commands', { revision, command }, false),
 }
 
 export const novelStoryboardAPI = {
@@ -278,7 +259,6 @@ export type AdminResourceKind =
   | 'ai_config'
   | 'legacy_drama'
   | 'novel_project'
-  | 'downmarket_drama'
   | 'ai_chat'
   | 'storyboard_template'
   | 'combat_template'

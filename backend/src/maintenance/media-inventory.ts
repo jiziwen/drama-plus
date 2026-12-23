@@ -28,7 +28,7 @@ const mainFields = {
   storyboards: ['composed_image', 'first_frame_image', 'last_frame_image', 'reference_images',
     'video_url', 'subtitle_url', 'composed_video_url'],
   assets: ['url', 'thumbnail_url', 'local_path'], video_merges: ['scenes', 'merged_url'],
-  sys_task: ['params', 'result_url', 'local_path'], downmarket_dramas: ['document'],
+  sys_task: ['params', 'result_url', 'local_path'],
   novel_projects: ['document'], novel_chapters: ['assets', 'storyboard'],
 }
 const workspaceFields = {

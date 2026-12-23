@@ -47,7 +47,6 @@ test('多组用户分组管理与全站全页面 API 严格数据隔离', async 
     { createAssetGalleryRoutes },
     { createUserGroupRoutes },
     { createNovelStoryboardRoutes },
-    { createDownmarketDramaRoutes },
     { createAiChatRoutes },
     { default: tasksRoutes },
     { default: apiCallLogsRoutes },
@@ -60,7 +59,6 @@ test('多组用户分组管理与全站全页面 API 严格数据隔离', async 
     import('../src/routes/asset-gallery.js'),
     import('../src/routes/user-groups.js'),
     import('../src/routes/novel-storyboard.js'),
-    import('../src/routes/downmarket-drama.js'),
     import('../src/routes/ai-chat.js'),
     import('../src/routes/tasks.js'),
     import('../src/routes/apiCallLogs.js'),
@@ -81,7 +79,6 @@ test('多组用户分组管理与全站全页面 API 严格数据隔离', async 
   api.route('/script-video', createScriptVideoRoutes(store))
   api.route('/asset-gallery', createAssetGalleryRoutes(store))
   api.route('/novel-storyboard', createNovelStoryboardRoutes())
-  api.route('/downmarket-drama', createDownmarketDramaRoutes(store))
   api.route('/ai-chat', createAiChatRoutes())
   api.route('/tasks', tasksRoutes)
   api.route('/api-call-logs', apiCallLogsRoutes)
@@ -110,11 +107,6 @@ test('多组用户分组管理与全站全页面 API 严格数据隔离', async 
   db.insert(schema.aiChats).values({
     id: 'legacy-chat-1', title: '历史存量对话', document: JSON.stringify({ model: null, compressedUntil: 0, messages: [] }),
     createdAt: ts, updatedAt: ts,
-  }).run()
-  db.insert(schema.downmarketDramas).values({
-    id: 'legacy-dm-1', title: '历史下沉剧', revision: 1,
-    document: JSON.stringify({ brief: { reference: '', direction: '', chapterCount: 15, chapterWords: 2800, runtimeMinutes: 65, style: 'live', humor: false }, outlineConfirmed: false, chapters: [], pacing: {}, finalized: false, assets: [], assetsCurrent: false }),
-    leaseUntil: 0, updatedAt: ts,
   }).run()
   db.insert(schema.novelProjects).values({
     id: 'legacy-novel-1', title: '历史小说项目', fileName: 'legacy.txt', revision: 1,
@@ -186,8 +178,6 @@ test('多组用户分组管理与全站全页面 API 严格数据隔离', async 
     assert.equal((await req(user, `/asset-gallery/legacy:${legacyDrama.id}`)).status, 404)
     assert.deepEqual(await json(await req(user, '/ai-chat/sessions')), [])
     assert.equal((await req(user, '/ai-chat/sessions/legacy-chat-1')).status, 404)
-    assert.deepEqual(await json(await req(user, '/downmarket-drama')), [])
-    assert.equal((await req(user, '/downmarket-drama/legacy-dm-1')).status, 404)
     assert.deepEqual(await json(await req(user, '/novel-storyboard')), [])
     assert.equal((await req(user, '/novel-storyboard/legacy-novel-1')).status, 404)
     assert.deepEqual((await json(await req(user, '/script-video/storyboard-templates'))).templates, [])
@@ -307,7 +297,6 @@ test('多组用户分组管理与全站全页面 API 严格数据隔离', async 
     method: 'POST', body: JSON.stringify({ name: '一组提取模板', content: '一组专用提取规范' }),
   }))).template
   const chatA = await json(await req('alice', '/ai-chat/sessions', { method: 'POST', body: JSON.stringify({ title: '一组脑暴' }) }))
-  const dmA = await json(await req('alice', '/downmarket-drama', { method: 'POST', body: JSON.stringify({ title: '一组下沉剧' }) }))
   const novelForm = new FormData()
   novelForm.set('file', new File(['第一章 开端\n林晚走进古宅。'], 'groupA.txt', { type: 'text/plain' }))
   novelForm.set('pace', 'fast')
@@ -328,7 +317,6 @@ test('多组用户分组管理与全站全页面 API 严格数据隔离', async 
   assert.equal((await req('bob', `/ai-chat/sessions/${chatA.id}`, {
     method: 'PATCH', body: JSON.stringify({ title: '一组脑暴-已编辑' }),
   })).status, 200)
-  assert.equal((await req('bob', `/downmarket-drama/${dmA.id}`)).status, 200)
   assert.equal((await req('bob', `/novel-storyboard/${novelA.id}`)).status, 200)
   assert.equal((await req('bob', `/script-video/storyboard-templates/${tplA.id}`, {
     method: 'PUT', body: JSON.stringify({ name: '一组分镜模板-修订' }),
@@ -346,7 +334,6 @@ test('多组用户分组管理与全站全页面 API 严格数据隔离', async 
     method: 'POST', body: JSON.stringify({ kind: 'characters', name: '越权角色', prompt: '测试', aspect: '16:9', model: 'gpt-image-1', configId: imgConfig.id }),
   })).status, 404)
   assert.equal((await req('carol', `/ai-chat/sessions/${chatA.id}`)).status, 404)
-  assert.equal((await req('carol', `/downmarket-drama/${dmA.id}`)).status, 404)
   assert.equal((await req('carol', `/novel-storyboard/${novelA.id}`)).status, 404)
   assert.equal((await req('carol', `/script-video/storyboard-templates/${tplA.id}`, {
     method: 'DELETE',
@@ -402,17 +389,15 @@ test('多组用户分组管理与全站全页面 API 严格数据隔离', async 
         { kind: 'script_project', id: legacyScriptProject.id },
         { kind: 'legacy_drama', id: String(legacyDrama.id) },
         { kind: 'ai_chat', id: 'legacy-chat-1' },
-        { kind: 'downmarket_drama', id: 'legacy-dm-1' },
         { kind: 'novel_project', id: 'legacy-novel-1' },
         { kind: 'storyboard_template', id: legacyTemplate.id },
       ],
     }),
   }))
-  assert.equal(assignRes.updated, 6)
+  assert.equal(assignRes.updated, 5)
   assert.equal((await req('alice', `/script-video/projects/${legacyScriptProject.id}`)).status, 200)
   assert.equal((await req('alice', `/asset-gallery/legacy:${legacyDrama.id}`)).status, 200)
   assert.equal((await req('alice', '/ai-chat/sessions/legacy-chat-1')).status, 200)
-  assert.equal((await req('alice', '/downmarket-drama/legacy-dm-1')).status, 200)
   assert.equal((await req('alice', '/novel-storyboard/legacy-novel-1')).status, 200)
   assert.equal((await req('carol', `/script-video/projects/${legacyScriptProject.id}`)).status, 404)
 

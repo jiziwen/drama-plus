@@ -20,7 +20,6 @@ import { createActiveTasksBoardRoutes } from './routes/active-tasks-board.js'
 import localRuntime from './routes/localRuntime.js'
 import scriptVideo, { scriptVideoStore } from './routes/script-video.js'
 import { createDramaSkillsRoutes } from './routes/drama-skills.js'
-import { createDownmarketDramaRoutes } from './routes/downmarket-drama.js'
 import { createNovelStoryboardRoutes } from './routes/novel-storyboard.js'
 import aiChat from './routes/ai-chat.js'
 import jimeng from './routes/jimeng.js'
@@ -96,7 +95,6 @@ api.route('/active-tasks-board', createActiveTasksBoardRoutes(scriptVideoStore))
 api.route('/local-runtime', localRuntime)
 api.route('/script-video', scriptVideo)
 api.route('/drama-skills', createDramaSkillsRoutes(scriptVideoStore))
-api.route('/downmarket-drama', createDownmarketDramaRoutes(scriptVideoStore))
 api.route('/novel-storyboard', createNovelStoryboardRoutes())
 api.route('/ai-chat', aiChat)
 api.route('/jimeng', jimeng)

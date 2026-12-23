@@ -58,7 +58,7 @@
       </button>
     </div>
 
-    <p v-else class="base-ep-empty">当前项目暂无分集，请先从「03 小说转剧本」推送或新建分集。</p>
+    <p v-else class="base-ep-empty">当前项目暂无分集，请先从「03 短剧工坊」推送或新建分集。</p>
   </div>
 </template>
 

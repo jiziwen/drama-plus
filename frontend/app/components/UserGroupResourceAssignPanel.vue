@@ -99,8 +99,7 @@ const UNGROUPED_TARGET = '__ungrouped__'
 const resourceKindLabels: Record<AdminResourceKind, string> = {
   script_project: '剧本转视频',
   ai_config: 'AI 服务配置',
-  novel_project: '小说转剧本',
-  downmarket_drama: '一键下沉',
+  novel_project: '短剧工坊',
   ai_chat: 'AI 聊天',
   storyboard_template: '分镜模板',
   combat_template: '打斗模板',

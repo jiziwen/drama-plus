@@ -65,8 +65,7 @@ export interface ResourceKindSection {
 const KIND_ORDER: { kind: AdminResourceKind; label: string; icon: Component }[] = [
   { kind: 'script_project', label: '剧本转视频', icon: Clapperboard },
   { kind: 'ai_config', label: 'AI 服务配置', icon: Cpu },
-  { kind: 'novel_project', label: '小说转剧本', icon: BookOpen },
-  { kind: 'downmarket_drama', label: '一键下沉', icon: Sparkles },
+  { kind: 'novel_project', label: '短剧工坊', icon: BookOpen },
   { kind: 'ai_chat', label: 'AI 聊天', icon: MessageSquare },
   { kind: 'storyboard_template', label: '分镜模板', icon: LayoutGrid },
   { kind: 'combat_template', label: '打斗模板', icon: SlidersHorizontal },

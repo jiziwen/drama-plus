@@ -38,6 +38,30 @@ test('DramaSkillRunModal and DramaBridgeAccessModal compile cleanly without nati
   assert.ok(accessModalSource.includes('ConfirmDialog'), 'uses unified ConfirmDialog for device revocation')
   assert.ok(accessModalSource.includes('rotateDramaBridgePersonalTokenApi'), 'supports personal backup token rotation')
 
+  for (const [compName, id] of [
+    ['DramaSkillNavigator.vue', 'drama-skill-navigator'],
+    ['DramaSkillDiffViewer.vue', 'drama-skill-diff-viewer'],
+    ['DramaSkillTuningBox.vue', 'drama-skill-tuning-box'],
+    ['DramaSkillDocReader.vue', 'drama-skill-doc-reader'],
+    ['DramaSkillInspectorPanel.vue', 'drama-skill-inspector-panel'],
+    ['DramaSkillShelfPanel.vue', 'drama-skill-shelf-panel'],
+    ['DramaSkillSuiteBar.vue', 'drama-skill-suite-bar'],
+  ]) {
+    const compPath = resolve(root, 'app/components', compName)
+    const src = assertCleanSfc(compPath, id)
+    assert.ok(src.split('\n').length < 500, `${compName} must stay under 500 lines`)
+    if (compName === 'DramaSkillDocReader.vue') {
+      assert.ok(src.includes('parsed.frontmatter'), 'must render YAML frontmatter header in view mode')
+    }
+    if (compName === 'DramaSkillInspectorPanel.vue') {
+      assert.ok(!src.includes('simulateAiChangeDemo'), 'demo diff helper must be removed')
+      assert.ok(!src.includes('试一下「改后对比」'), 'demo diff menu item must be removed')
+    }
+    if (compName === 'DramaSkillShelfPanel.vue') {
+      assert.ok(src.includes('!inspectedSkill.builtin'), 'built-in skills must be protected from deletion in UI')
+    }
+  }
+
   const pageSource = readFileSync(pagePath, 'utf8')
   const { descriptor: pageDesc, errors: pageParseErrors } = parse(pageSource, { filename: pagePath })
   assert.equal(pageParseErrors.length, 0)
@@ -60,4 +84,7 @@ test('dramaSkillPrompts builders include pure Node zero-code bootstrap, pull-nov
   assert.ok(promptsSource.includes('push-skill'))
   assert.ok(promptsSource.includes('【先聊剧本再推送】本轮请先不要直接写盘、打包或推送！'))
   assert.ok(promptsSource.includes('【先聊剧本再推送 + 分步验收铁律】'))
+  assert.ok(promptsSource.includes('buildQuickConnectWorkspacePrompt'))
+  assert.ok(promptsSource.includes('isLocalStudioOrigin'))
+  assert.ok(promptsSource.includes('当前线上项目'))
 })

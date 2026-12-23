@@ -32,14 +32,10 @@ test('gallery binds to script-to-video projects and opens editor modal instead o
  assert.match(gallery, /imagePreview\?\.open\(imageOf\(asset\), asset\.name/)
 })
 
-test('novel and downmarket cards defer originals until the reader opens them', () => {
+test('novel cards defer originals until the reader opens them', () => {
   const novel = read('pages/novel-to-script.vue')
-  const downmarket = read('components/DownmarketDramaAsset.vue')
-  for (const page of [novel, downmarket]) {
-    assert.match(page, /:src="thumbOf\(asset\.image\)"[^>]*loading="lazy"/)
-  }
+  assert.match(novel, /:src="thumbOf\(asset\.image\)"[^>]*loading="lazy"/)
   assert.match(novel, /:href="asset\.image" target="_blank"/)
-  assert.match(downmarket, /v-if="previewOpen && asset\.image" :src="asset\.image"/)
 })
 
 test('画廊将取图中断显示为待取回，并提供原任务的取图按钮', () => {

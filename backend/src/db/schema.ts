@@ -417,22 +417,6 @@ export const appSettings = sqliteTable('app_settings', {
   updatedAt: text('updated_at').notNull(),
 })
 
-export const downmarketDramas = sqliteTable('downmarket_dramas', {
-  id: text('id').primaryKey(),
-  title: text('title').notNull(),
-  ownerUsername: text('owner_username'),
-  ownerGroupId: text('owner_group_id'),
-  revision: integer('revision').notNull(),
-  document: text('document').notNull(),
-  leaseUntil: integer('lease_until').notNull().default(0),
-  updatedAt: text('updated_at').notNull(),
-})
-
-export const downmarketDramaReferences = sqliteTable('downmarket_drama_references', {
-  dramaId: text('drama_id').primaryKey().references(() => downmarketDramas.id, { onDelete: 'cascade' }),
-  source: text('source').notNull(),
-})
-
 export const novelProjects = sqliteTable('novel_projects', {
   id: text('id').primaryKey(),
   title: text('title').notNull(),

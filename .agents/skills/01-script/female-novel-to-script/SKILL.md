@@ -49,11 +49,11 @@ description: 将女频小说（或初稿剧本）转化为小李短剧（drama-p
 根据用户输入体量与指令自动匹配模式，**绝不强制绑定单一模式**：
 
 1. **短篇直出模式（1～3 集 / 原文 ≤ 6,000 字）**：
-   主对话直接建立资产字典，依次完成阶段一改编、阶段二 V6.4 30 秒拆分回排，运行 `validate_script.py` 校验通过后直接输出或导出文件。
+   主对话直接建立资产字典，依次完成阶段一改编、阶段二 V6.4 30 秒拆分回排，运行 `validate_script.mjs` 校验通过后直接输出或导出文件。
 2. **主对话框 + 子 Agent 分批模式（默认模式，适用于 ≥ 4 集中长篇小说/剧本）**：
    - 主 Agent 绝不在单一上下文中硬写几十集！主 Agent 负责切分原著章节、建立并落盘全局唯一资产/音色注册表 `registries.json` 与分集规划 `episode_plan.json`；
    - 按每批 **3～5 集**调用 `invoke_subagent`（`TypeName: "self"`）启动子 Agent 分批次写入 `batches/batch_XX_epYYY_ZZZ.md`；
-   - 每个批次完成后立即运行 `validate_script.py` 硬校验，全部批次通过后调用 `export_bundle.py` 汇总为单一完整成品给用户。
+   - 每个批次完成后立即运行 `validate_script.mjs` 硬校验，全部批次通过后调用 `export_bundle.mjs` 汇总为单一完整成品给用户。
 3. **蜂群模式（可选，仅在用户主动输入 `/swarm` 处理超长篇巨著时启用）**：
    遵循同一“先锁全局 `registries.json` → 分片 Worker 并行写批次 → 统一脚本硬校验与汇总”架构协同推进。
 

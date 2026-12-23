@@ -18,6 +18,7 @@ import { issueBridgeBindCode } from '../src/services/bridge-token-auth.js'
 import { ensureAgentsTemplateSeeded, resolveDramaSkillsRuntimeRoot } from '../src/services/drama-skill-agents-root.js'
 import { saveUploadedNovel } from '../src/services/drama-skill-suites-novels.js'
 import { attachRequestOwnerContext } from '../src/services/user-access.js'
+import { resolveStandaloneRemoteAuth, saveBridgeCredentials } from '../../.agents/skills/drama-plus-bridge/scripts/lib/standalone-bridge-auth.js'
 
 const REPO_ROOT = path.resolve(import.meta.dirname, '../..')
 
@@ -95,6 +96,9 @@ test('zero-code empty folder: bootstrap, bind-code single-use, sync, pull-novel,
     assert.equal(mjsRes.status, 200)
     const mjsText = await mjsRes.text()
     assert.ok(mjsText.length > 50_000)
+    assert.ok(!mjsText.includes('ROMANCE_TOUCH_RE'), 'drama-bridge.mjs must not hardcode female storyboard QC gates')
+    assert.ok(!mjsText.includes('CHARACTER_THREE_VIEW_LAYOUT'), 'drama-bridge.mjs must not hardcode 0.618 3-view templates')
+    assert.ok(!mjsText.includes('FORBIDDEN_OUTFIT_WORDS'), 'drama-bridge.mjs must not hardcode Stage 1 outfit word lists')
     fs.writeFileSync(path.join(colleagueEmptyDir, 'drama-bridge.mjs'), mjsText, 'utf8')
 
     // 2) First sync with bind code exchanges for long-lived dbr_ token and syncs all skills
@@ -120,26 +124,50 @@ test('zero-code empty folder: bootstrap, bind-code single-use, sync, pull-novel,
     assert.equal(pullNovelOut.fileName, '测试暗卫短篇.txt')
     assert.ok(fs.existsSync(path.join(colleagueEmptyDir, 'data/agy-studio/novels/测试暗卫短篇.txt')))
 
-    // 4) Modify local TUNING.md -> sync preserves local unpushed edit -> push-skill --as-copy creates isolated copy on server
+    // 4) Modify local TUNING.md AND real threshold in scripts/qc_gates.mjs -> sync preserves local unpushed edits -> push-skill updates server & triggers live diff
     const localTuningPath = path.join(colleagueEmptyDir, '.agents/skills/03-storyboard/female-storyboard-pack/TUNING.md')
     const origTuning = fs.readFileSync(localTuningPath, 'utf8')
     fs.writeFileSync(localTuningPath, `- [x] [同事自定义规则] 特写镜头加强呼吸停顿感\n${origTuning}`, 'utf8')
+
+    const localGatesPath = path.join(colleagueEmptyDir, '.agents/skills/03-storyboard/female-storyboard-pack/scripts/qc_gates.mjs')
+    const origGatesScript = fs.readFileSync(localGatesPath, 'utf8')
+    assert.ok(origGatesScript.includes('export const DEFAULT_MAX_SPEED = 6.05'))
+    fs.writeFileSync(
+      localGatesPath,
+      origGatesScript.replace('export const DEFAULT_MAX_SPEED = 6.05', 'export const DEFAULT_MAX_SPEED = 7.20'),
+      'utf8',
+    )
 
     const syncPreserved = JSON.parse(await runBridge(['sync']))
     assert.ok(
       syncPreserved.preservedLocalEdits.includes('.agents/skills/03-storyboard/female-storyboard-pack/TUNING.md'),
       'sync must protect local unpushed TUNING.md modifications',
     )
+    assert.ok(
+      syncPreserved.preservedLocalEdits.includes('.agents/skills/03-storyboard/female-storyboard-pack/scripts/qc_gates.mjs'),
+      'sync must protect local unpushed scripts/*.mjs modifications',
+    )
 
     const copyOut = JSON.parse(await runBridge([
       'push-skill', '--stage', 'storyboard', '--id', 'female-storyboard-pack', '--as-copy', '--name', '女频分镜-小王副本',
     ]))
     assert.equal(copyOut.createdNew, true)
-    const serverCopiedTuning = fs.readFileSync(
-      path.join(serverRepoCopy, '.agents/skills/03-storyboard', copyOut.targetId, 'TUNING.md'),
-      'utf8',
+    assert.ok(
+      fs.readFileSync(path.join(serverRepoCopy, '.agents/skills/03-storyboard', copyOut.targetId, 'scripts/qc_gates.mjs'), 'utf8')
+        .includes('export const DEFAULT_MAX_SPEED = 7.20'),
     )
-    assert.ok(serverCopiedTuning.includes('特写镜头加强呼吸停顿感'))
+
+    // Also push direct update to shared skill and verify Web Workbench file API exposes previousContent (6.05) vs content (7.20)
+    await runBridge(['push-skill', '--stage', 'storyboard', '--id', 'female-storyboard-pack'])
+    const diffCheckRes = await fetch(
+      `${baseUrl}/api/v1/drama-skills/storyboard/female-storyboard-pack/file?path=${encodeURIComponent('scripts/qc_gates.mjs')}`,
+      { headers: { 'X-Drama-Bridge-Token': String(savedCreds.token), Origin: baseUrl } },
+    )
+    assert.equal(diffCheckRes.status, 200)
+    const diffJson = (await diffCheckRes.json()) as { data: { hasRecentDiff: boolean; previousContent: string; content: string } }
+    assert.equal(diffJson.data.hasRecentDiff, true)
+    assert.ok(diffJson.data.previousContent.includes('DEFAULT_MAX_SPEED = 6.05'))
+    assert.ok(diffJson.data.content.includes('DEFAULT_MAX_SPEED = 7.20'))
 
     // 5) Stage 1 pure Node validate + --fix-word-count + OOXML .docx export + pack-stage1 + push-pack --create
     const dramaDir = path.join(colleagueEmptyDir, 'data/agy-studio/暗卫纯Node端到端测试')
@@ -427,6 +455,40 @@ test('Production /app/agents-template seeds persistent dataRoot and preserves on
     // 3) Colleague-edited TUNING.md and personal copy survive redeploy untouched!
     assert.equal(fs.readFileSync(path.join(persistentAgents, tuningRel), 'utf8'), '- [x] 同事线上新增调优规则\n')
     assert.equal(fs.readFileSync(personalSkill, 'utf8'), '# 小王专属副本\n')
+  } finally {
+    fs.rmSync(tmpDir, { recursive: true, force: true })
+  }
+})
+
+test('Multi-origin credentials stay isolated: local workspace can push local & online, online workspace is locked to online', () => {
+  const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'drama-multi-origin-'))
+  try {
+    const localFolder = path.join(tmpDir, 'local-ws')
+    const onlineFolder = path.join(tmpDir, 'online-ws')
+    const unboundFolder = path.join(tmpDir, 'unbound-ws')
+    for (const d of [localFolder, onlineFolder, unboundFolder]) fs.mkdirSync(d, { recursive: true })
+
+    saveBridgeCredentials({ serverUrl: 'https://shuiqing.tech', token: 'dbr_online_tok', username: 'writer' }, localFolder)
+    saveBridgeCredentials({ serverUrl: 'http://localhost:3013', token: 'dbr_local_tok', username: 'dev' }, localFolder)
+    saveBridgeCredentials({ serverUrl: 'https://shuiqing.tech', token: 'dbr_online_only' }, onlineFolder)
+
+    // 1) Unbound folder is NEVER hijacked by global credentials
+    assert.equal(resolveStandaloneRemoteAuth({ cwd: unboundFolder }), null)
+
+    // 2) Local workspace defaults to localhost:3013, AND can also push to online (--online) without losing local binding
+    const defLocal = resolveStandaloneRemoteAuth({ cwd: localFolder })
+    assert.equal(defLocal?.baseUrl, 'http://localhost:3013')
+    assert.equal(defLocal?.token, 'dbr_local_tok')
+    const crossOnline = resolveStandaloneRemoteAuth({ cwd: localFolder, online: true })
+    assert.equal(crossOnline?.baseUrl, 'https://shuiqing.tech')
+    assert.equal(crossOnline?.token, 'dbr_online_tok')
+
+    // 3) Online workspace is strictly locked to https://shuiqing.tech and blocks cross-pushing to localhost
+    assert.equal(resolveStandaloneRemoteAuth({ cwd: onlineFolder })?.baseUrl, 'https://shuiqing.tech')
+    assert.throws(
+      () => resolveStandaloneRemoteAuth({ cwd: onlineFolder, serverUrl: 'http://localhost:3013' }),
+      /线上工作区仅允许推送至该线上站点/u,
+    )
   } finally {
     fs.rmSync(tmpDir, { recursive: true, force: true })
   }

@@ -1,3 +1,7 @@
+// ============================================================================
+// V6.4 标准剧本核心词表、禁令与资产绑定校验规则（可直接在此增删修改并 push-skill 同步网页）
+// ============================================================================
+
 export const HEADER_FIELDS = [
   '场次',
   '标题',
@@ -9,28 +13,31 @@ export const HEADER_FIELDS = [
   '群众',
   '音色',
   '【台词字数】',
-] as const
+]
 
-export const ALLOWED_SCENE_TIMES = ['下雪白天', '夜', '白天', '雪夜'] as const
-export const ALLOWED_SCENE_TIME_SET = new Set<string>(ALLOWED_SCENE_TIMES)
+export const ALLOWED_SCENE_TIMES = ['下雪白天', '夜', '白天', '雪夜']
+export const ALLOWED_SCENE_TIME_SET = new Set(ALLOWED_SCENE_TIMES)
 
-export const ALLOWED_PROP_STATES = ['撕裂状态', '断裂状态', '碎裂状态'] as const
-export const ALLOWED_PROP_STATE_SET = new Set<string>(ALLOWED_PROP_STATES)
+export const ALLOWED_PROP_STATES = ['撕裂状态', '断裂状态', '碎裂状态']
+export const ALLOWED_PROP_STATE_SET = new Set(ALLOWED_PROP_STATES)
 
+// 服装名称第 2 段禁止夹杂的临时状态词（此类状态须后置到第 3 段，如 人物_黑衣_带血迹）
 export const FORBIDDEN_OUTFIT_WORDS = [
   '褶皱', '病弱', '破损', '破烂', '染血', '带血', '带伤', '断袖', '受伤', '狼狈', '湿透',
-] as const
+]
 
-export const FORBIDDEN_OFFSCREEN_CAST = ['系统', '旁白', '画外音', '信息音轨'] as const
+// 仅发声不出镜的主体严禁列入 **人物** 场头
+export const FORBIDDEN_OFFSCREEN_CAST = ['系统', '旁白', '画外音', '信息音轨']
 
+// 场景自带的固定建筑陈设严禁提取为独立 **道具**（应写入 **天气/环境**）
 export const FORBIDDEN_FIXED_FURNISHINGS = [
   '龙椅', '凤椅', '宝座', '台阶', '丹陛', '盘龙柱', '巨柱', '屏风', '御案',
   '条案', '挂画', '壁画', '牌匾', '匾额', '雕花木窗', '木窗', '殿门', '床榻', '龙榻',
-] as const
+]
 
 export const FORBIDDEN_DURATION_RE = /(?:总体时长|本场预计时长|预计总时长|预计时长|^\s*(?:\*\*)?时长(?:\*\*)?\s*[：:])/u
-export const FORBIDDEN_INFO_PLACEHOLDERS = ['指定人物', '某人', '相关角色', '仅屏幕显示', '仅显示，无人朗读', '无人朗读'] as const
-export const FORBIDDEN_VOICE_SUBSTR = ['屏幕', '画面', '字幕', '告示', '招牌'] as const
+export const FORBIDDEN_INFO_PLACEHOLDERS = ['指定人物', '某人', '相关角色', '仅屏幕显示', '仅显示，无人朗读', '无人朗读']
+export const FORBIDDEN_VOICE_SUBSTR = ['屏幕', '画面', '字幕', '告示', '招牌']
 
 export const EPISODE_LINE_RE = /^(?:#{1,6}\s*)?第\s*(\d+)\s*集(.*)$/u
 export const SCENE_COUNT_RE = /^【总场次数】\s*[：:]\s*(\d+)\s*$/u
@@ -43,34 +50,24 @@ export const UNMARKED_SPEAKER_RE = /^[\u4e00-\u9fffA-Za-z0-9_]{1,24}(?:（[^）]
 export const MIXED_SPEECH_PROSE_RE = /(?:说道|问道|答道|喊道|吼道|冷笑道|怒道|低声道|喃喃道)[：:，,]?\s*[“「『]/u
 export const DIVIDER_LINE = '='.repeat(60)
 
-export interface AssetRegistrySummary {
-  characters: Set<string>
-  scenes: Map<string, string>
-  props: Set<string>
-  creatures: Set<string>
-  crowds: Set<string>
-  voices: Map<string, string>
-  episodeSceneCounts: Map<number, number>
-}
-
-export function createAssetRegistrySummary(): AssetRegistrySummary {
+export function createAssetRegistrySummary() {
   return {
-    characters: new Set<string>(),
-    scenes: new Map<string, string>(),
-    props: new Set<string>(),
-    creatures: new Set<string>(),
-    crowds: new Set<string>(),
-    voices: new Map<string, string>(),
-    episodeSceneCounts: new Map<number, number>(),
+    characters: new Set(),
+    scenes: new Map(),
+    props: new Set(),
+    creatures: new Set(),
+    crowds: new Set(),
+    voices: new Map(),
+    episodeSceneCounts: new Map(),
   }
 }
 
-export function escapeRegExp(s: string): string {
-  return s.replace(/[.*+?^${}()|[\]\\]/gu, '\\$&')
+export function escapeRegExp(s) {
+  return String(s).replace(/[.*+?^${}()|[\]\\]/gu, '\\$&')
 }
 
-export function splitScriptItems(val: string): string[] {
-  const v = val.trim()
+export function splitScriptItems(val) {
+  const v = String(val || '').trim()
   if (!v || v === '无' || v === '暂无' || v === '-') return []
   return v
     .split(/[、，,](?![^（([]*[）)\]])/gu)
@@ -78,19 +75,19 @@ export function splitScriptItems(val: string): string[] {
     .filter(Boolean)
 }
 
-export function countSpokenChars(text: string): number {
-  const matches = text.match(/[0-9A-Za-z\u4e00-\u9fff]/gu)
+export function countSpokenChars(text) {
+  const matches = String(text || '').match(/[0-9A-Za-z\u4e00-\u9fff]/gu)
   return matches ? matches.length : 0
 }
 
-export function stripUnquotedParens(text: string): string {
+export function stripUnquotedParens(text) {
   const quoteRe = /“[^”]*”|「[^」]*」|『[^』]*』|"[^"]*"|《[^》]*》/gu
-  const quotes: Array<[number, number]> = []
-  for (const m of text.matchAll(quoteRe)) {
+  const quotes = []
+  for (const m of String(text || '').matchAll(quoteRe)) {
     const start = m.index ?? 0
     quotes.push([start, start + m[0].length])
   }
-  return text.replace(/（[^）]*）|\([^)]*\)/gu, (match, offset: number) => {
+  return String(text || '').replace(/（[^）]*）|\([^)]*\)/gu, (match, offset) => {
     const end = offset + match.length
     if (quotes.some(([qs, qe]) => qs <= offset && end <= qe)) {
       return match
@@ -99,13 +96,7 @@ export function stripUnquotedParens(text: string): string {
   })
 }
 
-export function checkNoAssetSuffixInSpeech(
-  segment: string,
-  lineNo: number,
-  castByBase: Map<string, string[]>,
-  creatureByBase: Map<string, string[]>,
-  errFn: (lineNo: number, msg: string) => void,
-): void {
+export function checkNoAssetSuffixInSpeech(segment, lineNo, castByBase, creatureByBase, errFn) {
   const bases = [...castByBase.keys(), ...creatureByBase.keys()]
   for (const base of bases) {
     const re = new RegExp(`${escapeRegExp(base)}_`, 'u')
@@ -115,15 +106,7 @@ export function checkNoAssetSuffixInSpeech(
   }
 }
 
-export function checkNarrationAssets(
-  line: string,
-  lineNo: number,
-  castByBase: Map<string, string[]>,
-  castFullSet: Set<string>,
-  propItems: string[],
-  creatureItems: string[],
-  errFn: (lineNo: number, msg: string) => void,
-): void {
+export function checkNarrationAssets(line, lineNo, castByBase, castFullSet, propItems, creatureItems, errFn) {
   let masked = line
     .replace(/“[^”]*”|「[^」]*」|『[^』]*』|"[^"]*"|《[^》]*》/gu, '')
     .replace(/【[^】]*】/gu, '')

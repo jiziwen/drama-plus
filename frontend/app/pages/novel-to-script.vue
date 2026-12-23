@@ -1,11 +1,11 @@
 <template>
-  <div class="novel-workbench">
-    <header class="novel-header">
+  <div class="novel-workbench" :class="{ 'is-studio-mode': novelMode === 'pack-import' && !projectId }">
+    <header v-if="novelMode !== 'pack-import' || projectId" class="novel-header">
       <div class="novel-identity">
         <span class="novel-mark"><BookOpen :size="23" aria-hidden="true" /></span>
         <div>
           <div class="novel-title-row">
-            <h1>小说转剧本</h1>
+            <h1>短剧工坊</h1>
             <span v-if="novelMode === 'pack-import' && !projectId" class="novel-sync-pill">⇄ 与 Agy 对话实时同步</span>
           </div>
           <p>{{ novelMode === 'pack-import' ? '按三步管理与调优创作 Skill；平时在 Agy 聊完可直接自动写回对应 Skill。' : '把小说编排成短剧分镜，再从全书分镜提取生图资产。' }}</p>
@@ -43,7 +43,7 @@
             { value: 'pack-import', label: '三段 Skill' },
             { value: 'classic', label: '经典拆章' },
           ]"
-          aria-label="小说转剧本模式切换"
+          aria-label="短剧工坊模式切换"
         />
         <NuxtLink v-if="projectId" class="btn" :to="{ query: directoryQuery }">
           <ArrowLeft :size="16" /> 返回项目列表
@@ -58,7 +58,10 @@
       v-if="novelMode === 'pack-import' && !projectId"
       v-model:import-open="manualImportOpen"
       v-model:novels-open="novelsLibraryOpen"
+      :novels-count="storedNovelsCount"
       @novels-count="storedNovelsCount = $event"
+      @open-bridge="bridgeAccessOpen = true"
+      @switch-classic="novelMode = 'classic'"
     />
 
     <template v-else>
@@ -748,7 +751,16 @@ onBeforeUnmount(() => {
 </script>
 
 <style scoped>
-.novel-workbench { width: min(100%, 1510px); flex: 1; min-height: 0; overflow-y: auto; margin: 0 auto; padding: 26px clamp(16px, 3vw, 42px) 48px; color: var(--text-1); }
+.novel-workbench {
+  --font-body: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  --font-display: var(--font-body);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: auto;
+  -moz-osx-font-smoothing: auto;
+  width: min(100%, 1510px); flex: 1; min-height: 0; overflow-y: auto; margin: 0 auto; padding: 26px clamp(16px, 3vw, 42px) 48px; color: var(--text-1);
+}
+.novel-workbench.is-studio-mode { width: 100%; max-width: none; height: 100%; min-height: 0; padding: 8px 18px 12px; display: flex; flex-direction: column; overflow: hidden; }
+@media (max-width: 960px) { .novel-workbench.is-studio-mode { overflow-y: auto; } }
 .novel-workbench h1, .novel-workbench h2, .novel-workbench h3, .novel-workbench p { margin: 0; }
 .novel-workbench h1 { font-size: clamp(24px, 3vw, 32px); line-height: 1.2; color: var(--text-0); }
 .novel-workbench h2 { font-size: 18px; line-height: 1.35; color: var(--text-0); }

@@ -107,7 +107,7 @@ test('settings panel mounts admin-only UserGroupSettings and new UI uses BaseSel
   }
 })
 
-test('all 6 workspace pages and API clients inject active group header and react to groupRevision', () => {
+test('all 5 workspace pages and API clients inject active group header and react to groupRevision', () => {
   const apiClient = read('composables/useApi.ts')
   const svClient = read('utils/scriptVideoClient.ts')
   assert.match(apiClient, /activeGroupHeaders\(\)/)
@@ -117,7 +117,6 @@ test('all 6 workspace pages and API clients inject active group header and react
     'pages/index.vue',
     'pages/assets.vue',
     'pages/novel-to-script.vue',
-    'pages/downmarket-drama.vue',
     'pages/ai-chat.vue',
     'pages/preview/script-to-video.vue',
     'components/ApiCallLogPanel.vue',

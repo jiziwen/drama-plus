@@ -250,13 +250,20 @@ export function saveCachedStylePresets(presets: StandaloneStylePreset[], cwd = p
 
 export function listAvailableStylePresets(extra?: readonly StandaloneStylePreset[]): StandaloneStylePreset[] {
   const merged: StandaloneStylePreset[] = []
-  const seen = new Set<string>()
+  const byKey = new Map<string, StandaloneStylePreset>()
   for (const item of [...(extra ?? []), ...readCachedStylePresets(), ...BUILTIN_STYLE_SEEDS]) {
     if (!item.name?.trim() || item.id === 'empty') continue
     const key = normalizePackKey(item.name)
-    if (seen.has(key)) continue
-    seen.add(key)
-    merged.push(item)
+    const existing = byKey.get(key)
+    if (existing) {
+      if (item.value && (!existing.value || existing.value === existing.id)) {
+        existing.value = item.value
+      }
+      continue
+    }
+    const copy = { ...item }
+    byKey.set(key, copy)
+    merged.push(copy)
   }
   return merged
 }

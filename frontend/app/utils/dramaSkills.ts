@@ -14,6 +14,7 @@ export interface DramaSkillRule {
 export interface DramaSkillItem {
   id: string
   stage: DramaSkillStage
+  builtin?: boolean
   relDir: string
   displayName: string
   summary: string
@@ -21,6 +22,21 @@ export interface DramaSkillItem {
   activeRuleCount: number
   files: string[]
   hasUndo: boolean
+  hasBaselineDiff?: boolean
+  revisionHash?: string
+  lastModifiedAt?: string | null
+  recentChangedFiles?: string[]
+  baselineChangedFiles?: string[]
+}
+
+export interface DramaSkillFileDetail {
+  path: string
+  content: string
+  previousContent: string
+  baselineContent: string
+  hasRecentDiff: boolean
+  hasBaselineDiff: boolean
+  lastModifiedAt: string | null
 }
 
 export interface DramaSkillSuite {
@@ -94,6 +110,13 @@ export function formatNovelWordCount(chars: number): string {
   return `${chars} 字`
 }
 
+export function friendlySkillFileLabel(relPath: string): string {
+  if (relPath === 'TUNING.md') return '置顶调优要求'
+  if (relPath === 'SKILL.md') return '核心规则全文'
+  const clean = relPath.replace(/^references\//u, '').replace(/^custom\//u, '')
+  return clean.replace(/\.md$/iu, '')
+}
+
 export function fetchDramaSkillsOverview() {
   return api.get<DramaSkillsOverview>('/drama-skills')
 }
@@ -123,7 +146,7 @@ export function updateDramaSkillRulesApi(stage: DramaSkillStage, id: string, rul
 }
 
 export function fetchDramaSkillSubfileApi(stage: DramaSkillStage, id: string, path: string) {
-  return api.get<{ path: string; content: string }>(
+  return api.get<DramaSkillFileDetail>(
     `/drama-skills/${encodeURIComponent(stage)}/${encodeURIComponent(id)}/file?path=${encodeURIComponent(path)}`,
   )
 }
@@ -138,6 +161,12 @@ export function saveDramaSkillSubfileApi(stage: DramaSkillStage, id: string, pat
 export function undoDramaSkillApi(stage: DramaSkillStage, id: string) {
   return api.post<DramaSkillItem>(
     `/drama-skills/${encodeURIComponent(stage)}/${encodeURIComponent(id)}/undo`,
+  )
+}
+
+export function resetDramaSkillBaselineApi(stage: DramaSkillStage, id: string) {
+  return api.post<DramaSkillItem>(
+    `/drama-skills/${encodeURIComponent(stage)}/${encodeURIComponent(id)}/reset-baseline`,
   )
 }
 
@@ -239,5 +268,16 @@ export function issueDramaBridgeBindCodeApi() {
 export {
   buildDramaSkillRunPrompt,
   buildDramaSuiteRunPrompt,
+  buildQuickConnectWorkspacePrompt,
   type DramaWorkspaceMode,
 } from '~/utils/dramaSkillPrompts'
+
+export async function copyQuickConnectWorkspacePrompt(): Promise<void> {
+  const origin = typeof window !== 'undefined' && window.location?.origin
+    ? window.location.origin
+    : 'https://shuiqing.tech'
+  const issued = await issueDramaBridgeBindCodeApi().catch(() => null)
+  const { buildQuickConnectWorkspacePrompt: buildPrompt } = await import('~/utils/dramaSkillPrompts')
+  const text = buildPrompt({ serverOrigin: origin, bindCode: issued?.code })
+  await navigator.clipboard.writeText(text)
+}

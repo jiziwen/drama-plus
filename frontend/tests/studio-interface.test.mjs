@@ -148,7 +148,7 @@ test('the workspace offers a retry when page rendering fails and remounts only o
 
 test('existing business routes preserve preview, query and hash; classic is a real exit', () => {
   const route = loadMiddleware()
-  for (const path of ['/', '/assets', '/settings', '/novel-to-script', '/downmarket-drama', '/ai-chat']) {
+  for (const path of ['/', '/assets', '/settings', '/novel-to-script', '/ai-chat']) {
     const result = route({ path, query: { tab: 'storage' }, hash: '#detail' }, { query: { interface: 'cinematic' } })
     assert.equal(result.target.path, path)
     assert.equal(result.target.query.interface, 'cinematic')
@@ -162,7 +162,7 @@ test('existing business routes preserve preview, query and hash; classic is a re
 })
 
 test('first visits and unmarked deep links default to the new interface', () => {
-  for (const path of ['/', '/assets', '/settings', '/novel-to-script', '/downmarket-drama', '/ai-chat']) {
+  for (const path of ['/', '/assets', '/settings', '/novel-to-script', '/ai-chat']) {
     const result = loadMiddleware()({path,query:{tab:'assets'},hash:'#current'}, {query:{}})
     assert.equal(result.target.query.interface, 'cinematic')
     assert.equal(result.target.path, path)

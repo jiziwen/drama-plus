@@ -6,6 +6,7 @@ import path from 'node:path'
 const SKIP_TEMPLATE_NAMES = new Set([
   '.DS_Store',
   '.backup.json',
+  '.history.json',
   '.template-hashes.json',
   '__pycache__',
   'node_modules',

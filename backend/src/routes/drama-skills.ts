@@ -15,6 +15,7 @@ import {
   importDramaSkillUpload,
   listDramaSkills,
   readDramaSkillSubfile,
+  resetDramaSkillBaseline,
   undoDramaSkillLastChange,
   updateDramaSkillRules,
   writeDramaSkillSubfile,
@@ -226,6 +227,17 @@ export function createDramaSkillsRoutes(
       const stage = c.req.param('stage')
       if (!isDramaSkillStage(stage)) return badRequest(c, '无效阶段')
       const item = await undoDramaSkillLastChange(stage, c.req.param('id'), rootDir)
+      return success(c, item)
+    } catch (err) {
+      return respondSkillError(c, err)
+    }
+  })
+
+  app.post('/:stage/:id/reset-baseline', async (c) => {
+    try {
+      const stage = c.req.param('stage')
+      if (!isDramaSkillStage(stage)) return badRequest(c, '无效阶段')
+      const item = await resetDramaSkillBaseline(stage, c.req.param('id'), rootDir)
       return success(c, item)
     } catch (err) {
       return respondSkillError(c, err)

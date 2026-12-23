@@ -2,17 +2,7 @@
 import fs from 'node:fs'
 import path from 'node:path'
 import { buildPlanningWindows, slicePlannedWindows } from './lib/novel.js'
-import { exportStandardScriptBundle } from './lib/stage1-exporter.js'
-import { runValidateScriptFiles } from './lib/stage1-validator.js'
-import { compileStandardThreeViewAssets } from './lib/stage2-compiler.js'
-import {
-  finalAuditStoryboards,
-  mergeAllStoryboardPacks,
-  qcAndBuildStoryboardEpisode,
-  type StoryboardQcProfile,
-} from './lib/stage3-qc-runner.js'
-import { splitAndIndexSeries } from './lib/stage3-series-splitter.js'
-import { runMultiChatOrchestrator } from './lib/stage3-multi-chat.js'
+import { delegateToWorkspaceSkillScript } from './lib/skill-script-delegate.js'
 import {
   buildStandaloneStage1Pack,
   buildStandaloneStage2Pack,
@@ -36,15 +26,17 @@ import {
   resolveStandaloneRemoteAuth,
   syncSkillsBundleFromServer,
 } from './lib/standalone-remote-io.js'
-import { listAvailableStylePresets } from './lib/standalone-style-and-schema.js'
+import {
+  listAvailableStylePresets,
+  saveCachedStylePresets,
+} from './lib/standalone-style-and-schema.js'
 
 interface ParsedCliArgs {
   cmd: string
   positional: string[]
+  rawSubArgs: string[]
   str: (k: string, fallback?: string) => string | undefined
-  list: (k: string) => string[]
   num: (k: string) => number | undefined
-  numFloat: (k: string) => number | undefined
   bool: (k: string) => boolean
 }
 
@@ -61,9 +53,8 @@ function parseCliArgs(argv: string[]): ParsedCliArgs {
         values.push(argv[i + 1]!)
         i++
       }
-      if (values.length === 0) {
-        flags.set(key, true)
-      } else {
+      if (values.length === 0) flags.set(key, true)
+      else {
         const prev = flags.get(key)
         flags.set(key, Array.isArray(prev) ? [...prev, ...values] : values)
       }
@@ -76,20 +67,19 @@ function parseCliArgs(argv: string[]): ParsedCliArgs {
     const v = flags.get(k)
     return Array.isArray(v) ? (v[0] ?? fallback) : fallback
   }
-  const list = (k: string) => {
-    const v = flags.get(k)
-    return Array.isArray(v) ? v : []
-  }
   const num = (k: string) => {
     const v = str(k)
     return v !== undefined ? Number.parseInt(v, 10) : undefined
   }
-  const numFloat = (k: string) => {
-    const v = str(k)
-    return v !== undefined ? Number.parseFloat(v) : undefined
-  }
   const bool = (k: string) => flags.get(k) === true || str(k) === 'true'
-  return { cmd: positional[0] || 'help', positional: positional.slice(1), str, list, num, numFloat, bool }
+  return {
+    cmd: positional[0] || 'help',
+    positional: positional.slice(1),
+    rawSubArgs: argv.slice(1),
+    str,
+    num,
+    bool,
+  }
 }
 
 function defaultStudioDir(dramaName: string): string {
@@ -98,7 +88,7 @@ function defaultStudioDir(dramaName: string): string {
 }
 
 async function main() {
-  const { cmd, positional, str, list, num, numFloat, bool } = parseCliArgs(process.argv.slice(2))
+  const { cmd, positional, rawSubArgs, str, num, bool } = parseCliArgs(process.argv.slice(2))
   const authOpts = () => ({
     serverUrl: str('server'),
     baseUrl: str('base-url'),
@@ -250,40 +240,79 @@ async function main() {
     return
   }
 
-  if (cmd === 'validate-script') {
-    const files = [...positional, ...list('files'), ...(str('file') ? [str('file')!] : [])]
-    if (!files.length) throw new Error('用法：validate-script <ep001.md> [ep002.md ...] [--fix-word-count]')
-    const res = runValidateScriptFiles(files, bool('fix-word-count'))
-    console.log(res.message)
-    if (!res.passed) process.exit(1)
-    return
-  }
-
-  if (cmd === 'export-script-bundle') {
-    const title = str('title') || str('drama')
-    const outputDir = str('output-dir') || (title ? defaultStudioDir(title) : undefined)
-    if (!title || !outputDir || (!str('input-dir') && !str('input-file'))) {
-      throw new Error('用法：export-script-bundle (--input-dir <dir> | --input-file <md>) --title <剧名> [--output-dir <dir>] [--fix-word-count]')
-    }
-    const res = exportStandardScriptBundle({
-      inputDir: str('input-dir'),
-      inputFile: str('input-file'),
-      outputDir,
-      title,
-      fixWordCount: bool('fix-word-count'),
-    })
-    console.log(`EXPORT SUCCEEDED -> ${path.resolve(outputDir)}`)
-    console.log(JSON.stringify(res, null, 2))
-    return
-  }
-
-  // Lazy-refresh remote style presets if connected so custom styles always resolve
   const maybeFetchStyles = async () => {
     const auth = resolveStandaloneRemoteAuth(authOpts()) ?? await detectAutoLocalServerAuth()
     if (!auth) return undefined
-    return await listRemoteStylesStandalone(auth).catch(() => undefined)
+    const styles = await listRemoteStylesStandalone(auth).catch(() => undefined)
+    if (styles?.length) saveCachedStylePresets(styles)
+    return styles
   }
 
+  // --------------------------------------------------------------------------
+  // Skill-specific convenience subcommands: dynamically delegate to local
+  // .agents/skills/<stage>/<skill>/scripts/*.mjs (zero hardcoded Skill logic!)
+  // --------------------------------------------------------------------------
+  if (cmd === 'validate-script') {
+    delegateToWorkspaceSkillScript({
+      stageFolder: '01-script',
+      preferredSkillIds: [str('skill'), 'female-novel-to-script', 'novel-to-standard-script'],
+      scriptName: 'validate_script.mjs',
+      rawArgs: rawSubArgs,
+    })
+  }
+
+  if (cmd === 'export-script-bundle') {
+    delegateToWorkspaceSkillScript({
+      stageFolder: '01-script',
+      preferredSkillIds: [str('skill'), 'female-novel-to-script', 'novel-to-standard-script'],
+      scriptName: 'export_bundle.mjs',
+      rawArgs: rawSubArgs,
+    })
+  }
+
+  if (cmd === 'compile-assets') {
+    await maybeFetchStyles()
+    delegateToWorkspaceSkillScript({
+      stageFolder: '02-assets',
+      preferredSkillIds: [str('skill'), 'drama-asset-pack'],
+      scriptName: 'compile_and_pack.mjs',
+      rawArgs: rawSubArgs,
+    })
+  }
+
+  if (cmd === 'split-series') {
+    const preferred = str('profile') === 'fengzi' ? 'fengzi-storyboard-pack' : 'female-storyboard-pack'
+    delegateToWorkspaceSkillScript({
+      stageFolder: '03-storyboard',
+      preferredSkillIds: [str('skill'), preferred, 'fengzi-storyboard-pack'],
+      scriptName: 'split_and_index_series.mjs',
+      rawArgs: rawSubArgs,
+    })
+  }
+
+  if (cmd === 'qc-storyboard') {
+    const preferred = str('profile') === 'fengzi' ? 'fengzi-storyboard-pack' : 'female-storyboard-pack'
+    delegateToWorkspaceSkillScript({
+      stageFolder: '03-storyboard',
+      preferredSkillIds: [str('skill'), preferred, 'fengzi-storyboard-pack'],
+      scriptName: 'qc_and_pack.mjs',
+      rawArgs: rawSubArgs,
+    })
+  }
+
+  if (cmd === 'multi-chat') {
+    const preferred = str('profile') === 'fengzi' ? 'fengzi-storyboard-pack' : 'female-storyboard-pack'
+    delegateToWorkspaceSkillScript({
+      stageFolder: '03-storyboard',
+      preferredSkillIds: [str('skill'), preferred, 'fengzi-storyboard-pack'],
+      scriptName: 'multi_chat_orchestrator.mjs',
+      rawArgs: rawSubArgs,
+    })
+  }
+
+  // --------------------------------------------------------------------------
+  // Neutral drama-pack-v1 builders & remote project sync/push
+  // --------------------------------------------------------------------------
   if (cmd === 'pack-stage1') {
     const drama = str('drama')
     const style = str('style')
@@ -292,21 +321,6 @@ async function main() {
     const workDir = str('work-dir') ? path.resolve(str('work-dir')!) : defaultStudioDir(drama)
     console.log(JSON.stringify(buildStandaloneStage1Pack({
       workDir, dramaName: drama, styleQuery: style, scriptPath: str('script'), outPackPath: str('out'), extraStyles,
-    }), null, 2))
-    return
-  }
-
-  if (cmd === 'compile-assets') {
-    const drama = str('drama')
-    const style = str('style')
-    const assetsPath = str('assets')
-    if (!drama || !style || !assetsPath) {
-      throw new Error('用法：compile-assets --drama <剧名> --style <画风名或value> --assets <assets-raw目录或JSON> [--script <标准剧本.md>] [--work-dir <dir>]')
-    }
-    const extraStyles = await maybeFetchStyles()
-    const workDir = str('work-dir') ? path.resolve(str('work-dir')!) : defaultStudioDir(drama)
-    console.log(JSON.stringify(compileStandardThreeViewAssets({
-      workDir, dramaName: drama, styleQuery: style, assetsInputPath: assetsPath, scriptPath: str('script'), outPackPath: str('out'), extraStyles,
     }), null, 2))
     return
   }
@@ -322,81 +336,6 @@ async function main() {
     console.log(JSON.stringify(buildStandaloneStage2Pack({
       workDir, dramaName: drama, styleQuery: str('style'), assetsInputPath: assetsPath, scriptPath: str('script'), outPackPath: str('out'), extraStyles,
     }), null, 2))
-    return
-  }
-
-  if (cmd === 'split-series') {
-    const dramaName = str('drama-name') || str('drama')
-    const outDir = str('out-dir')
-    const volumes = list('volumes')
-    if (!dramaName || !outDir || !volumes.length) {
-      throw new Error('用法：split-series --drama-name <剧名> --out-dir <分镜目录> --volumes "<卷标:>剧本1.md" [...] [--batch-size 5]')
-    }
-    splitAndIndexSeries({
-      dramaName,
-      outDir,
-      volumes,
-      batchSize: num('batch-size'),
-      leadInHook: str('lead-in-hook'),
-    })
-    return
-  }
-
-  if (cmd === 'qc-storyboard') {
-    const outDir = str('out-dir')
-    if (!outDir) throw new Error('用法：qc-storyboard --out-dir <目录> (--ep <N> --draft <draft.txt> | --merge-all | --final-audit)')
-    const startEp = num('start-ep') ?? 1
-    const endEp = num('end-ep') ?? 9999
-    const dramaName = str('drama-name') || str('drama') || '短剧'
-    if (bool('merge-all')) {
-      const outMerged = str('out-merged') || path.join(path.resolve(outDir), `${dramaName}_合并分镜导入包.json`)
-      mergeAllStoryboardPacks(outDir, outMerged, startEp, endEp)
-      return
-    }
-    if (bool('final-audit')) {
-      finalAuditStoryboards(outDir, startEp, endEp, str('out-merged'))
-      return
-    }
-    const ep = num('ep')
-    const draft = str('draft')
-    if (!ep || !draft) throw new Error('单集质检请提供 --ep <N> --draft <draft.txt>')
-    const profileRaw = str('profile')
-    const profile: StoryboardQcProfile = profileRaw === 'fengzi' ? 'fengzi' : 'female'
-    qcAndBuildStoryboardEpisode({
-      profile,
-      dramaName,
-      outDir,
-      ep,
-      draftPath: draft,
-      axisPath: str('axis'),
-      scriptPath: str('script'),
-      title: str('title'),
-      extraAssets: list('extra-assets'),
-      projectAssetsPath: str('project-assets'),
-      maxSpeed: numFloat('max-speed'),
-      outTxtPath: str('out-txt'),
-      outJsonPath: str('out-json'),
-    })
-    return
-  }
-
-  if (cmd === 'multi-chat') {
-    const outDir = str('out-dir')
-    if (!outDir) throw new Error('用法：multi-chat --out-dir <目录> [--drama-name <剧名>] [--status | --tick | --launch v1-01 | --verify-all-models]')
-    await runMultiChatOrchestrator({
-      outDir,
-      dramaName: str('drama-name') || str('drama'),
-      skillRoot: str('skill-root'),
-      profile: str('profile') === 'fengzi' ? 'fengzi' : 'female',
-      model: str('model'),
-      tick: bool('tick'),
-      autoRecoverIdle: bool('auto-recover-idle'),
-      maxConcurrent: num('max-concurrent'),
-      delaySec: numFloat('delay'),
-      launchKeys: list('launch'),
-      force: bool('force'),
-      verifyAllModels: bool('verify-all-models'),
-    })
     return
   }
 
@@ -436,24 +375,20 @@ async function main() {
   }
 
   console.log([
-    'drama-bridge 零依赖纯 Node 全流程桥接器（支持远程零源码工作区 & 本机直连）：',
-    '  bind --server <URL> [--code <绑定码> | --token <接入码>]   绑定站点并自动同步最新规则',
-    '  sync [--force]                                             拉取线上最新三阶段 Skill、TUNING.md 与画风预设',
-    '  push-skill --stage <novel|assets|storyboard> --id <id> [--as-copy --name "<名>"] 将修改的 Skill 写回线上',
+    'drama-bridge 零依赖纯 Node 通信与打包底座（各流派校验/编译规则已完全解耦至各 Skill 自带 scripts/*.mjs）：',
+    '  bind --server <URL> [--code <绑定码> | --token <接入码>]   绑定站点并自动拉取全部规则与执行脚本',
+    '  sync [--force]                                             拉取线上最新三阶段 Skill、scripts/*.mjs 与画风预设',
+    '  push-skill --stage <novel|assets|storyboard> --id <id> [--as-copy --name "<名>"] 将修改的规则或脚本推回线上',
     '  novels | pull-novel --novel <名> | push-novel --file <txt> 查看/拉取/上传小说原文',
     '  styles | projects | status --drama <剧名>                  查看实时画风、项目列表与磁盘断点进度',
-    '  chunk-novel --novel <txt或书名> --drama <剧名>             0-Token 小说拆章建窗（本地不存在时自动从线上拉取）',
+    '  chunk-novel --novel <txt或书名> --drama <剧名>             0-Token 小说拆章建窗',
     '  slice-windows --drama <剧名>                               合并注册表并物理切出单集原文 episodes_src/',
-    '  validate-script <ep001.md ...> [--fix-word-count]          阶段 1 纯 Node 9 重硬门禁剧本校验',
-    '  export-script-bundle --input-dir <dir> --title <剧名>      阶段 1 导出 MD/TXT/DOCX 与全剧资产总表',
     '  pack-stage1 --drama <剧名> --style <画风>                  产出 01_剧本包.drama-pack.json',
-    '  compile-assets --drama <剧名> --style <画风> --assets <dir> 阶段 2 标准 0.618 三视图纯 Node 编译打包',
-    '  pack-stage2 --drama <剧名> --assets <json/dir>             阶段 2 通用零塞词原样直通打包',
+    '  pack-stage2 --drama <剧名> --assets <json/dir>             通用零塞词原样直通产出 02_资产包.drama-pack.json',
     '  pull-project --project <id或剧名>                          拉取定稿剧本 + 真实资产白名单',
-    '  split-series --drama-name <剧名> --out-dir <dir> --volumes <md> 多卷剧本拆集与跨集衔接锚点表',
-    '  qc-storyboard --out-dir <dir> --ep <N> --draft <txt> [--profile female|fengzi] 阶段 3 纯 Node 14/12 重质检',
     '  pack-stage3 --drama <剧名> --merged <merged.json>          产出 03_分镜包.drama-pack.json',
     '  push-pack --pack <json> [--project <id> | --create]        一键直推新建或无损增量导入小李短剧',
+    '  (兼容转发：validate-script / export-script-bundle / compile-assets / split-series / qc-storyboard 动态转发至本地对应 Skill scripts/*.mjs)',
   ].join('\n'))
 }
 

@@ -34,8 +34,11 @@
             <div class="dba-step">
               <span class="dba-step-num">2</span>
               <div>
-                <strong>在网页选好预设 → 点击开工复制指令</strong>
-                <p>每次点击开工弹窗的「复制指令」会自动附带 15 分钟有效的一次性免登录绑定码；AI 收到后会自动拉取单文件纯 Node 桥接器、最新 Skill 规则与网页上传的小说。</p>
+                <strong>一键连接空文件夹（自动拉取网站全部 Skill 与执行脚本）</strong>
+                <p>无需先选画风或小说，点下方按钮复制后粘给空文件夹里的 AI，AI 会自动拉取单文件纯 Node 桥接器与本站全套 Skill，之后直接打字就能改规则或开新剧。</p>
+                <button type="button" class="btn btn-sm btn-primary dba-inline-btn" :disabled="quickConnecting" @click="copyQuickConnect">
+                  <Copy :size="13" /> {{ quickConnecting ? '正在签发绑定码并复制…' : '一键复制「连接空文件夹」指令' }}
+                </button>
               </div>
             </div>
 
@@ -110,6 +113,7 @@ import { toast } from 'vue-sonner'
 import ConfirmDialog from '~/components/ConfirmDialog.vue'
 import { toastError } from '~/composables/useToast'
 import {
+  copyQuickConnectWorkspacePrompt,
   fetchDramaBridgeTokenStatusApi,
   rotateDramaBridgePersonalTokenApi,
   type DramaBridgeTokenStatus,
@@ -120,6 +124,7 @@ const emit = defineEmits<{ close: [] }>()
 
 const loading = ref(false)
 const rotating = ref(false)
+const quickConnecting = ref(false)
 const confirmRevokeOpen = ref(false)
 const status = ref<DramaBridgeTokenStatus | null>(null)
 const newlyIssuedToken = ref('')
@@ -170,6 +175,20 @@ async function copyEnvCheckPrompt() {
   const text = '请帮我检查当前电脑是否已安装 Node.js（需要 v20 或更高版本）。如果已经装好请告诉我可以直接粘贴小李短剧的开工指令；如果还没安装，请一步步引导（或帮我自动安装）Node.js LTS 版本，不需要安装 Python 或任何项目代码。'
   await navigator.clipboard.writeText(text)
   toast.success('环境自检话术已复制！粘给 Antigravity 或 Codex 即可')
+}
+
+async function copyQuickConnect() {
+  if (quickConnecting.value) return
+  quickConnecting.value = true
+  try {
+    await copyQuickConnectWorkspacePrompt()
+    toast.success('空文件夹连接指令已复制！粘给 AI 即可自动同步全站 Skill')
+    emit('close')
+  } catch (err) {
+    toastError(err, '复制连接指令失败')
+  } finally {
+    quickConnecting.value = false
+  }
 }
 
 async function copyManualBind() {

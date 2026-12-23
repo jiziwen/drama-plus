@@ -12,7 +12,7 @@
           <div>
             <div class="dialog-title">{{ modalTitle }}</div>
             <div class="dialog-sub">
-              {{ isSuiteMode ? '一键生成三步完整绑定指令；画风已在页面统一锁定，防止资产与分镜串台。' : '画风已统一锁定，既有项目自动沿用已绑定的画风与断点进度。' }}
+              {{ isSuiteMode ? '一键生成三步完整绑定指令；画风已在页面统一锁定，防止资产与分镜串台。' : '画风已统一锁定，既有项目自动沿用已绑定的画风与已完成进度。' }}
             </div>
           </div>
           <button type="button" class="btn btn-sm btn-ghost" @click="emit('close')">
@@ -25,22 +25,12 @@
             <span class="dr-style-lock-label">本剧锁定画风：</span>
             <strong>{{ effectiveStyleName || '未选定调' }}</strong>
             <span v-if="inheritedDifferentStyle" class="dr-style-inherit-tip">
-              （已自动同步该项目阶段 1 绑定的画风，确保三步统一）
+              （已自动沿用该项目绑定的画风）
             </span>
           </div>
 
-          <div class="field">
-            <span class="field-label">运行环境（零代码团队同事默认选第 1 项，打开任意空文件夹即可）</span>
-            <BaseSelect
-              v-model="workspaceMode"
-              :options="workspaceModeOptions"
-              :searchable="false"
-              aria-label="Agent 运行环境"
-            />
-          </div>
-
           <div v-if="showNovelPicker" class="field">
-            <span class="field-label">剧本推进方式</span>
+            <span class="field-label">怎么开始</span>
             <BaseSelect
               v-model="scriptWorkflowMode"
               :options="scriptWorkflowOptions"
@@ -52,22 +42,22 @@
           <div v-if="showNovelPicker" class="field">
             <div class="dr-label-row">
               <span class="field-label">
-                {{ isCoCreateMode ? '参考小说（可选，不选则直接从零聊剧本）' : '选择已导入的小说（固定目录 data/agy-studio/novels/）' }}
+                {{ isCoCreateMode ? '参考小说（可选，不选则直接聊原创）' : '选择小说原稿' }}
               </span>
-              <button type="button" class="dr-link-btn" @click="emit('open-novels')">+ 导入新小说</button>
+              <button type="button" class="dr-link-btn" @click="emit('open-novels')">+ 上传新小说</button>
             </div>
             <BaseSelect
               v-model="selectedNovelPath"
               :options="novelSelectOptions"
               :searchable="novelSelectOptions.length > 6"
-              :placeholder="isCoCreateMode ? '不选小说（从零原创聊剧本）' : '选择小说（或留空让 Agy 按剧名自动匹配）'"
+              :placeholder="isCoCreateMode ? '不选小说（从零跟 AI 聊原创剧本）' : '选择小说（也可直接把 txt 放进本地文件夹）'"
               aria-label="选择已导入的小说"
               @update:model-value="onNovelPick"
             />
           </div>
 
           <div class="field">
-            <span class="field-label">目标短剧项目</span>
+            <span class="field-label">保存到哪个短剧项目</span>
             <BaseSelect
               v-model="selectedProjectKey"
               :options="projectSelectOptions"
@@ -78,49 +68,64 @@
           </div>
 
           <label v-if="selectedProjectKey === '__new__'" class="field">
-            <span class="field-label">{{ isCoCreateMode ? '暂定剧名（可选）' : '新剧名' }}</span>
+            <span class="field-label">{{ isCoCreateMode ? '暂定剧名（可留空边聊边定）' : '新短剧名称' }}</span>
             <input
               v-model="newDramaTitle"
               type="text"
               class="input"
               maxlength="120"
-              :placeholder="isCoCreateMode ? '可留空边聊边定，或先填一个暂定剧名…' : '选小说后自动带入书名，也可手动修改…'"
+              :placeholder="isCoCreateMode ? '可留空，跟 AI 聊定后再起名…' : '选小说后自动带入书名，也可修改…'"
             />
           </label>
 
-          <div class="dr-grid-2">
-            <div class="field">
-              <span class="field-label">集数范围</span>
-              <BaseSelect
-                v-model="scopeMode"
-                :options="scopeOptions"
-                :searchable="false"
-                aria-label="集数处理范围"
-              />
-            </div>
-            <div class="field">
-              <span class="field-label">完成后推到哪</span>
-              <BaseSelect
-                v-model="destination"
-                :options="destOptions"
-                :searchable="false"
-                aria-label="完成后推送目标"
-              />
-            </div>
-          </div>
+          <details class="dr-more">
+            <summary>更多选项与底层指令预览（默认无需修改）</summary>
+            <div class="dr-more-body">
+              <div class="dr-grid-2">
+                <div class="field">
+                  <span class="field-label">集数范围</span>
+                  <BaseSelect
+                    v-model="scopeMode"
+                    :options="scopeOptions"
+                    :searchable="false"
+                    aria-label="集数处理范围"
+                  />
+                </div>
+                <div class="field">
+                  <span class="field-label">运行环境</span>
+                  <BaseSelect
+                    v-model="workspaceMode"
+                    :options="workspaceModeOptions"
+                    :searchable="false"
+                    aria-label="Agent 运行环境"
+                  />
+                </div>
+              </div>
 
-          <label v-if="scopeMode === 'custom'" class="field">
-            <span class="field-label">自定义集数</span>
-            <input
-              v-model="customScope"
-              type="text"
-              class="input"
-              maxlength="80"
-              placeholder="例如：第 4-8 集"
-            />
-          </label>
+              <label v-if="scopeMode === 'custom'" class="field">
+                <span class="field-label">自定义集数</span>
+                <input
+                  v-model="customScope"
+                  type="text"
+                  class="input"
+                  maxlength="80"
+                  placeholder="例如：第 4-8 集"
+                />
+              </label>
 
-          <pre class="dr-preview">{{ generatedPrompt }}</pre>
+              <div class="field">
+                <span class="field-label">完成后推到哪</span>
+                <BaseSelect
+                  v-model="destination"
+                  :options="destOptions"
+                  :searchable="false"
+                  aria-label="完成后推送目标"
+                />
+              </div>
+
+              <pre class="dr-preview">{{ generatedPrompt }}</pre>
+            </div>
+          </details>
         </div>
 
         <div class="dialog-foot dr-foot">
@@ -154,6 +159,7 @@ import {
   type DramaWorkspaceMode,
   type StoredNovelItem,
 } from '~/utils/dramaSkills'
+import { isLocalStudioOrigin } from '~/utils/dramaSkillPrompts'
 
 export interface SuiteRunBundle {
   suiteName: string
@@ -185,14 +191,25 @@ const newDramaTitle = ref('')
 const scopeMode = ref<'all' | 'trial1' | 'trial' | 'custom'>('all')
 const customScope = ref('')
 const destination = ref<'local' | 'online' | 'pack'>('local')
-const scriptWorkflowMode = ref<DramaScriptWorkflowMode>('direct')
+const scriptWorkflowMode = ref<DramaScriptWorkflowMode>('co-create')
 const workspaceMode = ref<DramaWorkspaceMode>('team-zero-code')
 const copying = ref(false)
 
-const workspaceModeOptions = [
-  { value: 'team-zero-code', label: '团队零代码空文件夹（自动拉最新规则 · 纯 Node 免 Python）' },
-  { value: 'local-repo', label: '本机源码仓直跑（开发者在 drama-plus 仓库内运行）' },
-]
+const isLocalSite = computed(() => {
+  const origin = typeof window !== 'undefined' && window.location?.origin ? window.location.origin : ''
+  return isLocalStudioOrigin(origin)
+})
+
+const workspaceModeOptions = computed(() =>
+  isLocalSite.value
+    ? [
+        { value: 'team-zero-code', label: '团队零代码空文件夹（自动拉最新规则 · 纯 Node 免 Python）' },
+        { value: 'local-repo', label: '本机源码仓直跑（开发者在 drama-plus 仓库内运行）' },
+      ]
+    : [
+        { value: 'team-zero-code', label: '团队零代码空文件夹（自动拉最新规则 · 纯 Node 免 Python）' },
+      ],
+)
 
 const isSuiteMode = computed(() => props.mode === 'suite' && Boolean(props.suiteBundle))
 
@@ -211,8 +228,8 @@ const isCoCreateMode = computed(() =>
 )
 
 const scriptWorkflowOptions = [
-  { value: 'direct', label: '直接生成并推送（默认）' },
-  { value: 'co-create', label: '先聊剧本再推送（共创定稿后写盘）' },
+  { value: 'co-create', label: '先聊剧本再推送（默认 · 共创定稿后写盘）' },
+  { value: 'direct', label: '直接生成并推送' },
 ]
 
 const copyButtonLabel = computed(() => {
@@ -240,20 +257,23 @@ const novelSelectOptions = computed(() => [
 ])
 
 const scopeOptions = [
-  { value: 'all', label: '全部（自动跳过已完成断点）' },
+  { value: 'all', label: '全部集数（已做完的自动跳过）' },
   { value: 'trial1', label: '只试跑第 1 集看效果' },
   { value: 'trial', label: '只试跑前 1-3 集看效果' },
   { value: 'custom', label: '自定义集数…' },
 ]
 
-const destOptions = computed(() => [
-  {
-    value: 'local',
-    label: workspaceMode.value === 'team-zero-code' ? '直推当前打开的站点项目' : '直推本机预览',
-  },
-  { value: 'online', label: '直推线上 (shuiqing.tech)' },
-  { value: 'pack', label: '只生成制作包文件' },
-])
+const destOptions = computed(() =>
+  isLocalSite.value
+    ? [
+        { value: 'local', label: '直推本机当前站点项目 (localhost)' },
+        { value: 'online', label: '直推线上站点项目 (shuiqing.tech)' },
+        { value: 'pack', label: '只生成本地制作包文件 (.drama-pack.json)' },
+      ]
+    : [
+        { value: 'local', label: '直推当前线上站点项目 (线上仅推线上)' },
+      ],
+)
 
 const projectSelectOptions = computed(() => [
   ...props.projects.map(p => ({
@@ -282,7 +302,6 @@ const effectiveStyleName = computed(() =>
 )
 
 function currentServerOrigin(): string {
-  if (destination.value === 'online') return 'https://shuiqing.tech'
   if (typeof window !== 'undefined' && window.location?.origin) return window.location.origin
   return 'https://shuiqing.tech'
 }
@@ -355,23 +374,36 @@ function onNovelPick(relPath: string | number) {
   }
 }
 
+watch(scriptWorkflowMode, (mode) => {
+  if (mode === 'direct' && showNovelPicker.value && !selectedNovelPath.value && props.novels[0]) {
+    selectedNovelPath.value = props.novels[0].relPath
+    onNovelPick(props.novels[0].relPath)
+  }
+})
+
 watch(() => props.open, (isOpen) => {
   if (!isOpen) return
   scopeMode.value = 'all'
-  scriptWorkflowMode.value = 'direct'
+  scriptWorkflowMode.value = 'co-create'
+  if (!isLocalSite.value) {
+    workspaceMode.value = 'team-zero-code'
+    destination.value = 'local'
+  }
   if (props.preselectedNovel) {
     selectedNovelPath.value = props.preselectedNovel.relPath
     onNovelPick(props.preselectedNovel.relPath)
     return
   }
-  selectedNovelPath.value = showNovelPicker.value ? (props.novels[0]?.relPath || '') : ''
-  if (selectedNovelPath.value) {
-    onNovelPick(selectedNovelPath.value)
-  } else {
-    selectedProjectKey.value = props.projects[0]?.id || '__new__'
-    if (activeProject.value?.styleName) {
-      emit('sync-page-style', activeProject.value.styleName)
-    }
+  if (showNovelPicker.value) {
+    selectedNovelPath.value = ''
+    selectedProjectKey.value = '__new__'
+    newDramaTitle.value = ''
+    return
+  }
+  selectedNovelPath.value = ''
+  selectedProjectKey.value = props.projects[0]?.id || '__new__'
+  if (activeProject.value?.styleName) {
+    emit('sync-page-style', activeProject.value.styleName)
   }
 })
 
@@ -417,7 +449,10 @@ async function copyPrompt() {
 .dr-link-btn:hover { text-decoration: underline; }
 .dr-grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
 @media (max-width: 520px) { .dr-grid-2 { grid-template-columns: 1fr; } }
-.dr-preview { margin: 0; padding: 12px; border-radius: 12px; border: 1px solid var(--border); background: var(--surface-soft, var(--bg-1)); color: var(--text-1); font-size: 12px; line-height: 1.6; white-space: pre-wrap; word-break: break-word; }
+.dr-more { border: 1px solid var(--border); border-radius: 11px; padding: 8px 12px; background: var(--surface-soft, var(--bg-1)); }
+.dr-more summary { cursor: pointer; font-size: 12px; color: var(--text-2); user-select: none; }
+.dr-more-body { margin-top: 10px; display: flex; flex-direction: column; gap: 10px; }
+.dr-preview { margin: 0; max-height: 180px; overflow: auto; padding: 10px; border-radius: 10px; border: 1px solid var(--border); background: var(--surface-input, var(--bg-0)); color: var(--text-2); font-size: 11.5px; line-height: 1.55; white-space: pre-wrap; word-break: break-word; }
 .dr-foot { padding-top: 6px; }
 .dr-copy-btn { width: 100%; justify-content: center; }
 </style>

@@ -1,180 +1,39 @@
 import { createHash, randomUUID } from 'node:crypto'
 import fs from 'node:fs'
-import os from 'node:os'
 import path from 'node:path'
+import {
+  DEFAULT_ONLINE_URL,
+  detectAutoLocalServerAuth,
+  fetchBridgeJson,
+  isLocalBridgeServerUrl,
+  LOCAL_CONFIG_FILENAME,
+  normalizeServerOrigin,
+  readJsonIfExists,
+  requireActiveBridgeAuth,
+  resolveStandaloneRemoteAuth,
+  saveBridgeCredentials,
+  type BridgeRemoteAuth,
+} from './standalone-bridge-auth.js'
 import {
   saveCachedStylePresets,
   type StandaloneStylePreset,
 } from './standalone-style-and-schema.js'
 
-export const DEFAULT_ONLINE_URL = 'https://shuiqing.tech'
-const LOCAL_CONFIG_FILENAME = '.drama-bridge.json'
+export {
+  DEFAULT_ONLINE_URL,
+  detectAutoLocalServerAuth,
+  fetchBridgeJson,
+  isLocalBridgeServerUrl,
+  normalizeServerOrigin,
+  requireActiveBridgeAuth,
+  resolveStandaloneRemoteAuth,
+  type BridgeRemoteAuth,
+}
+
 const SYNC_MANIFEST_FILENAME = '.drama-bridge-sync-manifest.json'
-const GLOBAL_CRED_PATH = path.join(os.homedir(), '.config', 'drama-plus-bridge', 'credentials.json')
-const LEGACY_CUSTODY_SESSION = path.join(os.homedir(), '.cache', 'drama-plus-custody', 'session.json')
-
-export interface BridgeRemoteAuth {
-  baseUrl: string
-  token?: string
-  cookie?: string
-  basicAuth?: string
-  activeGroup?: string
-  username?: string
-  sessionId: string
-}
-
-interface StoredBridgeConfig {
-  serverUrl?: string
-  baseUrl?: string
-  token?: string
-  cookie?: string
-  basicAuth?: string
-  activeGroup?: string
-  username?: string
-  sessionId?: string
-}
-
-function readJsonIfExists<T>(filePath: string): T | null {
-  if (!fs.existsSync(filePath)) return null
-  try {
-    return JSON.parse(fs.readFileSync(filePath, 'utf8')) as T
-  } catch {
-    return null
-  }
-}
 
 function sha256Hex(content: Buffer | string): string {
   return createHash('sha256').update(content).digest('hex')
-}
-
-export function resolveStandaloneRemoteAuth(opts?: {
-  serverUrl?: string
-  baseUrl?: string
-  token?: string
-  activeGroup?: string
-  online?: boolean
-  cookieFile?: string
-  cwd?: string
-}): BridgeRemoteAuth | null {
-  const cwd = opts?.cwd ?? process.cwd()
-  const localCfg = readJsonIfExists<StoredBridgeConfig>(path.join(cwd, LOCAL_CONFIG_FILENAME))
-  const globalCfg = readJsonIfExists<StoredBridgeConfig>(GLOBAL_CRED_PATH)
-  const custodyPath = opts?.cookieFile || process.env.DRAMA_COOKIE_FILE || LEGACY_CUSTODY_SESSION
-  let legacyCfg: StoredBridgeConfig = {}
-  if (fs.existsSync(custodyPath)) {
-    const raw = fs.readFileSync(custodyPath, 'utf8').trim()
-    if (raw.startsWith('{')) {
-      try { legacyCfg = JSON.parse(raw) as StoredBridgeConfig } catch { /* ignore */ }
-    } else if (raw) {
-      legacyCfg = { cookie: raw }
-    }
-  }
-
-  const explicitUrl = opts?.serverUrl || opts?.baseUrl || process.env.DRAMA_BRIDGE_SERVER
-  const configuredUrl = localCfg?.serverUrl || localCfg?.baseUrl || globalCfg?.serverUrl || globalCfg?.baseUrl
-  const rawBaseUrl = explicitUrl
-    || (opts?.online ? (configuredUrl || legacyCfg.baseUrl || DEFAULT_ONLINE_URL) : configuredUrl)
-    || ''
-
-  const baseUrl = rawBaseUrl.trim().replace(/\/+$/u, '')
-  if (!baseUrl) return null
-
-  const sameHost = (cfgUrl?: string) => !cfgUrl || cfgUrl.replace(/\/+$/u, '') === baseUrl
-  const token = opts?.token
-    || process.env.DRAMA_BRIDGE_TOKEN
-    || (sameHost(localCfg?.serverUrl || localCfg?.baseUrl) ? localCfg?.token : undefined)
-    || (sameHost(globalCfg?.serverUrl || globalCfg?.baseUrl) ? globalCfg?.token : undefined)
-
-  return {
-    baseUrl,
-    token,
-    cookie: process.env.DRAMA_COOKIE || localCfg?.cookie || legacyCfg.cookie,
-    basicAuth: process.env.DRAMA_BASIC_AUTH || localCfg?.basicAuth || legacyCfg.basicAuth,
-    activeGroup: opts?.activeGroup || process.env.DRAMA_ACTIVE_GROUP || localCfg?.activeGroup || globalCfg?.activeGroup,
-    username: localCfg?.username || globalCfg?.username,
-    sessionId: localCfg?.sessionId || globalCfg?.sessionId || legacyCfg.sessionId || randomUUID(),
-  }
-}
-
-export async function detectAutoLocalServerAuth(): Promise<BridgeRemoteAuth | null> {
-  const ports = [...new Set([process.env.PORT, '3013', '5679'].filter(Boolean))]
-  for (const p of ports) {
-    const baseUrl = `http://127.0.0.1:${p}`
-    try {
-      const ping = await fetch(`${baseUrl}/api/v1/health`, { signal: AbortSignal.timeout(700) })
-      if (!ping.ok) continue
-      const auth: BridgeRemoteAuth = { baseUrl, sessionId: randomUUID() }
-      // Verify unauthenticated dev access works; if local login is enabled without token, skip
-      const probe = await fetch(`${baseUrl}/api/v1/script-video/style-presets`, {
-        headers: { Origin: baseUrl },
-        signal: AbortSignal.timeout(800),
-      })
-      if (probe.ok) return auth
-    } catch {
-      // try next port
-    }
-  }
-  return null
-}
-
-export async function requireActiveBridgeAuth(opts?: {
-  serverUrl?: string
-  baseUrl?: string
-  token?: string
-  activeGroup?: string
-  online?: boolean
-  cookieFile?: string
-  cwd?: string
-}): Promise<BridgeRemoteAuth> {
-  const auth = resolveStandaloneRemoteAuth(opts) ?? await detectAutoLocalServerAuth()
-  if (!auth) {
-    throw new Error(
-      '尚未连接小李短剧服务器。请先运行：node drama-bridge.mjs bind --server <站点地址> --code <网页绑定码>（或在网页复制带绑定码的开工指令）',
-    )
-  }
-  return auth
-}
-
-export async function fetchBridgeJson<T>(auth: BridgeRemoteAuth, apiPath: string, init?: RequestInit): Promise<T> {
-  const url = `${auth.baseUrl}/api/v1${apiPath}`
-  const isForm = typeof FormData !== 'undefined' && init?.body instanceof FormData
-  const headers: Record<string, string> = {
-    Accept: 'application/json',
-    Origin: auth.baseUrl,
-    'X-Script-Video-Session': auth.sessionId,
-    ...(!isForm && init?.body ? { 'Content-Type': 'application/json' } : {}),
-    ...((init?.headers as Record<string, string> | undefined) ?? {}),
-  }
-  if (auth.token) headers['X-Drama-Bridge-Token'] = auth.token
-  if (auth.activeGroup) headers['X-Drama-Active-Group'] = auth.activeGroup
-  if (auth.cookie) headers.Cookie = auth.cookie
-  if (auth.basicAuth) {
-    headers.Authorization = auth.basicAuth.startsWith('Basic ')
-      ? auth.basicAuth
-      : `Basic ${Buffer.from(auth.basicAuth, 'utf8').toString('base64')}`
-  }
-  const res = await fetch(url, { ...init, headers })
-  const payload = await res.json().catch(() => null) as { data?: T; message?: string } | null
-  if (!res.ok) {
-    const hint = res.status === 401
-      ? '（登录凭证无效或已过期，请在网页重新复制指令或运行 node drama-bridge.mjs bind 更新接入码）'
-      : ''
-    const err = new Error(`${payload?.message || `HTTP ${res.status} (${url})`}${hint}`) as Error & { status?: number }
-    err.status = res.status
-    throw err
-  }
-  return (payload && typeof payload === 'object' && 'data' in payload ? payload.data : payload) as T
-}
-
-function saveBridgeCredentials(cfg: StoredBridgeConfig, cwd = process.cwd()): void {
-  const localPath = path.join(cwd, LOCAL_CONFIG_FILENAME)
-  fs.writeFileSync(localPath, `${JSON.stringify(cfg, null, 2)}\n`, 'utf8')
-  try {
-    fs.mkdirSync(path.dirname(GLOBAL_CRED_PATH), { recursive: true })
-    fs.writeFileSync(GLOBAL_CRED_PATH, `${JSON.stringify(cfg, null, 2)}\n`, 'utf8')
-  } catch {
-    // non-fatal
-  }
 }
 
 export async function bindBridgeServer(params: {
@@ -184,10 +43,12 @@ export async function bindBridgeServer(params: {
   activeGroup?: string
   cwd?: string
 }) {
-  const baseUrl = params.serverUrl.trim().replace(/\/+$/u, '')
+  const baseUrl = normalizeServerOrigin(params.serverUrl)
   if (!baseUrl) throw new Error('请通过 --server 指定小李短剧站点地址（如 https://shuiqing.tech）')
   const cwd = params.cwd ?? process.cwd()
 
+  // Enforce online workspace isolation unless user explicitly passes --force / rebinds intentionally:
+  // note: `bind` itself IS the explicit command to bind a folder to `serverUrl`.
   let finalToken = params.token?.trim() || ''
   let username = ''
   let defaultGroupId = params.activeGroup?.trim() || ''
@@ -215,7 +76,6 @@ export async function bindBridgeServer(params: {
     username = status.username || ''
     if (!defaultGroupId && status.defaultGroupId) defaultGroupId = status.defaultGroupId
   } else {
-    // Unauthenticated local dev server bind check
     const probeAuth: BridgeRemoteAuth = { baseUrl, sessionId: randomUUID() }
     await fetchBridgeJson(probeAuth, '/script-video/style-presets')
   }
@@ -228,6 +88,7 @@ export async function bindBridgeServer(params: {
     sessionId: randomUUID(),
   }, cwd)
 
+  void LOCAL_CONFIG_FILENAME
   return { serverUrl: baseUrl, username: username || 'local', activeGroup: defaultGroupId || null, bound: true }
 }
 
@@ -249,7 +110,9 @@ export async function syncSkillsBundleFromServer(params: {
   }
 
   const manifestPath = path.join(cwd, SYNC_MANIFEST_FILENAME)
-  const prevManifest = readJsonIfExists<{ hashes?: Record<string, string> }>(manifestPath)?.hashes ?? {}
+  const prevManifestDoc = readJsonIfExists<{ serverUrl?: string; hashes?: Record<string, string> }>(manifestPath)
+  const sameOriginSync = !prevManifestDoc?.serverUrl || normalizeServerOrigin(prevManifestDoc.serverUrl) === params.auth.baseUrl
+  const prevManifest = sameOriginSync ? (prevManifestDoc?.hashes ?? {}) : {}
   const nextManifest: Record<string, string> = { ...prevManifest }
   const updatedFiles: string[] = []
   const preservedLocalEdits: string[] = []
@@ -284,9 +147,12 @@ export async function syncSkillsBundleFromServer(params: {
     updatedFiles.push(cleanRel)
   }
 
-  fs.writeFileSync(manifestPath, JSON.stringify({ syncedAt: bundle.generatedAt, hashes: nextManifest }, null, 2), 'utf8')
+  fs.writeFileSync(
+    manifestPath,
+    JSON.stringify({ serverUrl: params.auth.baseUrl, syncedAt: bundle.generatedAt, hashes: nextManifest }, null, 2),
+    'utf8',
+  )
 
-  // If the user runs from a standalone workspace with root ./drama-bridge.mjs, self-update it too
   const syncedBridgeDist = path.join(cwd, '.agents', 'skills', 'drama-plus-bridge', 'runtime', 'drama-bridge.mjs')
   const rootBridgeMjs = path.join(cwd, 'drama-bridge.mjs')
   if (fs.existsSync(syncedBridgeDist) && fs.existsSync(rootBridgeMjs)) {
@@ -357,8 +223,9 @@ export async function pushLocalSkillToServer(params: {
 
   const pushedFiles: string[] = []
   const manifestPath = path.join(cwd, SYNC_MANIFEST_FILENAME)
-  const manifest = readJsonIfExists<{ syncedAt?: string; hashes?: Record<string, string> }>(manifestPath) ?? { hashes: {} }
-  const hashes = manifest.hashes ?? {}
+  const manifest = readJsonIfExists<{ serverUrl?: string; syncedAt?: string; hashes?: Record<string, string> }>(manifestPath) ?? { hashes: {} }
+  const sameOrigin = !manifest.serverUrl || normalizeServerOrigin(manifest.serverUrl) === params.auth.baseUrl
+  const hashes = sameOrigin ? (manifest.hashes ?? {}) : {}
 
   const walkPush = async (dir: string, relPrefix: string) => {
     for (const ent of fs.readdirSync(dir, { withFileTypes: true })) {
@@ -367,7 +234,7 @@ export async function pushLocalSkillToServer(params: {
       const rel = relPrefix ? `${relPrefix}/${ent.name}` : ent.name
       if (ent.isDirectory()) {
         await walkPush(abs, rel)
-      } else if (ent.isFile() && /\.(?:md|txt|json|yaml|yml)$/iu.test(ent.name)) {
+      } else if (ent.isFile() && /\.(?:md|txt|json|ya?ml|mjs|cjs|js|py|ts|sh)$/iu.test(ent.name)) {
         const content = fs.readFileSync(abs, 'utf8')
         const fullRel = `.agents/skills/${stageDir}/${params.skillId}/${rel}`
         const curHash = sha256Hex(content)
@@ -384,7 +251,7 @@ export async function pushLocalSkillToServer(params: {
   }
 
   await walkPush(localDir, '')
-  fs.writeFileSync(manifestPath, JSON.stringify({ ...manifest, hashes }, null, 2), 'utf8')
+  fs.writeFileSync(manifestPath, JSON.stringify({ ...manifest, serverUrl: params.auth.baseUrl, hashes }, null, 2), 'utf8')
   return { stage: params.stage, targetId, createdNew, pushedFiles }
 }
 

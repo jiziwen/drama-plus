@@ -946,6 +946,11 @@ onBeforeUnmount(() => {
 
 <style>
 .ai-chat-shell {
+  --font-body: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  --font-display: var(--font-body);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: auto;
+  -moz-osx-font-smoothing: auto;
   display: grid;
   grid-template-columns: 270px minmax(0, 1fr);
   flex: 1;

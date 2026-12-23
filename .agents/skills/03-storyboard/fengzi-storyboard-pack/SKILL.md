@@ -37,7 +37,7 @@ description: >-
 
 | 输入体量 | 启用模式 | 核心机制 |
 | :--- | :--- | :--- |
-| **1–3 集（单集/短篇）** | **模式 A：当前对话逐集精作** | 读母本规范与示范 → 逐集写轴线表与纯文本分镜 → 每集跑 `qc_and_pack.py` 至 `ALL 8 QC GATES PASSED` → 交付双产物 |
+| **1–3 集（单集/短篇）** | **模式 A：当前对话逐集精作** | 读母本规范与示范 → 逐集写轴线表与纯文本分镜 → 每集跑 `qc_and_pack.mjs` 至 `ALL 8 QC GATES PASSED` → 交付双产物 |
 | **≥ 4 集 / 整卷 / 全本** | **模式 B：全自动多聊天框流水线** | 拆集预检与锚点生成 → 5 集/框独立侧边栏聊天框滚动 5 并发 → 框内逐集 8 重硬门禁 → 4 分钟定时巡检自动补位 → 合并打包与全量模型/完整性终审 |
 
 ---
@@ -45,7 +45,7 @@ description: >-
 ## 模式 A：单集 / 短篇（1–3 集）四步执行
 
 1. 用 `read_file` 阅读 [storyboard-director-spec.md](./references/storyboard-director-spec.md)、[009-director-craft-and-camera.md](./references/009-director-craft-and-camera.md) 与 [gold-segment-exemplar.md](./references/gold-segment-exemplar.md)（复杂大场面可按需局部查阅 `references/source-pack/`）。
-2. 若源剧本包含多集，先运行 `split_and_index_series.py` 拆入 `<out_dir>/_episodes_src/epNNN.txt`；若为单集文件，可直接传 `--script`。
+2. 若源剧本包含多集，先运行 `split_and_index_series.mjs` 拆入 `<out_dir>/_episodes_src/epNNN.txt`；若为单集文件，可直接传 `--script`。
 3. 按集号顺序**逐集执行**：
    - 写零 Markdown 的 180° 轴线与资产白名单锁死表至 `<out_dir>/_work/epNNN_axis.txt`；
    - 按规范写完整集纯文本分镜至 `<out_dir>/_work/epNNN_draft.txt`；
@@ -101,7 +101,7 @@ node .agents/skills/03-storyboard/fengzi-storyboard-pack/scripts/multi_chat_orch
 ### 第 3 步：巡检监控与异常自愈（零人工干预）
 
 每轮 4 分钟巡检自动执行：
-1. 跑 `multi_chat_orchestrator.py --out-dir "<输出目录>" --drama-name "<剧名>" --tick --max-concurrent 5` 自动补位；
+1. 跑 `multi_chat_orchestrator.mjs --out-dir "<输出目录>" --drama-name "<剧名>" --tick --max-concurrent 5` 自动补位；
 2. 若看板出现 `[WARN] Incomplete IDLE batches`：
    - 先读取该 `cid` 的 `transcript.jsonl` 尾部排查原因（区分偶发中断 vs. 质检脚本边界情况）；
    - 如属偶发中断，直接运行 `--launch <batch_key> --force`（**自动跳过已落盘集数，仅对缺失集数续跑**）；

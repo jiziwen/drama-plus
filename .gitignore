@@ -51,6 +51,7 @@ data/libtv/
 data/workspace/
 data/agy-studio/
 .agents/skills/**/.backup.json
+.agents/skills/**/.history.json
 
 # Config
 configs/config.yaml

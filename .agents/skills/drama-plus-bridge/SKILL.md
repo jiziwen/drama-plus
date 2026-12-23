@@ -47,7 +47,7 @@ node .agents/skills/drama-plus-bridge/runtime/drama-bridge.mjs <command> [flags]
 2. **0-Token 拆章建窗**：`... cli.ts chunk-novel --novel "<小说.txt>" --drama "<剧名>"`
 3. **按窗滚动规划**：逐窗读取 `windows/win_NNN.txt`，写出 `win_N_reg_delta.json` 与 `win_N_plan.json`，然后运行：
    `... cli.ts slice-windows --drama "<剧名>"`（自动锁定首见角色音色合并 `registries.json`，并物理切出单集几千字原文 `episodes_src/epNNNN.txt`）。
-4. **分集写盘与 9 重校验**：按 `episodes_src/epNNNN.txt` 写出 `ep001.md ...`，逐集跑纯 Node `validate-script ep001.md ...`（或 `validate_script.mjs`）至 0 Error。
+4. **分集写盘与 9 重校验**：按 `episodes_src/epNNNN.txt` 写出 `ep001.md ...`，调用所选剧本 Skill 自带的纯 Node 独立脚本 `node .agents/skills/01-script/<skill-id>/scripts/validate_script.mjs ep001.md ...` 至 0 Error。
 5. **打包与交付（双模式）**：
    - 打包：`... cli.ts pack-stage1 --drama "<剧名>" --style "<画风名或value>"` → 产出 `<剧名>_01_剧本包.drama-pack.json`（可直接在网页拖入）；
    - 如用户要求直接推入本机/线上项目：`... cli.ts push-pack --pack "<01_剧本包路径>" --create --title "<剧名>"`。
@@ -58,15 +58,15 @@ node .agents/skills/drama-plus-bridge/runtime/drama-bridge.mjs <command> [flags]
    - 运行纯净直通打包（**0 代码提示词注入、0 三视图外框篡改、0 流派词误拦**，仅做数据结构与平台通用防 400 校验及 `assetTransfer.ready` 计算）：
      `... cli.ts pack-stage2 --drama "<剧名>" --assets "data/agy-studio/<剧名>/assets-raw" [--style "<画风>"]`
 2. **若选用站内原装 `drama-asset-pack`（标准 0.618 三视图提资产）**：
-   - 调用纯 Node `compile-assets`（或 `.agents/skills/02-assets/drama-asset-pack/scripts/compile_and_pack.mjs`）完成按资产裁剪画风、0.618 三视图/入口相对坐标三宫格组装与专属门禁后打包：
-     `node drama-bridge.mjs compile-assets --drama "<剧名>" --style "<画风>" --assets "data/agy-studio/<剧名>/assets-raw"`
+   - 直接调用该 Skill 自带的独立纯 Node 编译与门禁脚本（完成按资产裁剪画风、0.618 三视图/入口相对坐标三宫格组装与专属门禁后产出 `02_资产包.drama-pack.json`）：
+     `node .agents/skills/02-assets/drama-asset-pack/scripts/compile_and_pack.mjs --drama "<剧名>" --style "<画风>" --assets "data/agy-studio/<剧名>/assets-raw"`
 3. 用户可在网页拖入产出的 `<剧名>_02_资产包.drama-pack.json`，或运行 `push-pack --pack "<02_资产包路径>" --project "<projectId>"` 无损增量导入（保留阶段 1 全部剧本），随后在网页可视化抽图与配角色音色。
 
 ### 阶段 3：定稿剧本 + 真实资产白名单 → `03_分镜包.drama-pack.json`（配合 `fengzi-storyboard-pack` / 小苏记 / 韩系 Skill）
 1. **0-Token 拉取项目定稿剧本与真实资产白名单**：
    `... cli.ts pull-project --project "<projectId或剧名>" --work-dir "data/agy-studio/<剧名>"`
    - 自动导出 `episodes-input.md` 与 `storyboard-out/_pipeline/project_assets_whitelist.json` + `project_assets_brief.md`（含画风画质头锁定规则与群演白名单）。
-2. 按所选分镜 Skill 生成分镜并通过纯 Node `qc-storyboard --project-assets ...`（或 `qc_and_pack.mjs`）硬质检合出 `merged-pack.json`。
+2. 按所选分镜 Skill 生成分镜并运行该 Skill 自带的纯 Node 质检脚本 `node .agents/skills/03-storyboard/<skill-id>/scripts/qc_and_pack.mjs --project-assets ...` 硬质检合出 `merged-pack.json`。
 3. **打包与交付**：
    `... cli.ts pack-stage3 --drama "<剧名>" --merged "data/agy-studio/<剧名>/storyboard-out/merged-pack.json" --style "<画风>"`
    - 产出 `<剧名>_03_分镜包.drama-pack.json`；网页拖入或 `push-pack --project "<projectId>"` 无损增量导入（100% 保留阶段 1 剧本与阶段 2 已生好的资产图片和角色配音）。

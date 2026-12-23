@@ -12,10 +12,11 @@ export interface BridgeBundleFileEntry {
   encoding: 'utf8' | 'base64'
 }
 
-const TEXT_FILE_RE = /\.(?:md|txt|json|yaml|yml|mjs|js|cjs)$/iu
+const TEXT_FILE_RE = /\.(?:md|txt|json|ya?ml|mjs|js|cjs|py|sh)$/iu
 const SKIP_NAMES = new Set([
   '.DS_Store',
   '.backup.json',
+  '.history.json',
   '__pycache__',
   'node_modules',
   '.git',
@@ -84,7 +85,7 @@ export async function buildDramaSkillsSyncBundle(rootDir: string) {
     const absStage = path.join(rootDir, '.agents', 'skills', stageFolder)
     await collectDirFiles(absStage, `.agents/skills/${stageFolder}`, files, {
       skipTsSource: true,
-      skipPyLegacy: true,
+      skipPyLegacy: false,
     })
   }
 

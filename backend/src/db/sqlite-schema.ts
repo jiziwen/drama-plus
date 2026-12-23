@@ -362,18 +362,6 @@ export const sqliteSchemaStatements = [
     value TEXT NOT NULL,
     updated_at TEXT NOT NULL
   )`,
-  `CREATE TABLE IF NOT EXISTS downmarket_dramas (
-    id TEXT PRIMARY KEY,
-    title TEXT NOT NULL,
-    revision INTEGER NOT NULL,
-    document TEXT NOT NULL,
-    lease_until INTEGER NOT NULL DEFAULT 0,
-    updated_at TEXT NOT NULL
-  )`,
-  `CREATE TABLE IF NOT EXISTS downmarket_drama_references (
-    drama_id TEXT PRIMARY KEY REFERENCES downmarket_dramas(id) ON DELETE CASCADE,
-    source TEXT NOT NULL
-  )`,
   `CREATE TABLE IF NOT EXISTS novel_projects (
     id TEXT PRIMARY KEY,
     title TEXT NOT NULL,
@@ -552,7 +540,6 @@ export function initSqliteSchema(sqlite: Database.Database) {
     ai_service_configs: { video_cli_account_id: 'TEXT', owner_username: 'TEXT', owner_group_id: 'TEXT' },
     api_call_logs: { owner_username: 'TEXT', owner_group_id: 'TEXT' },
     sys_task: { owner_username: 'TEXT', owner_group_id: 'TEXT' },
-    downmarket_dramas: { owner_username: 'TEXT', owner_group_id: 'TEXT' },
     novel_projects: { owner_username: 'TEXT', owner_group_id: 'TEXT' },
     ai_chats: { owner_username: 'TEXT', owner_group_id: 'TEXT' },
   }
@@ -568,7 +555,6 @@ export function initSqliteSchema(sqlite: Database.Database) {
     ON dramas(script_project_id) WHERE script_project_id IS NOT NULL`)
   sqlite.exec(`CREATE INDEX IF NOT EXISTS idx_api_call_logs_owner_group ON api_call_logs(owner_group_id, id)`)
   sqlite.exec(`CREATE INDEX IF NOT EXISTS idx_sys_task_owner_group ON sys_task(owner_group_id, id)`)
-  sqlite.exec(`CREATE INDEX IF NOT EXISTS idx_downmarket_dramas_owner_group ON downmarket_dramas(owner_group_id)`)
   sqlite.exec(`CREATE INDEX IF NOT EXISTS idx_novel_projects_owner_group ON novel_projects(owner_group_id)`)
   sqlite.exec(`CREATE INDEX IF NOT EXISTS idx_ai_chats_owner_group ON ai_chats(owner_group_id)`)
   sqlite.exec(`CREATE INDEX IF NOT EXISTS idx_ai_service_configs_owner_group ON ai_service_configs(owner_group_id)`)

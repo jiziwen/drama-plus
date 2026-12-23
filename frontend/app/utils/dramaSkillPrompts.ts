@@ -6,6 +6,27 @@ import type {
 
 export type DramaWorkspaceMode = 'team-zero-code' | 'local-repo'
 
+export function isLocalStudioOrigin(rawOrigin?: string): boolean {
+  const clean = String(rawOrigin || '').trim().replace(/\/+$/u, '')
+  if (!clean) return false
+  try {
+    const u = new URL(clean)
+    const h = u.hostname.toLowerCase().replace(/^\[|\]$/gu, '')
+    return (
+      h === 'localhost'
+      || h === '127.0.0.1'
+      || h === '0.0.0.0'
+      || h === '::1'
+      || h.endsWith('.local')
+      || /^192\.168\.\d+\.\d+$/u.test(h)
+      || /^10\.\d+\.\d+\.\d+$/u.test(h)
+      || /^172\.(?:1[6-9]|2\d|3[01])\.\d+\.\d+$/u.test(h)
+    )
+  } catch {
+    return false
+  }
+}
+
 const STAGE_TITLES: Record<DramaSkillStage, string> = {
   novel: '小说转剧本',
   assets: '剧本提资产',
@@ -21,28 +42,38 @@ export function formatRunScopeAndDest(
   customScope: string,
   destination: 'local' | 'online' | 'pack',
   workspaceMode: DramaWorkspaceMode = 'team-zero-code',
+  serverOrigin?: string,
 ) {
+  const isLocalSite = serverOrigin ? isLocalStudioOrigin(serverOrigin) : true
+  // Online sites strictly enforce pushing only to the online site itself
+  const effectiveDest: 'local' | 'online' | 'pack' = isLocalSite ? destination : 'local'
+  const effectiveWs: DramaWorkspaceMode = isLocalSite ? workspaceMode : 'team-zero-code'
+
   const scopeText = scopeMode === 'trial1'
     ? '先只试跑第 1 集验收效果'
     : scopeMode === 'trial'
       ? '先试跑第 1-3 集验收效果'
       : scopeMode === 'custom'
         ? (customScope.trim() || '指定集数')
-        : '处理全部未完成集数（先检查断点自动跳过已完成部分）'
+        : '处理全部未完成集数（已做完的集数自动跳过）'
 
-  const cliName = workspaceMode === 'team-zero-code' ? 'node drama-bridge.mjs' : 'drama-plus-bridge'
-  const onlineFlag = workspaceMode === 'local-repo' && destination === 'online' ? ' --online' : ''
-  const targetLabel = destination === 'online' ? '线上项目' : '当前站点项目'
+  const cliName = effectiveWs === 'team-zero-code' ? 'node drama-bridge.mjs' : 'drama-plus-bridge'
+  const onlineFlag = effectiveDest === 'online' ? ' --online' : ''
+  const targetLabel = !isLocalSite
+    ? '当前线上项目'
+    : effectiveDest === 'online'
+      ? '线上项目 (https://shuiqing.tech)'
+      : '本机项目'
 
-  const deliveryText = destination === 'pack'
+  const deliveryText = effectiveDest === 'pack'
     ? '完成后打包产出对应的 .drama-pack.json'
     : `每步完成后通过 ${cliName} push-pack${onlineFlag} 直推到${targetLabel}`
 
-  const finalPushText = destination === 'pack'
+  const finalPushText = effectiveDest === 'pack'
     ? '打包产出对应的 .drama-pack.json'
     : `通过 ${cliName} push-pack${onlineFlag} 直推到${targetLabel}`
 
-  return { scopeText, deliveryText, finalPushText }
+  return { scopeText, deliveryText, finalPushText, effectiveDest, effectiveWs }
 }
 
 function buildTeamBootstrapBlock(opts: {
@@ -50,6 +81,7 @@ function buildTeamBootstrapBlock(opts: {
   bindCode?: string
   novelFileName?: string
   needsNovelPull?: boolean
+  crossPushOnline?: boolean
 }): string {
   const origin = (opts.serverOrigin || 'https://shuiqing.tech').replace(/\/+$/u, '')
   const code = opts.bindCode || '<点击复制时自动签发15分钟免登录绑定码>'
@@ -71,7 +103,10 @@ function buildTeamBootstrapBlock(opts: {
   if (opts.needsNovelPull && opts.novelFileName) {
     lines.push(`- 同步完成后拉取本剧小说原文：\`node drama-bridge.mjs pull-novel --novel "${opts.novelFileName}"\`（自动落盘至 \`data/agy-studio/novels/${opts.novelFileName}\`）`)
   }
-  lines.push('- 若对话中我要求修改或沉淀 Skill 规则，改完本地 `TUNING.md` 后请先问我“直接更新团队共用规则，还是另存为个人副本”，确认后用 `node drama-bridge.mjs push-skill` 写回网页。')
+  if (opts.crossPushOnline) {
+    lines.push('- 本次在本机拉取规则与小说，最终制作包通过 `node drama-bridge.mjs push-pack --online ...` 跨环境直推线上 `https://shuiqing.tech`（凭证按域名独立并存、互不覆盖；若本机尚未保存过线上凭证，请提示我在线上站点复制一次绑定码执行 `bind --server "https://shuiqing.tech" --code <线上绑定码> --no-sync`）。')
+  }
+  lines.push('- 若对话中我要求修改任何 Skill 规则、配置或 `scripts/*` 执行脚本（无论是加调优要求、改 SKILL.md 参考文档，还是改 `.mjs`/`.js`/`.py` 校验执行文件），改完本地文件后请立即自动执行 `node drama-bridge.mjs push-skill --stage <novel|assets|storyboard> --id <skillId>` 推回网页（除非我明确要求另存为新副本才加 `--as-copy`），并提醒我可在网页「短剧工坊」右侧实时查看「原来是啥 ↔ 现在改成了啥」对比与一键撤回。')
   return lines.join('\n')
 }
 
@@ -99,14 +134,15 @@ export function buildDramaSkillRunPrompt(opts: {
   const title = opts.dramaTitle.trim() || (isCoCreate ? '待定新剧' : '未命名短剧')
   const style = opts.styleName.trim() || '待选画风'
   const stageName = stageLabel(opts.skill.stage)
-  const { scopeText, deliveryText, finalPushText } = formatRunScopeAndDest(
+  const { scopeText, deliveryText, finalPushText, effectiveDest, effectiveWs } = formatRunScopeAndDest(
     opts.scopeMode,
     opts.customScope,
     opts.destination,
     wsMode,
+    opts.serverOrigin,
   )
   const novelFileName = extractFileName(opts.novelRelPath)
-  const bridgeRef = wsMode === 'team-zero-code' ? 'node drama-bridge.mjs' : 'drama-plus-bridge'
+  const bridgeRef = effectiveWs === 'team-zero-code' ? 'node drama-bridge.mjs' : 'drama-plus-bridge'
 
   let corePrompt: string
   if (isCoCreate) {
@@ -121,13 +157,14 @@ export function buildDramaSkillRunPrompt(opts: {
     corePrompt = `请使用 Skill【${opts.skill.displayName}】（${opts.skill.relDir}/SKILL.md，并优先遵守同目录 TUNING.md 启用项）配合 ${bridgeRef} 执行《${title}》的【${stageName}】${novelClause}：锁定画风「${style}」，范围：${scopeText}，${deliveryText}。`
   }
 
-  if (wsMode !== 'team-zero-code') return corePrompt
+  if (effectiveWs !== 'team-zero-code') return corePrompt
 
   const bootstrap = buildTeamBootstrapBlock({
     serverOrigin: opts.serverOrigin,
     bindCode: opts.bindCode,
     novelFileName,
     needsNovelPull: opts.skill.stage === 'novel' && Boolean(novelFileName),
+    crossPushOnline: effectiveDest === 'online' && Boolean(opts.serverOrigin && isLocalStudioOrigin(opts.serverOrigin)),
   })
   return `${corePrompt}\n\n${bootstrap}`
 }
@@ -152,14 +189,15 @@ export function buildDramaSuiteRunPrompt(opts: {
   const isCoCreate = opts.scriptWorkflowMode === 'co-create'
   const title = opts.dramaTitle.trim() || (isCoCreate ? '待定新剧' : '未命名短剧')
   const style = opts.styleName.trim() || '待选画风'
-  const { scopeText, deliveryText, finalPushText } = formatRunScopeAndDest(
+  const { scopeText, deliveryText, finalPushText, effectiveDest, effectiveWs } = formatRunScopeAndDest(
     opts.scopeMode,
     opts.customScope,
     opts.destination,
     wsMode,
+    opts.serverOrigin,
   )
   const novelFileName = extractFileName(opts.novelRelPath)
-  const bridgeRef = wsMode === 'team-zero-code' ? 'node drama-bridge.mjs' : 'drama-plus-bridge'
+  const bridgeRef = effectiveWs === 'team-zero-code' ? 'node drama-bridge.mjs' : 'drama-plus-bridge'
 
   let lines: string[]
   if (isCoCreate) {
@@ -190,7 +228,7 @@ export function buildDramaSuiteRunPrompt(opts: {
     ]
   }
 
-  if (wsMode === 'team-zero-code') {
+  if (effectiveWs === 'team-zero-code') {
     lines.push(
       '',
       buildTeamBootstrapBlock({
@@ -198,9 +236,37 @@ export function buildDramaSuiteRunPrompt(opts: {
         bindCode: opts.bindCode,
         novelFileName,
         needsNovelPull: Boolean(novelFileName),
+        crossPushOnline: effectiveDest === 'online' && Boolean(opts.serverOrigin && isLocalStudioOrigin(opts.serverOrigin)),
       }),
     )
   }
 
   return lines.join('\n')
+}
+
+export function buildQuickConnectWorkspacePrompt(opts?: {
+  serverOrigin?: string
+  bindCode?: string
+}): string {
+  const origin = (opts?.serverOrigin || 'https://shuiqing.tech').replace(/\/+$/u, '')
+  const code = opts?.bindCode || '<点击复制时自动签发15分钟免登录绑定码>'
+  const hasRealCode = Boolean(opts?.bindCode && !opts.bindCode.startsWith('<'))
+  const bridgeDownloadUrl = hasRealCode
+    ? `${origin}/api/v1/drama-skills/bridge.mjs?code=${encodeURIComponent(code)}`
+    : `${origin}/api/v1/drama-skills/bridge.mjs`
+
+  const bootstrapCmd = hasRealCode
+    ? `node -e "const fs=require('fs');(async()=>{if(!fs.existsSync('drama-bridge.mjs')){const r=await fetch('${bridgeDownloadUrl}');if(!r.ok)throw new Error('HTTP '+r.status);fs.writeFileSync('drama-bridge.mjs',await r.text());}})()" && node drama-bridge.mjs sync --server "${origin}" --code "${code}"`
+    : `node drama-bridge.mjs sync`
+
+  return [
+    '请把当前空文件夹连接为我的「小李短剧 AI 工作台」（纯 Node 零代码模式，无需项目源码与 Python）：',
+    '1. 先在当前目录执行下方命令，自动拉取单文件桥接器 `drama-bridge.mjs` 以及网站上的全部三段创作规则、参考文档、纯 Node 校验/打包脚本与全局画风预设：',
+    `   \`${bootstrapCmd}\``,
+    '2. 若当前目录还没有 `AGENTS.md`，请顺手生成一份简短的本地 `AGENTS.md` 备忘：注明后续在此目录对话先跑 `node drama-bridge.mjs sync` 保持最新；凡修改任何 `.agents/skills/<01-script|02-assets|03-storyboard>/<id>/` 下的规则文档或 `scripts/*` 执行文件后，必须立即自动执行 `node drama-bridge.mjs push-skill --stage <novel|assets|storyboard> --id <id>` 推回网站。',
+    '3. 同步完成后，请先不要自动开跑任何剧本，用简短大白话告诉我已连接就绪，并问我今天想做什么：',
+    '   - ① 查看或修改某套创作规则/配置（改完你自动推回网站，我在网页上实时看「原来是啥 ↔ 现在改成了啥」对比）；',
+    '   - ② 开一部新短剧（先陪我聊剧本共创，或拉取小说直接转剧本）；',
+    '   - ③ 继续推进我账号下已有的短剧项目（可先用 `node drama-bridge.mjs projects` 列出供我选择）。',
+  ].join('\n')
 }

@@ -18,7 +18,7 @@ import {
   validateStage3StoryboardsGate,
 } from '../../.agents/skills/drama-plus-bridge/scripts/lib/pack-gates.js'
 import { buildStage2AssetPack } from '../../.agents/skills/drama-plus-bridge/scripts/lib/packs.js'
-import { compileAndBuildStandardThreeViewAssetPack } from '../../.agents/skills/02-assets/drama-asset-pack/scripts/compile_and_pack.js'
+import { compileAndBuildStandardThreeViewAssetPack } from '../../.agents/skills/02-assets/drama-asset-pack/scripts/compile_and_pack.mjs'
 
 function buildTestZip(entries: Record<string, string>): Promise<Buffer> {
   return new Promise((resolve, reject) => {
@@ -49,6 +49,7 @@ test('real workspace .agents/skills/01-script, 02-assets, 03-storyboard are all 
   assert.ok(byStage('storyboard').includes('female-storyboard-pack'))
   assert.ok(byStage('storyboard').includes('xiaosuji-aesthetic-asset-storyboard'))
   assert.ok(byStage('storyboard').includes('short-drama-director-custom'))
+  assert.ok(skills.every(s => s.builtin === true), 'all default repository skills must be marked builtin')
 
   const suites = await listDramaSkillSuites(DEFAULT_REPO_ROOT)
   const femaleSuite = suites.find(s => s.id === 'female-full')
@@ -139,13 +140,30 @@ test('drama-skills routes support zip/blank/copy creation, Agy chat TUNING.md sy
     assert.equal(undone.activeRuleCount, 0)
     assert.equal(undone.hasUndo, false)
 
-    // 4. Web UI rule update + export .zip + minimum-1-skill delete guard
+    // 4. Web UI rule update + file history diff fields + reset-baseline + export .zip
     const ruleRes = await app.request(`/drama-skills/storyboard/${uploaded.id}/rules`, {
       method: 'PUT',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ rules: [{ text: '段缝必须拉开一级景别硬切', enabled: true, fromChat: false }] }),
     })
     assert.equal(ruleRes.status, 200)
+
+    const diffFileRes = await app.request(`/drama-skills/storyboard/${uploaded.id}/file?path=TUNING.md`)
+    assert.equal(diffFileRes.status, 200)
+    const diffFilePayload = ((await diffFileRes.json()) as {
+      data: { content: string; previousContent: string; baselineContent: string; hasRecentDiff: boolean; hasBaselineDiff: boolean }
+    }).data
+    assert.equal(diffFilePayload.hasRecentDiff, true)
+    assert.equal(diffFilePayload.hasBaselineDiff, true)
+    assert.match(diffFilePayload.content, /段缝必须拉开一级景别硬切/u)
+    assert.doesNotMatch(diffFilePayload.previousContent, /段缝必须拉开一级景别硬切/u)
+
+    const resetBaseRes = await app.request(`/drama-skills/storyboard/${uploaded.id}/reset-baseline`, { method: 'POST' })
+    assert.equal(resetBaseRes.status, 200)
+    const resetItem = ((await resetBaseRes.json()) as { data: { hasUndo: boolean; hasBaselineDiff: boolean; activeRuleCount: number } }).data
+    assert.equal(resetItem.hasUndo, false)
+    assert.equal(resetItem.hasBaselineDiff, false)
+    assert.equal(resetItem.activeRuleCount, 0)
 
     const expRes = await app.request(`/drama-skills/storyboard/${uploaded.id}/export`)
     assert.equal(expRes.status, 200)
@@ -183,6 +201,13 @@ test('drama-skills routes support zip/blank/copy creation, Agy chat TUNING.md sy
       data: { suites: Array<{ id: string }> }
     }).data.suites
     assert.ok(!suitesAfterSkillDel.some(s => s.id === linkedSuiteId), 'Referencing suite should be pruned when skill is deleted')
+
+    // Built-in skill IDs cannot be deleted even when multiple skills exist in the stage
+    const builtinSkillDir = path.join(repoRoot, '.agents', 'skills', '01-script', 'novel-to-standard-script')
+    await fs.mkdir(builtinSkillDir, { recursive: true })
+    await fs.writeFile(path.join(builtinSkillDir, 'SKILL.md'), '# Builtin V6.4\n', 'utf8')
+    const blockedBuiltinDel = await app.request('/drama-skills/novel/novel-to-standard-script', { method: 'DELETE' })
+    assert.equal(blockedBuiltinDel.status, 400)
 
     // 5. Auto-detect local pack in data/agy-studio/ and 1-click import into project store
     const studioDramaDir = path.join(dataRoot, 'agy-studio', '测试暗卫剧')

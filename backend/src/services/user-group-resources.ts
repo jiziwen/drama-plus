@@ -16,7 +16,6 @@ export const ASSIGNABLE_RESOURCE_KINDS = [
   'ai_config',
   'legacy_drama',
   'novel_project',
-  'downmarket_drama',
   'ai_chat',
   'storyboard_template',
   'combat_template',
@@ -63,8 +62,6 @@ export async function releaseGroupResourcesToPool(store: ScriptVideoStore, group
   db.transaction(tx => {
     released += tx.update(schema.novelProjects).set({ ownerGroupId: null, ownerUsername: null })
       .where(inArray(schema.novelProjects.ownerGroupId, ids)).run().changes
-    released += tx.update(schema.downmarketDramas).set({ ownerGroupId: null, ownerUsername: null })
-      .where(inArray(schema.downmarketDramas.ownerGroupId, ids)).run().changes
     released += tx.update(schema.aiChats).set({ ownerGroupId: null, ownerUsername: null })
       .where(inArray(schema.aiChats.ownerGroupId, ids)).run().changes
     released += tx.update(schema.dramas).set({ ownerGroupId: null, ownerUsername: null })
@@ -93,8 +90,6 @@ export async function releasePersonalResourcesToPool(store: ScriptVideoStore, us
       .where(and(isNull(schema.aiServiceConfigs.ownerGroupId), eq(schema.aiServiceConfigs.ownerUsername, clean))).run().changes
     released += tx.update(schema.novelProjects).set({ ownerUsername: null })
       .where(and(isNull(schema.novelProjects.ownerGroupId), eq(schema.novelProjects.ownerUsername, clean))).run().changes
-    released += tx.update(schema.downmarketDramas).set({ ownerUsername: null })
-      .where(and(isNull(schema.downmarketDramas.ownerGroupId), eq(schema.downmarketDramas.ownerUsername, clean))).run().changes
     released += tx.update(schema.aiChats).set({ ownerUsername: null })
       .where(and(isNull(schema.aiChats.ownerGroupId), eq(schema.aiChats.ownerUsername, clean))).run().changes
     released += tx.update(schema.dramas).set({ ownerUsername: null })
@@ -139,7 +134,6 @@ export async function reconcileUserGroupInvariants(store: ScriptVideoStore, extr
     tx.update(schema.dramas).set({ ownerGroupId: null, ownerUsername: null }).where(orphanWhere(schema.dramas.ownerGroupId)).run()
     tx.update(schema.sysTask).set({ ownerGroupId: null, ownerUsername: null }).where(orphanWhere(schema.sysTask.ownerGroupId)).run()
     tx.update(schema.apiCallLogs).set({ ownerGroupId: null, ownerUsername: null }).where(orphanWhere(schema.apiCallLogs.ownerGroupId)).run()
-    tx.update(schema.downmarketDramas).set({ ownerGroupId: null, ownerUsername: null }).where(orphanWhere(schema.downmarketDramas.ownerGroupId)).run()
     tx.update(schema.novelProjects).set({ ownerGroupId: null, ownerUsername: null }).where(orphanWhere(schema.novelProjects.ownerGroupId)).run()
     tx.update(schema.aiChats).set({ ownerGroupId: null, ownerUsername: null }).where(orphanWhere(schema.aiChats.ownerGroupId)).run()
   })
@@ -251,23 +245,6 @@ export async function collectAllAdminResources(
       ownerGroupId: normalizeGroupId(n.ownerGroupId),
       ownerUsername: n.ownerUsername ?? null,
       updatedAt: n.updatedAt || '',
-    })
-  }
-
-  for (const d of db.select({
-    id: schema.downmarketDramas.id,
-    title: schema.downmarketDramas.title,
-    ownerGroupId: schema.downmarketDramas.ownerGroupId,
-    ownerUsername: schema.downmarketDramas.ownerUsername,
-    updatedAt: schema.downmarketDramas.updatedAt,
-  }).from(schema.downmarketDramas).orderBy(desc(schema.downmarketDramas.updatedAt)).all()) {
-    items.push({
-      kind: 'downmarket_drama',
-      id: d.id,
-      title: d.title,
-      ownerGroupId: normalizeGroupId(d.ownerGroupId),
-      ownerUsername: d.ownerUsername ?? null,
-      updatedAt: d.updatedAt || '',
     })
   }
 
@@ -389,11 +366,6 @@ export async function assignResourcesToGroup(
       }
       case 'novel_project': {
         const res = db.update(schema.novelProjects).set(ownerPatch).where(eq(schema.novelProjects.id, item.id)).run()
-        if (res.changes > 0) updated++
-        break
-      }
-      case 'downmarket_drama': {
-        const res = db.update(schema.downmarketDramas).set(ownerPatch).where(eq(schema.downmarketDramas.id, item.id)).run()
         if (res.changes > 0) updated++
         break
       }

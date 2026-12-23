@@ -117,8 +117,24 @@ export function friendlySkillFileLabel(relPath: string): string {
   return clean.replace(/\.md$/iu, '')
 }
 
-export function fetchDramaSkillsOverview() {
-  return api.get<DramaSkillsOverview>('/drama-skills')
+let cachedOverviewSnapshot: DramaSkillsOverview | null = null
+
+export function getCachedDramaSkillsOverview(): DramaSkillsOverview | null {
+  return cachedOverviewSnapshot
+}
+
+export function setCachedDramaSkillsOverview(next: DramaSkillsOverview | null): void {
+  cachedOverviewSnapshot = next
+}
+
+export async function fetchDramaSkillsOverview() {
+  const res = await api.get<DramaSkillsOverview>('/drama-skills')
+  cachedOverviewSnapshot = res
+  return res
+}
+
+export function fetchDramaSkillRevisions() {
+  return api.get<{ revisions: Record<string, string> }>('/drama-skills/revisions')
 }
 
 export function createDramaSkillApi(payload: {

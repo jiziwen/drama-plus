@@ -13,6 +13,7 @@ import {
   deleteDramaSkill,
   exportDramaSkillZip,
   importDramaSkillUpload,
+  listDramaSkillRevisions,
   listDramaSkills,
   readDramaSkillSubfile,
   resetDramaSkillBaseline,
@@ -107,27 +108,35 @@ export function createDramaSkillsRoutes(
 
   app.route('/', createDramaSkillsBridgeRoutes({ rootDir, dataRoot }))
 
+  app.get('/revisions', async (c) => {
+    c.header('Cache-Control', 'no-store')
+    try {
+      const revisions = await listDramaSkillRevisions(rootDir)
+      return success(c, { revisions })
+    } catch (err) {
+      return respondSkillError(c, err)
+    }
+  })
+
   app.get('/', async (c) => {
     c.header('Cache-Control', 'no-store')
     try {
       const ctx = resolveAccessContext(c)
-      const [skills, suites, novels, localPacks, summaries, allProjects] = await Promise.all([
+      const [skills, suites, novels, localPacks, projectRows] = await Promise.all([
         listDramaSkills(rootDir),
         listDramaSkillSuites(rootDir),
         listStoredNovels(dataRoot),
         scanDetectedStudioPacks(dataRoot),
-        store.listSummaries(),
-        store.list(),
+        store.listProjectSkillRows(),
       ])
-      const allowedIds = new Set(summaries.filter(item => canListResource(ctx, item)).map(item => item.id))
-      const projects = allProjects
-        .filter(p => allowedIds.has(p.id))
-        .map((p) => {
-          const resolvedStyle = resolveLatestProjectStylePreset(p.settings?.stylePreset)
+      const projects = projectRows
+        .filter(row => canListResource(ctx, row))
+        .map((row) => {
+          const resolvedStyle = resolveLatestProjectStylePreset(row.stylePreset)
           return {
-            id: p.id,
-            title: p.title,
-            episodeCount: p.episodes.length,
+            id: row.id,
+            title: row.title,
+            episodeCount: row.episodeCount,
             styleName: resolvedStyle?.name || '',
           }
         })

@@ -1,0 +1,184 @@
+import assert from 'node:assert/strict'
+import { randomUUID } from 'node:crypto'
+import fs from 'node:fs/promises'
+import os from 'node:os'
+import path from 'node:path'
+import { test } from 'node:test'
+import { Hono } from 'hono'
+import type { ScriptVideoGenerationInput } from '../src/services/script-video-generation.js'
+import { AUTO_BLOCKING_FRAME_ID } from '../src/utils/video-blocking-frame.js'
+
+test('多集批量生成视频（全选 / 多选）：汇总各集进度、按集序串联跨集同场景排队、新场景跨集并发', async (t) => {
+  const root = await fs.mkdtemp(path.join(os.tmpdir(), 'multi-ep-video-batch-'))
+  process.env.HUOBAO_DATA_DIR = root
+  process.env.STORAGE_PATH = path.join(root, 'static')
+  process.env.MYSQL_AUTO_IMPORT = 'false'
+
+  const { ScriptVideoStore } = await import('../src/services/script-video-store.js')
+  const { createScriptVideoRoutes } = await import('../src/routes/script-video.js')
+  const { db, schema } = await import('../src/db/index.js')
+  const { STORAGE_ROOT } = await import('../src/utils/paths.js')
+
+  const store = new ScriptVideoStore(path.join(root, 'projects'))
+  const videosDir = path.join(STORAGE_ROOT, 'videos')
+  const uploadsDir = path.join(STORAGE_ROOT, 'uploads')
+  await fs.mkdir(videosDir, { recursive: true })
+  await fs.mkdir(uploadsDir, { recursive: true })
+
+  const nonce = randomUUID().slice(0, 8)
+  const mockSceneUrl = `/static/uploads/multi_${nonce}_scene.jpg`
+  const mockVideoUrl = `/static/videos/multi_${nonce}_done.mp4`
+  const mockFrameUrl = `/static/videos/multi_${nonce}_tail_lighting.jpg`
+  const tinyJpeg = Buffer.from([0xff, 0xd8, 0xff, 0xd9])
+  await fs.writeFile(path.join(uploadsDir, `multi_${nonce}_scene.jpg`), tinyJpeg)
+  await fs.writeFile(path.join(videosDir, `multi_${nonce}_done.mp4`), Buffer.from('mp4'))
+  await fs.writeFile(path.join(videosDir, `multi_${nonce}_tail_lighting.jpg`), tinyJpeg)
+
+  t.after(async () => {
+    await store.close()
+    db.$client.close()
+    await fs.rm(path.join(uploadsDir, `multi_${nonce}_scene.jpg`), { force: true }).catch(() => {})
+    await fs.rm(path.join(videosDir, `multi_${nonce}_done.mp4`), { force: true }).catch(() => {})
+    await fs.rm(path.join(videosDir, `multi_${nonce}_tail_lighting.jpg`), { force: true }).catch(() => {})
+    await fs.rm(root, { recursive: true, force: true }).catch(() => {})
+  })
+
+  const nowIso = new Date().toISOString()
+  db.insert(schema.aiServiceConfigs).values({
+    id: 1,
+    serviceType: 'video',
+    provider: 'aicost',
+    name: 'Test Video',
+    baseUrl: 'https://api.example.test',
+    apiKey: 'sk-test',
+    model: JSON.stringify(['seedance2.5-ae-480p']),
+    isDefault: true,
+    isActive: true,
+    createdAt: nowIso,
+    updatedAt: nowIso,
+  }).run()
+
+  const { id } = await store.create('五六集多选批量测试')
+  await store.mutate(id, (record) => {
+    record.project.assets = [
+      { id: 'sc-hall', name: '王府前厅_室内_日', kind: 'scene', image: mockSceneUrl },
+      { id: 'sc-yard', name: '后院竹林_室外_夜', kind: 'scene', image: mockSceneUrl },
+    ]
+    const mk = (cid: string, sceneName: string, title: string, done = false) => ({
+      id: cid,
+      title,
+      scene: sceneName,
+      prompt: `场景：@${sceneName}\n[镜头1] 0.0–5.0s｜5.0s｜${title}\n【复合运镜】：@${sceneName} 全景。`,
+      preservePromptFormat: true,
+      assetIds: [sceneName === '王府前厅_室内_日' ? 'sc-hall' : 'sc-yard'],
+      duration: 5,
+      shots: [],
+      version: 1,
+      status: done ? 'ready' : 'draft',
+      ...(done ? { videoUrl: mockVideoUrl } : {}),
+    })
+
+    const ep1 = record.project.episodes[0]!
+    ep1.id = 'ep-1'
+    ep1.number = 1
+    ep1.title = '第一集'
+    ep1.confirmed = true
+    ep1.confirmedScript = '**场景**：王府前厅_室内_日'
+    ep1.cards = [
+      mk('e1-c1', '王府前厅_室内_日', '一集已完成段', true),
+      mk('e1-c2', '王府前厅_室内_日', '一集末段前厅'),
+    ]
+
+    record.project.episodes.push(
+      {
+        id: 'ep-2',
+        number: 2,
+        title: '第二集',
+        script: '**场景**：王府前厅_室内_日',
+        confirmedScript: '**场景**：王府前厅_室内_日\n**场景**：后院竹林_室外_夜',
+        confirmed: true,
+        cards: [
+          mk('e2-c1', '王府前厅_室内_日', '二集开场跨集同场景前厅'),
+          mk('e2-c2', '后院竹林_室外_夜', '二集竹林新场景'),
+        ],
+        tasks: [],
+      } as any,
+      {
+        id: 'ep-3',
+        number: 3,
+        title: '第三集（未出分镜）',
+        script: '**场景**：后院竹林_室外_夜',
+        confirmedScript: '',
+        confirmed: false,
+        cards: [],
+        tasks: [],
+      } as any,
+    )
+    return { result: null, documentChanged: true }
+  })
+
+  const launched: ScriptVideoGenerationInput[] = []
+  const taskByCard = new Map<string, number>()
+  const taskStates = new Map<number, { status: 'processing' | 'completed'; videoUrl?: string }>()
+  let tidSeq = 900
+  const unused = () => { throw new Error('unexpected') }
+
+  const app = createScriptVideoRoutes(store, {
+    generateScriptVideoOutline: unused,
+    generateScriptVideoCards: unused,
+    reviseScriptVideoCard: unused,
+    recoverVideoTask: unused,
+    assertScriptVideoFormal() {},
+    startScriptVideoGeneration: async (input) => {
+      const tid = ++tidSeq
+      launched.push(input)
+      taskByCard.set(input.card.id, tid)
+      taskStates.set(tid, { status: 'processing' })
+      return { taskId: tid, status: 'processing', lightingRanges: input.lightingRanges?.slice() }
+    },
+    getScriptVideoGeneration: async (tid) => ({ taskId: tid, ...(taskStates.get(tid) || { status: 'processing' }) } as any),
+    selectTailTimestamp: async () => ({ seconds: 4.1, imageUrl: mockFrameUrl }),
+    extractReferenceFrame: async () => mockFrameUrl,
+  })
+
+  // 1) Inspect GET /projects/:id/video-batch/episodes summary
+  const sumRes = await app.request(`/projects/${id}/video-batch/episodes`)
+  assert.equal(sumRes.status, 200)
+  const summary = ((await sumRes.json()) as { data: { episodes: any[]; totals: any } }).data
+  assert.equal(summary.episodes.length, 3)
+  assert.equal(summary.episodes[0].completedCards, 1)
+  assert.equal(summary.episodes[0].pendingCards, 1)
+  assert.equal(summary.episodes[1].pendingCards, 2)
+  assert.equal(summary.episodes[2].hasStoryboard, false)
+
+  // 2) Submit multi-select [ep-2, ep-1] (intentionally reverse order -> backend must sort [ep-1, ep-2]!)
+  const submitRes = await app.request(`/projects/${id}/video-batch`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', 'X-Script-Video-Session': randomUUID() },
+    body: JSON.stringify({
+      episodeIds: ['ep-2', 'ep-1'],
+      mode: 'pending',
+      configId: 1,
+      model: 'seedance2.5-ae-480p',
+      aspectRatio: '16:9',
+      resolution: '480p',
+    }),
+  })
+  assert.equal(submitRes.status, 201, await submitRes.clone().text())
+  const submitData = ((await submitRes.json()) as { data: any }).data
+  assert.equal(submitData.scheduledEpisodeCount, 2)
+  assert.equal(submitData.skippedCompleted, 1, 'e1-c1 already has videoUrl and must be skipped in pending mode')
+  assert.equal(submitData.startedCount, 2, 'e1-c2 (前厅, uses completed e1-c1 tail immediately!) and e2-c2 (竹林 new scene) start in parallel')
+  assert.equal(submitData.queuedCount, 1, 'e2-c1 (same scene 前厅 as running e1-c2) queues across episodes!')
+  assert.deepEqual(launched.map(i => i.card.id).sort(), ['e1-c2', 'e2-c2'])
+
+  // 3) Complete e1-c2 -> e2-c1 must automatically extract e1-c2 tail frame across episodes and launch!
+  const e1c2Tid = taskByCard.get('e1-c2')!
+  taskStates.set(e1c2Tid, { status: 'completed', videoUrl: mockVideoUrl })
+  await app.request(`/projects/${id}/video/${e1c2Tid}`)
+
+  const e2c1Launch = launched.find(i => i.card.id === 'e2-c1')
+  assert.ok(e2c1Launch, 'e2-c1 must launch automatically after e1-c2 completes')
+  assert.equal(e2c1Launch.card.referenceFrameSettings?.frames?.[AUTO_BLOCKING_FRAME_ID]?.sourceEpisodeId, 'ep-1')
+  assert.equal(e2c1Launch.card.referenceFrameSettings?.frames?.[AUTO_BLOCKING_FRAME_ID]?.sourceCardId, 'e1-c2')
+})

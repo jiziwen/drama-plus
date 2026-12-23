@@ -3,51 +3,55 @@ import { readFile } from 'node:fs/promises'
 import { availableParallelism, cpus, freemem, totalmem } from 'node:os'
 
 export const MAX_ASSET_IMAGES = 40
+export const MIN_ASSET_IMAGE_DISPATCH = 1
 type Pressure = 'cpu' | 'memory' | 'latency' | 'recovering'
 
-// 独立于中转商配额。只限制新派发，已受理的任务继续轮询、下载和落库。
+// 独立于中转商配额。任何压力下至少保留 1 路保底派发，彻底杜绝「运行 0 · 排队 N」死锁。
 export class ImageServerLoad {
   private capacity = MAX_ASSET_IMAGES
   private busySamples = 0
   private nextDrop = 0
   private nextRaise = 0
-  private pausedUntil = 0
+  private throttledUntil = 0
   private lastSlowRead = -Infinity
   reason?: Pressure
 
-  get limit() { return this.pausedUntil ? 0 : this.capacity }
+  get limit() { return this.throttledUntil ? MIN_ASSET_IMAGE_DISPATCH : this.capacity }
 
   private reduce(reason: Pressure, now: number) {
     if (now >= this.nextDrop) {
-      this.capacity = Math.max(1, this.capacity - 5)
+      this.capacity = Math.max(MIN_ASSET_IMAGE_DISPATCH, this.capacity - 5)
       this.nextDrop = now + 6_000
     }
     this.reason = reason
     this.nextRaise = now + 10_000
   }
 
-  private pause(reason: Pressure, now: number) {
+  private throttleToMinimum(reason: Pressure, now: number) {
     this.reduce(reason, now)
-    this.pausedUntil = now + 6_000
+    this.throttledUntil = now + 6_000
   }
 
   observeLag(delayMs: number, now: number) {
-    if (delayMs >= 500) this.pause('latency', now)
+    if (delayMs >= 500) this.throttleToMinimum('latency', now)
   }
 
   observeRead(durationMs: number, now: number) {
-    if (durationMs < 1_000) return
-    if (durationMs >= 2_000 || now - this.lastSlowRead <= 10_000) this.pause('latency', now)
+    if (durationMs < 1_500) return
+    if (durationMs >= 3_000 || now - this.lastSlowRead <= 10_000) this.throttleToMinimum('latency', now)
     this.lastSlowRead = now
   }
 
   sample(cpu: number, memory: number, now: number) {
     this.busySamples = cpu > 0.8 ? this.busySamples + 1 : 0
-    if (memory >= 0.93) return this.pause('memory', now)
-    if (now < this.pausedUntil) return
-    this.pausedUntil = 0
+    if (memory >= 0.93) return this.throttleToMinimum('memory', now)
+    if (now < this.throttledUntil) return
+    this.throttledUntil = 0
     if (memory > 0.8 || this.busySamples >= 3) return this.reduce(memory > 0.8 ? 'memory' : 'cpu', now)
-    if (this.capacity === MAX_ASSET_IMAGES) return
+    if (this.capacity === MAX_ASSET_IMAGES) {
+      this.reason = undefined
+      return
+    }
     this.reason = 'recovering'
     if (cpu > 0.8) this.nextRaise = now + 10_000
     if (now < this.nextRaise) return

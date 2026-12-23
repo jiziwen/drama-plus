@@ -59,6 +59,9 @@ test('DramaSkillRunModal and DramaBridgeAccessModal compile cleanly without nati
     }
     if (compName === 'DramaSkillShelfPanel.vue') {
       assert.ok(src.includes('!inspectedSkill.builtin'), 'built-in skills must be protected from deletion in UI')
+      const shelfComposable = readFileSync(resolve(root, 'app/composables/useDramaSkillShelf.ts'), 'utf8')
+      assert.ok(shelfComposable.split('\n').length < 500, 'useDramaSkillShelf.ts must stay under 500 lines')
+      assert.ok(shelfComposable.includes('fetchDramaSkillRevisions'), 'polls lightweight /revisions endpoint')
     }
   }
 

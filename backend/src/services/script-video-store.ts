@@ -1840,6 +1840,28 @@ export class ScriptVideoStore {
     await this.init
     return this.catalog.homeProjects()
   }
+  async listProjectSkillRows() {
+    await this.init
+    return this.catalog.db.prepare<[], {
+      id: string
+      title: string
+      shared: string
+      episode_order: string
+      owner_username: string | null
+      owner_group_id: string | null
+    }>('SELECT id,title,shared,episode_order,owner_username,owner_group_id FROM projects ORDER BY id').all().map((row) => {
+      const shared = this.catalog.cache.getSharedEntry(row.id, row.shared).shared
+      const order = this.catalog.cache.getOrder(row.id, row.episode_order)
+      return {
+        id: row.id,
+        title: row.title,
+        episodeCount: order.length,
+        stylePreset: shared.settings?.stylePreset ?? null,
+        ownerUsername: row.owner_username ?? null,
+        ownerGroupId: row.owner_group_id ?? null,
+      }
+    })
+  }
   async listProjectAssetRows() {
     await this.init
     return this.catalog.db.prepare<[], {

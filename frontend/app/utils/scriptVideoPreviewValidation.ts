@@ -11,6 +11,7 @@ import {
   withoutCameraOnlyScriptVideoAssets,
   type MentionAsset,
 } from "../../../backend/src/services/script-video-mentions";
+import { isAssetMentionedInPromptText } from "../../../backend/src/services/script-video-asset-lookup";
 import { scriptVideoPromptStylePrefix } from "../../../backend/src/services/script-video-style";
 import { scriptVideoStoryboardBody } from "../../../backend/src/services/script-video-format";
 import { getScriptVideoMaterialUse, type ScriptVideoDeliveryOptions } from "../../../backend/src/services/script-video-delivery";
@@ -79,14 +80,8 @@ function cardInspectionSignature(card: PreviewCard, assets: readonly PreviewAsse
   ].join('\x1f');
 }
 
-function assetExplicitlyMentionedInPrompt(asset: Pick<PreviewAsset, "name" | "aliases" | "kind">, promptText: string) {
-  if (!promptText.includes("@")) return false;
-  if (asset.name && promptText.includes("@" + asset.name)) return true;
-  if ((asset.kind === "character" || asset.kind === "creature") && asset.name && promptText.includes(`@音色[${asset.name}]`)) return true;
-  return (asset.aliases ?? []).some(alias => {
-    const trimmed = alias.trim();
-    return !!trimmed && promptText.includes("@" + trimmed);
-  });
+function assetExplicitlyMentionedInPrompt(asset: Pick<PreviewAsset, "id" | "name" | "aliases" | "kind" | "assetIdentity" | "isCrowd">, promptText: string) {
+  return isAssetMentionedInPromptText(asset, promptText);
 }
 
 export function previewAssetsInEpisode(card: PreviewCard, assets: PreviewAsset[], context: PreviewAssetContext) {

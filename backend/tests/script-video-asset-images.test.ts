@@ -13,7 +13,7 @@ import type { generateImage } from '../src/services/generation.js'
 
 const imageModel = { configId: 23, model: 'mj_imagine' }
 
-test('服务器保护过滤短暂 CPU 峰值，持续繁忙逐档降低，内存告急暂停，平稳后逐步恢复', () => {
+test('服务器保护过滤短暂 CPU 峰值，持续繁忙逐档降低，高负载保底保留 1 路并发不死锁，平稳后逐步恢复', () => {
   const load = new ImageServerLoad()
   load.sample(0.98, 0.4, 2_000)
   load.sample(0.5, 0.4, 4_000)
@@ -28,9 +28,9 @@ test('服务器保护过滤短暂 CPU 峰值，持续繁忙逐档降低，内存
   assert.equal(load.limit, 30)
   assert.equal(load.reason, 'memory')
   load.sample(0.2, 0.94, 18_000)
-  assert.equal(load.limit, 0)
+  assert.equal(load.limit, 1)
   load.sample(0.2, 0.5, 22_000)
-  assert.equal(load.limit, 0)
+  assert.equal(load.limit, 1)
   load.sample(0.2, 0.5, 24_000)
   assert.equal(load.limit, 30)
   assert.equal(load.reason, 'recovering')
@@ -39,10 +39,10 @@ test('服务器保护过滤短暂 CPU 峰值，持续繁忙逐档降低，内存
   load.sample(0.2, 0.5, 38_000)
   assert.equal(load.limit, 40)
   assert.equal(load.reason, undefined)
-  load.observeRead(1_200, 40_000)
+  load.observeRead(1_800, 40_000)
   assert.equal(load.limit, 40)
-  load.observeRead(1_500, 43_000)
-  assert.equal(load.limit, 0)
+  load.observeRead(2_000, 43_000)
+  assert.equal(load.limit, 1)
   assert.equal(load.reason, 'latency')
 })
 
@@ -63,39 +63,41 @@ test('容器按 CPU 配额和去掉可回收缓存的内存工作集估算占用
   assert.equal((await linuxImageMetrics(async path => files[path] ?? '')).containerMemory, 0)
 })
 
-test('服务卡顿时在途任务可完成，排队可取消，空闲后无人触发也会恢复且不重发', () => fixture(async (store, id) => {
+test('服务卡顿时降为单路保底并发绝不死锁在运行0，排队项可取消，在途完成后继续推进剩余任务', () => fixture(async (store, id) => {
   const assetIds = ['first', 'cancel', 'last']
   await store.mutateAssets(id, () => ({ assets: assetIds.map(id => ({
     id, name: id, kind: 'prop', imagePrompt: id, image: '',
   })), result: undefined }))
   const calls: string[] = []
+  let firstDone = false
   const serverLoad = new ImageServerLoad()
+  serverLoad.observeLag(550, 0)
   const { routes } = createScriptVideoAssetImages(store, {
-    serverLoad, workers: 1, loadRecheckMs: 5, pollIntervalMs: 5,
+    serverLoad, workers: 4, loadRecheckMs: 5, pollIntervalMs: 5,
     selectTextImageModel: () => imageModel,
-    generateImage: async request => {
-      if (!calls.length) serverLoad.observeLag(550, 0)
-      return calls.push(request.scriptVideoAsset!.assetId)
-    },
-    readImageTask: (_, taskId) => taskId ? {
-      id: taskId, status: 'completed', error: null, localPath: 'static/images/test.png',
+    generateImage: async request => calls.push(request.scriptVideoAsset!.assetId),
+    readImageTask: (owner, taskId) => taskId ? {
+      id: taskId,
+      status: owner.assetId === 'first' && !firstDone ? 'processing' : 'completed',
+      error: null,
+      localPath: 'static/images/test.png',
     } : undefined,
   })
   const base = `/projects/${id}/assets`
   const response = await routes.request(base + '/generate', { method: 'POST', body: JSON.stringify({ assetIds }) })
   assert.equal(response.status, 200)
   const progress = async () => (await (await routes.request(base + '/image-progress')).json()).data
-  for (let i = 0; i < 100 && (await progress()).active; i++) await delay(5)
-  const paused = await progress()
-  assert.equal(paused.limit, 0)
-  assert.equal(paused.pressure, 'latency')
-  assert.equal(paused.queued, 2)
-  assert.equal(paused.settled[0].imageStatus, 'completed')
+  for (let i = 0; i < 40 && !calls.length; i++) await delay(5)
+  const throttled = await progress()
+  assert.equal(throttled.limit, 1, 'Under latency pressure, limit must stay at 1 instead of 0')
+  assert.equal(throttled.active, 1, 'First task must immediately run rather than stalling at active=0')
+  assert.equal(throttled.pressure, 'latency')
+  assert.equal(throttled.queued, 2)
   await routes.request(base + '/generate/cancel', { method: 'POST', body: JSON.stringify({ assetIds: ['cancel'] }) })
   assert.equal((await progress()).queued, 1)
   assert.deepEqual(calls, ['first'])
-  serverLoad.sample(0.2, 0.5, 6_000)
-  for (let i = 0; i < 100 && (await progress()).settled; i++) await delay(5)
+  firstDone = true
+  for (let i = 0; i < 100 && ((await progress()).active || (await progress()).queued); i++) await delay(5)
   assert.deepEqual(calls, ['first', 'last'])
   assert.equal((await store.summary(id)).assets.filter(a => a.image).length, 2)
 }))
@@ -525,6 +527,56 @@ test('an already generated project image can be downloaded again and attached to
   assert.equal(restored.imageError, undefined)
   assert.equal(unrelated.image, oldImage)
   assert.equal(await refresh(id), false)
+}))
+
+test('run() auto-recovers transient delivery_pending straight to completed, and explicit regenerate can replace stuck delivery_pending', () => fixture(async (store, id) => {
+  await store.mutateAssets(id, () => ({ assets: [
+    { id: 'crowd-auto', kind: 'character', isCrowd: true, name: '新入门弟子（群众）', image: '', imagePrompt: '六人正面全身群像' },
+    { id: 'stuck-pending', kind: 'prop', name: '令牌', image: '', imagePrompt: '玄铁令牌', imageStatus: 'delivery_pending', imageTaskId: 88, imageRequestId: 'old-req' },
+  ], result: undefined }))
+
+  const taskState = new Map<number, { id: number; status: string; localPath: string | null; error: string | null }>()
+  let nextId = 200
+  const recoveredIds: number[] = []
+  const { routes } = createScriptVideoAssetImages(store, {
+    selectTextImageModel: () => imageModel,
+    pollIntervalMs: 5,
+    async generateImage() {
+      const tid = ++nextId
+      // First task simulates transient download glitch -> delivery_pending; second task completes directly
+      taskState.set(tid, tid === 201
+        ? { id: tid, status: 'delivery_pending', localPath: null, error: '图片已生成，下载保存到资产时网络中断，请点击「重试取图」。' }
+        : { id: tid, status: 'completed', localPath: 'static/images/regenerated.png', error: null })
+      return tid
+    },
+    readImageTask: (_owner, taskId) => taskId ? taskState.get(taskId) : undefined,
+    async recoverImageTask(taskId) {
+      recoveredIds.push(taskId)
+      taskState.set(taskId, { id: taskId, status: 'completed', localPath: 'static/images/auto-recovered.png', error: null })
+    },
+  })
+
+  // 1) Both normal asset AND explicit non-missingOnly regenerate on `delivery_pending` asset start and complete
+  const res = await routes.request(`/projects/${id}/assets/generate`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ ...imageModel, assetIds: ['crowd-auto', 'stuck-pending'] }),
+  })
+  assert.equal(res.status, 200)
+  const startedPayload = (await res.json()) as { data: { started: string[] } }
+  assert.deepEqual(startedPayload.data.started, ['crowd-auto', 'stuck-pending'])
+
+  for (let i = 0; i < 100; i++) {
+    const cur = (await store.summary(id)).assets
+    if (cur.every(a => a.imageStatus === 'completed')) break
+    await delay(5)
+  }
+  const finalAssets = (await store.summary(id)).assets
+  assert.deepEqual(recoveredIds, [201])
+  assert.equal(finalAssets[0]?.imageStatus, 'completed')
+  assert.equal(finalAssets[0]?.image, '/static/images/auto-recovered.png')
+  assert.equal(finalAssets[1]?.imageStatus, 'completed')
+  assert.equal(finalAssets[1]?.image, '/static/images/regenerated.png')
 }))
 
 test('canceling asset image generation resets queued and active items cleanly and invokes cancelImageTask', () => fixture(async (store, id) => {

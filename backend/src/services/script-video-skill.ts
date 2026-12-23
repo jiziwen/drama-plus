@@ -2,6 +2,7 @@ import { readFile, realpath } from 'node:fs/promises'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { isSeedance25Model } from './seedance-models.js'
+import { SAME_SCENE_TAIL_BLOCKING_GUIDANCE } from './script-video-tail-blocking.js'
 import type { ScriptVideoStoryboardMode } from './script-video-storyboard-mode.js'
 import type { ScriptVideoCombatTemplate } from './script-video-combat-mode.js'
 
@@ -189,20 +190,14 @@ export async function loadScriptVideoSkill(
       requested.push(...collectBuiltinCombatFiles(stage, text, context.complete))
     }
     const loaded = await readScriptVideoSkillDocuments(requested, new Set(requested), context.complete)
-    if (customCombat) {
-      return {
-        ...loaded,
-        instructions: [loaded.instructions, formatCustomCombatGuidance(customCombat)].join('\n\n'),
-        reads: () => [...loaded.reads(), `combat-custom:${customCombat.id}`],
-      }
+    const extras = [SAME_SCENE_TAIL_BLOCKING_GUIDANCE]
+    if (customCombat) extras.push(formatCustomCombatGuidance(customCombat))
+    else if (attachBuiltinCombat) extras.push(COMBAT_CONDITIONAL_GUIDANCE)
+    return {
+      ...loaded,
+      instructions: [loaded.instructions, ...extras].join('\n\n'),
+      ...(customCombat ? { reads: () => [...loaded.reads(), `combat-custom:${customCombat.id}`] } : {}),
     }
-    if (attachBuiltinCombat) {
-      return {
-        ...loaded,
-        instructions: [loaded.instructions, COMBAT_CONDITIONAL_GUIDANCE].join('\n\n'),
-      }
-    }
-    return loaded
   }
   const forSeedance = !context.videoModel || isSeedance25Model(context.videoModel)
   const requested = new Set<string>([files.main, files.adapter, files.rules])
@@ -254,20 +249,15 @@ export async function loadScriptVideoSkill(
     add(...collectBuiltinCombatFiles(stage, text, context.complete))
   }
   const finalize = (loaded: Awaited<ReturnType<typeof readScriptVideoSkillDocuments>>) => {
-    if (customCombat && stage !== 'outline') {
-      return {
-        ...loaded,
-        instructions: [loaded.instructions, formatCustomCombatGuidance(customCombat)].join('\n\n'),
-        reads: () => [...loaded.reads(), `combat-custom:${customCombat.id}`],
-      }
+    if (stage === 'outline') return loaded
+    const extras = [SAME_SCENE_TAIL_BLOCKING_GUIDANCE]
+    if (customCombat) extras.push(formatCustomCombatGuidance(customCombat))
+    else if (attachBuiltinCombat) extras.push(COMBAT_CONDITIONAL_GUIDANCE)
+    return {
+      ...loaded,
+      instructions: [loaded.instructions, ...extras].join('\n\n'),
+      ...(customCombat ? { reads: () => [...loaded.reads(), `combat-custom:${customCombat.id}`] } : {}),
     }
-    if (attachBuiltinCombat && stage !== 'outline') {
-      return {
-        ...loaded,
-        instructions: [loaded.instructions, COMBAT_CONDITIONAL_GUIDANCE].join('\n\n'),
-      }
-    }
-    return loaded
   }
   if (context.complete) return finalize(await readScriptVideoSkillDocuments(requested, requested, true))
   const allowed = new Set<string>(Object.values(files).filter(name =>

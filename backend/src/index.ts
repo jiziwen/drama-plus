@@ -55,9 +55,9 @@ app.use('*', cors({
 app.use('*', requestLogger)
 app.use('*', errorHandler)
 
-// 仅监测本地读接口，排除等待模型、上传及下载的时间。
+// 仅监测轻量探活接口，避免大项目全量列表序列化耗时误触发限流。
 app.use('/api/v1/*', async (c, next) => {
-  if (c.req.method !== 'GET' || !/^\/api\/v1\/(?:health|script-video\/projects(?:\/[^/]+\/assets\/image-progress)?)$/.test(c.req.path)) return next()
+  if (c.req.method !== 'GET' || c.req.path !== '/api/v1/health') return next()
   const start = performance.now()
   await next()
   const now = performance.now()

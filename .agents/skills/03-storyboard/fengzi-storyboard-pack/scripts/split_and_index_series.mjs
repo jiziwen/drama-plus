@@ -207,9 +207,14 @@ export function splitAndIndexSeries(params) {
     mdLines.push(`- **承接上集钩子（第 ${e0 - 1} 集尾）**：${b.prev_hook}`)
     for (const epNum of b.episodes) {
       const ep = epByNum.get(epNum)
+      const lastScene = ep.scenes[ep.scenes.length - 1] || ''
+      const nextEpFirstScene = epByNum.get(epNum + 1)?.scenes?.[0] || ''
+      const crossEpTailNote = (lastScene && nextEpFirstScene && lastScene === nextEpFirstScene)
+        ? `【跨集同场景接力（${lastScene}）：本集末段最后 0.8–1.2s 须排正面全景或微俯视全景站位收尾（总时长严控 ≤ 30s 内）】`
+        : '【跨集换场/终场：保留集尾特写或悬念卡点】'
       mdLines.push(`- **第${String(ep.episode).padStart(3, '0')}集《${ep.title}》**（${ep.scene_count}场｜${ep.dialogue_count}句台词+${ep.info_audio_count}条信息音｜约${ep.total_spoken_chars}字）`)
       mdLines.push(`  - 场景：${ep.scenes.map(s => `\`${s}\``).join('、')}`)
-      mdLines.push(`  - 集尾承下：${ep.ending_hook}`)
+      mdLines.push(`  - 集尾承下：${ep.ending_hook} ${crossEpTailNote}`)
     }
     mdLines.push('')
   }

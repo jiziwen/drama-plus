@@ -1,4 +1,5 @@
 import { z } from 'zod'
+import { SAME_SCENE_TAIL_BLOCKING_GUIDANCE } from './script-video-tail-blocking.js'
 import { ScriptVideoAIError } from './script-video-types.js'
 
 const nonEmptyText = z.string().trim().min(1)
@@ -161,6 +162,8 @@ export function buildCustomBatchInstructions(
     '   - episodeCompleted：顶层布尔值。只有当本集 confirmedScript 的全部核心剧情和全部原文台词都已由第 1 段至本批最后一段完整演完时才填 true；只要后面还有未演的剧本或台词，必须填 false。',
     '4. 资产对齐：当输入 assets 中存在对应资产时，正文中使用 @ 加资产的精确原名（name），不要擅自增删后缀，也不要给不在 assets 清单里的普通环境物件乱加 @。',
     '5. 若输入提供了 additionalInstructions（项目补充指令）或 characterAppearanceNotes（本集造型备注），作为本集用户要求优先遵守。',
+    '',
+    SAME_SCENE_TAIL_BLOCKING_GUIDANCE,
     ...(combatInstructions ? ['', '---', combatInstructions] : []),
   ].join('\n')
 }

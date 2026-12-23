@@ -214,7 +214,7 @@ const qQualifier = /(?:3D)?Q版[ \t]*小?[ \t]*$/iu
 const foley = /^\s*(?:物理音效|背景音效|音效|环境音|环境声|背景音|动作音|拟音|音乐|配乐|BGM|SFX)\s*[:：]/iu
 const visualField = /^[ \t]*(?:←承上|→衔接|末镜停在|开场画面|场景(?:[一二三四五六七八九十\d]+)?|人物|角色设定|画面与动作)[ \t]*[:：]/u
 const visualDirection = /^[ \t]*补充(?:镜头指示|画面(?:说明|指示)?|动作)[ \t]*[:：]/u
-const shotTitle = /^[ \t]*镜头[ \t]*\d/u
+const shotTitle = /^[ \t]*(?:[【\[]?[ \t]*)?镜头[ \t]*\d/u
 const otherField = /^[ \t]*(?:总时长|独立生成|本段事件|(?:编辑|制作|导演|手写)?备注|后续(?:计划|说明)|校验说明)[ \t]*[:：]/u
 const cardSection = /^[ \t]*(?:(←承上|开场画面)|(场景(?:[一二三四五六七八九十\d]+)?)|(独立生成|本段事件|→衔接|末镜停在)|前镜回顾|(人物|角色设定)|总时长)[ \t]*[：:]/gmu
 const storyboardField = (text: string) => visualField.test(text) || visualDirection.test(text) || isScriptVideoCameraHeading(text) || shotTitle.test(text) || otherField.test(text)

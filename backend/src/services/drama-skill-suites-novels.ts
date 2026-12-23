@@ -1,5 +1,6 @@
 import fs from 'node:fs/promises'
 import path from 'node:path'
+import { getCachedNovelCharCount } from './drama-skill-fast-cache.js'
 import { DramaSkillError, slugifySkillId, type DramaSkillStage } from './drama-skill-tuning.js'
 
 export interface DramaSkillSuite {
@@ -165,8 +166,7 @@ export async function listStoredNovels(dataRoot: string): Promise<StoredNovelIte
     const abs = path.join(dir, entry.name)
     const st = await fs.stat(abs).catch(() => null)
     if (!st || st.size <= 0 || st.size > MAX_NOVEL_BYTES) continue
-    const text = await fs.readFile(abs, 'utf8').catch(() => '')
-    const nonSpaceChars = text.replace(/\s+/gu, '').length
+    const nonSpaceChars = await getCachedNovelCharCount(abs, Math.trunc(st.mtimeMs), st.size)
     items.push({
       fileName: entry.name,
       relPath: `data/agy-studio/novels/${entry.name}`,

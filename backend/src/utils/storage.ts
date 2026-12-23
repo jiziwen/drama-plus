@@ -12,16 +12,33 @@ import { recordedFetch as fetch } from '../services/api-call-log.js'
 
 const IMAGE_DOWNLOAD_TIMEOUT_MS = 120_000
 const DIRECT_IMAGE_DOWNLOAD_TIMEOUT_MS = 30_000
-const MJ_RESULT_CDN = 'https://mjcn-midjourney.googlec.cc'
 const proxyTransportErrors = new Set([
   'ECONNREFUSED', 'ECONNRESET', 'EHOSTUNREACH', 'ENETUNREACH', 'EPIPE', 'ETIMEDOUT', 'EAI_AGAIN', 'ENOTFOUND',
   'ERR_SSL_UNEXPECTED_EOF_WHILE_READING', 'UND_ERR_CONNECT_TIMEOUT', 'UND_ERR_HEADERS_TIMEOUT', 'UND_ERR_BODY_TIMEOUT', 'UND_ERR_SOCKET',
 ])
+const RETRYABLE_HTTP_STATUSES = new Set([408, 425, 429, 500, 502, 503, 504])
 let directImageDispatcher: Agent | undefined
 
-function canRetryMidjourneyResultDirectly(url: string): boolean {
-  const result = URL.parse(url)
-  if (result?.origin !== MJ_RESULT_CDN || result.username || result.password) return false
+function isLocalOrPrivateHost(hostname: string): boolean {
+  const h = hostname.trim().toLowerCase().replace(/^\[|\]$/gu, '')
+  if (!h || h === 'localhost' || h === '::1' || h.endsWith('.local') || h.endsWith('.internal')) return true
+  if (/^127\.|^10\.|^192\.168\.|^169\.254\.|^0\./u.test(h)) return true
+  const m172 = /^172\.(\d{1,3})\./u.exec(h)
+  if (m172 && Number(m172[1]) >= 16 && Number(m172[1]) <= 31) return true
+  if (/^(?:fc|fd|fe80):/iu.test(h)) return true
+  return false
+}
+
+function isPublicHttpsUrl(url: string): URL | undefined {
+  const parsed = URL.parse(url)
+  if (!parsed || parsed.protocol !== 'https:' || parsed.username || parsed.password) return undefined
+  if (isLocalOrPrivateHost(parsed.hostname)) return undefined
+  return parsed
+}
+
+function canRetryPublicHttpsImageDirectly(url: string): boolean {
+  const result = isPublicHttpsUrl(url)
+  if (!result) return false
   const proxyFlag = [...(process.env.NODE_OPTIONS || '').split(/\s+/u), ...process.execArgv]
     .filter(flag => flag === '--use-env-proxy' || flag === '--no-use-env-proxy').at(-1)
   if (!(proxyFlag ? proxyFlag === '--use-env-proxy' : process.env.NODE_USE_ENV_PROXY === '1')) return false
@@ -44,9 +61,17 @@ function isProxyTransportError(error: unknown, depth = 0): boolean {
     isProxyTransportError(cause, depth + 1)
 }
 
-/** 响应头和完整图片共用下载时限。 */
+function isRetryableHttpDownloadError(error: unknown): boolean {
+  const msg = error instanceof Error ? error.message : ''
+  const m = /^Download failed:\s*(\d{3})$/u.exec(msg)
+  return Boolean(m && RETRYABLE_HTTP_STATUSES.has(Number(m[1])))
+}
+
+/** 响应头和完整图片共用下载时限；公共 HTTPS 图链支持瞬断重试与代理异常直连兜底。 */
 export async function downloadImage(url: string, options: { headers?: Record<string, string>; midjourneyResult?: boolean } = {}): Promise<Buffer> {
-  const retryDirect = options.midjourneyResult && !options.headers && canRetryMidjourneyResultDirectly(url)
+  const publicHttps = isPublicHttpsUrl(url)
+  const retryDirect = Boolean(publicHttps && !options.headers && canRetryPublicHttpsImageDirectly(url))
+
   async function download(timeoutMs: number, dispatcher?: Agent) {
     const request = { headers: options.headers, signal: AbortSignal.timeout(timeoutMs),
       ...(dispatcher && { dispatcher, redirect: 'error' as const }) }
@@ -61,10 +86,26 @@ export async function downloadImage(url: string, options: { headers?: Record<str
   try {
     return await download(IMAGE_DOWNLOAD_TIMEOUT_MS - (retryDirect ? DIRECT_IMAGE_DOWNLOAD_TIMEOUT_MS : 0))
   } catch (error) {
-    if (!retryDirect || !isProxyTransportError(error)) throw error
-    // Keep the direct attempt on the original public CDN; redirects use the normal proxy path only.
-    directImageDispatcher ??= new Agent({ connect: { timeout: 8_000 }, autoSelectFamily: true })
-    return download(DIRECT_IMAGE_DOWNLOAD_TIMEOUT_MS, directImageDispatcher)
+    if (retryDirect && isProxyTransportError(error)) {
+      // Keep the direct attempt on the original public CDN; redirects use the normal proxy path only.
+      directImageDispatcher ??= new Agent({ connect: { timeout: 8_000 }, autoSelectFamily: true })
+      return download(DIRECT_IMAGE_DOWNLOAD_TIMEOUT_MS, directImageDispatcher)
+    }
+    // Non-loopback public HTTPS URLs: retry transient transport/5xx hiccups up to 2 times
+    if (publicHttps && (isProxyTransportError(error) || isRetryableHttpDownloadError(error))) {
+      let lastErr: unknown = error
+      for (const waitMs of [600, 1500]) {
+        await new Promise(resolve => setTimeout(resolve, waitMs))
+        try {
+          return await download(45_000)
+        } catch (retryErr) {
+          lastErr = retryErr
+          if (!isProxyTransportError(retryErr) && !isRetryableHttpDownloadError(retryErr)) break
+        }
+      }
+      throw lastErr
+    }
+    throw error
   }
 }
 

@@ -601,6 +601,15 @@
             >
               <Layers :size="13" />批量生成视频
             </button>
+            <button
+              v-if="currentProject.episodes.length > 0"
+              class="btn vp-wide"
+              type="button"
+              :disabled="videoModelLoading || videoSelectionPending || frameEditor.changing.value || !canEditSharedProject"
+              @click="openMultiEpisodeVideoBatch"
+            >
+              <Clapperboard :size="13" />多集批量生成视频（全选 / 多选）
+            </button>
           </div>
         </aside>
       </div>
@@ -2124,6 +2133,21 @@
           </button>
         </div>
       </dialog>
+      <ScriptVideoMultiEpisodeBatchModal
+        ref="multiEpisodeBatchModal"
+        :project-id="currentProject.id"
+        :project-title="currentProject.title"
+        :current-episode-id="currentEpisode.id"
+        :model-config-id="currentEpisode.modelConfigId"
+        :model-name="currentEpisode.modelName"
+        :model-label="currentEpisode.modelLabel || currentEpisode.modelName"
+        :aspect-ratio="aspectRatio"
+        :resolution="videoResolution"
+        :prompt-mode="videoPromptMode"
+        :request="scriptVideoRequest"
+        @submitted="onMultiEpisodeBatchUpdated"
+        @canceled="onMultiEpisodeBatchUpdated"
+      />
     </Teleport>
   </div>
 </template>
@@ -2165,6 +2189,7 @@ import { onBeforeRouteLeave } from 'vue-router'
 import AssetImagePreview from '~/components/AssetImagePreview.vue'
 import ScriptVideoAssetBasePicker from '~/components/ScriptVideoAssetBasePicker.vue'
 import ScriptVideoAssetTransferModal from '~/components/ScriptVideoAssetTransferModal.vue'
+import ScriptVideoMultiEpisodeBatchModal from '~/components/ScriptVideoMultiEpisodeBatchModal.vue'
 import ScriptVideoPackExportModal from '~/components/ScriptVideoPackExportModal.vue'
 import ScriptVideoAssetReferenceDialog, { type ReferenceImageSubmitPayload } from '~/components/ScriptVideoAssetReferenceDialog.vue'
 import ScriptVideoAssetPrimaryReferenceDialog, { type PrimaryReferenceImageSubmitPayload } from '~/components/ScriptVideoAssetPrimaryReferenceDialog.vue'
@@ -2290,6 +2315,7 @@ import {
   type ScriptVideoJobProgress,
   type ScriptVideoRevisionCandidate,
 } from '~/utils/scriptVideoClient'
+import { syncRenamedAssetInProjectPrompts } from '../../../../backend/src/services/script-video-asset-lookup'
 import { applyScriptVideoChanges, diffScriptVideoChanges } from '../../../../backend/src/services/script-video-sync'
 import { normalizeScriptVideoResolution, resolveScriptVideoResolution, SCRIPT_VIDEO_DEFAULT_RESOLUTIONS, scriptVideoModelResolutions } from '../../../../backend/src/services/script-video-resolution'
 import { openScriptVideoTextDrafts, readScriptVideoDrafts, writeScriptVideoDraft, type ScriptVideoDraft } from '~/utils/scriptVideoDrafts'
@@ -3014,8 +3040,8 @@ const primaryAssetImageIds = computed(() => scriptVideoPrimaryAssetIds(projectAs
 const batchImageDialog = ref<HTMLDialogElement>()
 const imagePressureLabels = {
   cpu: '服务器 CPU 繁忙，已降并发',
-  memory: '服务器内存紧张',
-  latency: '服务器响应变慢',
+  memory: '服务器内存紧张，已降并发',
+  latency: '服务器响应较慢，已降并发',
   recovering: '负载下降，逐步恢复并发',
 }
 type ImageQueueStatus = { active: number; queued: number; savingIds?: string[]; limit: number; cooling: boolean; pressure?: keyof typeof imagePressureLabels }
@@ -5937,13 +5963,29 @@ async function generateAssetImages(targets: PreviewAsset[], mode?: 'midjourney',
 async function retryAssetImageDelivery(asset: PreviewAsset) {
   if (!canRetryAssetImageDelivery(asset) || assetImageRunning(asset) || replacingImages.value.has(asset.id) || !requireSharedProjectEdit()) return
   const projectId = currentProject.value.id
-  const key = `${projectId}/${asset.id}`
+  const assetId = asset.id
+  const key = `${projectId}/${assetId}`
   assetImageSubmissions.add(key)
   try {
-    await scriptVideoRequest<{ taskId: number }>(`/projects/${encodeURIComponent(projectId)}/assets/${encodeURIComponent(asset.id)}/recover-image`, 'POST')
+    await scriptVideoRequest<{ taskId: number }>(`/projects/${encodeURIComponent(projectId)}/assets/${encodeURIComponent(assetId)}/recover-image`, 'POST')
     if (alive && currentProject.value.id === projectId) {
-      selectedAssetImages.value.delete(asset.id)
-      toast.success('已请求取回原图')
+      selectedAssetImages.value.delete(assetId)
+      await refreshProject(projectId).catch(() => {})
+      // Poll until background image download & asset writeback settles so the image attaches directly to the asset
+      for (let attempt = 0; attempt < 25 && alive && currentProject.value.id === projectId; attempt++) {
+        const latest = assets.value.find(item => item.id === assetId)
+        if (!latest || latest.imageStatus !== 'generating') break
+        await new Promise(resolve => setTimeout(resolve, 1200))
+        await refreshProject(projectId).catch(() => {})
+      }
+      const settled = assets.value.find(item => item.id === assetId)
+      if (settled?.imageStatus === 'completed' && settled.image) {
+        toast.success('原图已取回并保存到资产')
+      } else if (settled?.imageStatus === 'delivery_pending' || settled?.imageStatus === 'failed') {
+        toast.error(settled.imageError || '原图拉取失败，链接可能已失效，请点击「重新生成图片」')
+      } else {
+        toast.success('正在后台取回原图，完成后将自动保存到资产')
+      }
     }
   } catch (error) {
     if (alive && currentProject.value.id === projectId) toast.error(error instanceof Error ? error.message : '暂时无法取回原图')
@@ -7293,6 +7335,86 @@ async function runVideoRequests(request: VideoGenerationRequest, approvedJobs?: 
         finally { renewing = false }
       }, 30_000)
     }
+    if (request.cardIds.length > 1) {
+      const current = videoEpisode(projectId, episodeId)
+      const saved = projects.value.find(item => item.id === projectId)
+      if (saved && current && current.modelConfigId && current.modelName && current.modelMaxDuration > 0) {
+        const needsApproval: string[] = []
+        const recoveryTasks: Task[] = []
+        const batchItems: Array<{
+          cardId: string
+          expectedCardVersion: number
+          duration?: number
+          resolution: string
+          confirmRetryAfterUnknown?: boolean
+        }> = []
+
+        for (const id of request.cardIds) {
+          const card = current.cards.find(item => item.id === id)
+          if (!card) continue
+          const task = indexVideoTasksForGeneration(current.tasks).get(id)
+          if (task?.status === 'processing') continue
+          if (task && isVideoDeliveryRecovery(task) && !request.forceRegenerate) {
+            recoveryTasks.push(task)
+            continue
+          }
+          const uncertainJob = retryJobs({ ...request, cardIds: [id] }).get(id)
+          const approved = !!uncertainJob && approvedJobs?.get(id) === uncertainJob
+          if (uncertainJob && !approved) {
+            needsApproval.push(id)
+            continue
+          }
+          const dur = request.durations?.[id]
+          const durIssue = videoDurationIssue(current, dur ?? resolveScriptVideoCardDuration(card))
+          if (durIssue) {
+            reportVideoError(projectId, episodeId, durIssue)
+            continue
+          }
+          batchItems.push({
+            cardId: card.id,
+            expectedCardVersion: card.version,
+            ...(dur !== undefined && { duration: dur }),
+            resolution: effectiveVideoResolution(current, saved, card.id),
+            ...(approved && { confirmRetryAfterUnknown: true }),
+          })
+        }
+
+        for (const rTask of recoveryTasks) {
+          await recoverFailedVideo(projectId, episodeId, rTask)
+        }
+
+        if (batchItems.length > 1) {
+          for (const item of batchItems) run.cardStatuses.set(item.cardId, 'generating')
+          try {
+            const batchRes = await scriptVideoRequest<{
+              startedCount: number
+              queuedCount: number
+            }>(`/projects/${projectId}/episodes/${episodeId}/video-batch`, 'POST', {
+              requestId: run.id,
+              configId: current.modelConfigId,
+              model: current.modelName,
+              aspectRatio: current.aspectRatio,
+              promptMode: request.promptMode,
+              ...(request.allowMissingReferences && { allowMissingReferences: true }),
+              items: batchItems,
+            }, run.controller.signal)
+            for (const item of batchItems) run.waitingToSubmit.delete(item.cardId)
+            if (batchRes.queuedCount > 0) {
+              toast.info(`已按场景智能排队：${batchRes.startedCount} 个场景首段并发生成中，${batchRes.queuedCount} 个同场景后续片段将在前段出片截尾帧后自动续抽`)
+            }
+            await refreshVideoEpisodeAfterTaskUpdate(projectId, episodeId)
+          } finally {
+            for (const item of batchItems) {
+              run.cardStatuses.delete(item.cardId)
+              run.waitingToSubmit.delete(item.cardId)
+            }
+          }
+          if (needsApproval.length && canContinue()) openVideoRetry({ ...request, cardIds: needsApproval })
+          return
+        }
+      }
+    }
+
     const results = await Promise.all(request.cardIds.map(async id => {
       try {
         return await submit(id) === 'needs-approval' ? id : undefined
@@ -7325,6 +7447,29 @@ async function recoverFailedVideo(projectId: string, episodeId: string, task: Ta
   } finally {
     taskActions.value.delete(task.id)
   }
+}
+const multiEpisodeBatchModal = ref<InstanceType<typeof ScriptVideoMultiEpisodeBatchModal> | null>(null)
+async function openMultiEpisodeVideoBatch() {
+  if (!requireSharedProjectEdit()) return
+  if (videoModelLoading.value || videoSelectionPending.value) {
+    toast.info('正在读取视频模型，请稍后再试')
+    return
+  }
+  if (!navigator.onLine) {
+    toast.info('联网后可生成视频')
+    return
+  }
+  if (!currentEpisode.value.modelConfigId || !currentEpisode.value.modelName) {
+    toast.info('请先在上方「生成设置」中选择视频模型')
+    return
+  }
+  await saveProjectNow(currentProject.value.id)
+  if (!alive) return
+  multiEpisodeBatchModal.value?.open()
+}
+async function onMultiEpisodeBatchUpdated() {
+  requestActivityRefresh?.()
+  await refreshVideoEpisodeAfterTaskUpdate(currentProject.value.id, currentEpisode.value.id)
 }
 function videoDurationIssue(episode: PreviewEpisode, duration: number) {
   const max = Math.min(30, episode.modelMaxDuration)
@@ -8351,8 +8496,10 @@ function renameAsset(asset: PreviewAsset, value: string) {
   }
   const nextName = uniqueName(value, asset.id)
   if (nextName === asset.name) return asset.name
-  asset.originalName ||= asset.name
+  const oldName = asset.name
+  asset.originalName ||= oldName
   asset.name = nextName
+  syncRenamedAssetInProjectPrompts(currentProject.value, asset.id, oldName, nextName)
   void saveProjectNow(currentProject.value.id).catch(error => {
     toast.error(error instanceof Error ? error.message : '资产名称保存失败')
   })
@@ -9334,6 +9481,8 @@ onBeforeUnmount(() => {
   --radius-lg: var(--vp-corner-radius);
 }
 .video-preview-page {
+  --font-body: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  --font-display: var(--font-body);
   display: flex;
   flex-direction: column;
   width: 100%;
@@ -9343,7 +9492,13 @@ onBeforeUnmount(() => {
   padding: 8px 18px 12px;
   gap: 8px;
   color: var(--text-0);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: auto;
+  -moz-osx-font-smoothing: auto;
   overflow: hidden;
+}
+.video-preview-page :deep(:is(button, input, textarea, select)) {
+  font-family: inherit;
 }
 .video-preview-page :deep(.base-select-inspector .base-select-trigger) {
   border-radius: var(--vp-corner-radius);

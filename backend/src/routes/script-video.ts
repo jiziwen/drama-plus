@@ -1,4 +1,7 @@
 import { registerScriptVideoQueueRoutes } from './script-video-queue.js'
+import { registerScriptVideoSceneBatchRoutes } from './script-video-batch-handler.js'
+import { createSceneBatchCoordinator } from '../services/script-video-scene-batch.js'
+import type { selectNonBlackPanoramicTailTimestamp } from '../utils/video-blocking-frame.js'
 import { registerScriptVideoProjectExportRoutes } from './script-video-project-export.js'
 import { registerScriptVideoPackImportRoutes } from './script-video-pack-import.js'
 import {
@@ -101,6 +104,11 @@ import {
   type ScriptVideoAssetExtractionMode,
 } from '../services/script-video-asset-extraction-mode.js'
 import { legacyScriptVideoInnerOs } from '../services/script-video-inner-os.js'
+import {
+  buildNextEpisodeTailBlockingHint,
+  extractScriptFirstSceneName,
+  resolveCardSceneSpan,
+} from '../services/script-video-tail-blocking.js'
 import {
   generateScriptVideoOutline,
   generateScriptVideoCards,
@@ -605,6 +613,8 @@ type ScriptVideoDependencies = {
   startScriptVideoGeneration: typeof startScriptVideoGeneration
   getScriptVideoGeneration: typeof getScriptVideoGeneration
   recoverVideoTask: typeof recoverVideoTask
+  selectTailTimestamp?: typeof selectNonBlackPanoramicTailTimestamp
+  extractReferenceFrame?: typeof extractVideoReferenceFrame
 }
 const defaultDependencies: ScriptVideoDependencies = {
   extractScriptVideoAssets,
@@ -854,6 +864,7 @@ export function createScriptVideoRoutes(
       }
       return { result: null, recordChanged, documentChanged }
     }, updates.every(check => check.job.episodeId === updates[0].job.episodeId) ? updates[0].job.episodeId : undefined, true)
+    await sceneBatchCoordinator.onProjectReconciled(projectId)
   }
 
   async function refreshPendingVideos(projectId: string, episodeId?: string, resumeOriginal = false) {
@@ -912,6 +923,41 @@ export function createScriptVideoRoutes(
       })
     })
   }
+
+  const sceneBatchCoordinator = createSceneBatchCoordinator({
+    store,
+    startScriptVideoGeneration: dependencies.startScriptVideoGeneration,
+    refreshEpisodeVideos: (pid, eid) => refreshEpisodeVideos(pid, eid, true),
+    selectTailTimestamp: dependencies.selectTailTimestamp,
+    extractReferenceFrame: dependencies.extractReferenceFrame,
+    holdSubmission: holdVideoCliSubmission,
+    registerSubmissionController: (jobId, entry) => videoSubmissions.set(jobId, entry),
+    unregisterSubmissionController: jobId => { videoSubmissions.delete(jobId) },
+    computeJobDigest: (proj, epId, cId, vJob) => digest(proj, epId, 'video', cId, vJob),
+    deliveryEpisodeAssetIds,
+  })
+  registerScriptVideoSceneBatchRoutes(app, {
+    store,
+    queue,
+    coordinator: sceneBatchCoordinator,
+    respondError,
+    assertScriptVideoFormal: dependencies.assertScriptVideoFormal,
+    episodeOf,
+    requireStoryboardSource,
+    requireSynchronized,
+    deliveryEpisodeAssetIds,
+    episodeVideoResolution,
+    projectVideoPromptMode,
+    scriptVideoSession,
+    sessionHeader: SESSION_HEADER,
+    isVideoRequestId,
+    hasLoopbackAccess,
+    hasPrivateGatewayAccess,
+    hasUpdreamAccess,
+    denyUpdreamAccess,
+    readUpdreamApiKey,
+    requireJimengPrivateAccess,
+  })
 
   const legacySeedStyleValues = new Set(stylePresetSeeds.map(item => item.value))
   function settingsStylePresetId(value: string): `custom-${string}` {
@@ -2200,6 +2246,20 @@ export function createScriptVideoRoutes(
         configId: body.configId ?? ep.textConfigId,
         model: body.model ?? ep.textModel,
       })
+      const baseSystemPrompt = body.systemPrompt ?? project.settings?.systemPrompt
+      let effectiveSystemPrompt = baseSystemPrompt
+      if (job.action === 'storyboard') {
+        const epPos = project.episodes.findIndex((item: any) => item.id === ep.id)
+        const nextEp = project.episodes.find((item: any) => item.number === ep.number + 1)
+          ?? (epPos >= 0 ? project.episodes[epPos + 1] : undefined)
+        const nextEpFirstCardScene = nextEp?.cards?.[0]
+          ? resolveCardSceneSpan(nextEp.cards[0], project.assets).openingSceneLabel
+          : ''
+        const nextEpOpeningScene = nextEpFirstCardScene
+          || extractScriptFirstSceneName(nextEp?.confirmedScript || nextEp?.script)
+        const crossEpHint = buildNextEpisodeTailBlockingHint(ep.number, nextEpOpeningScene)
+        effectiveSystemPrompt = [baseSystemPrompt?.trim(), crossEpHint].filter(Boolean).join('\n\n')
+      }
       const input: ScriptVideoInput = {
         projectTitle: project.title,
         episodeNumber: ep.number,
@@ -2215,7 +2275,7 @@ export function createScriptVideoRoutes(
           aspectRatio: ep.aspectRatio, videoModel,
           resolution: episodeVideoResolution(project, ep, { cardId: job.cardId, model: videoModel, provider: defaultVideo?.provider }),
         },
-        systemPrompt: body.systemPrompt ?? project.settings?.systemPrompt,
+        systemPrompt: effectiveSystemPrompt,
         storyboardMode: job.storyboardMode,
         ...(activeCustomTemplate && { customTemplate: activeCustomTemplate }),
         combatEnabled: effectiveCombatEnabled,
@@ -2691,7 +2751,7 @@ export function createScriptVideoRoutes(
           result: targets.map(job => {
             const pending = videoSubmissions.get(job.id)
             const taskId = job.taskId ?? pending?.taskId
-            const stopped = taskId ? cancelUnsubmittedVideoTask(taskId) : !!pending
+            const stopped = taskId ? cancelUnsubmittedVideoTask(taskId) : (!!pending || job.status === 'queued')
             if (stopped) pending?.controller.abort()
             job.status = 'canceled'
             if (taskId) job.taskId = taskId
@@ -2706,6 +2766,7 @@ export function createScriptVideoRoutes(
           documentChanged: targets.length > 0,
         }
       })
+      sceneBatchCoordinator.onEpisodeCanceled(id, episodeId)
       const confirmed = (await Promise.all(canceled.flatMap(task =>
         !task.stopped && task.taskId ? [cancelDispatchedVideoTask(task.taskId).then(stopped => stopped ? task.jobId : undefined)] : [],
       ))).filter(Boolean)

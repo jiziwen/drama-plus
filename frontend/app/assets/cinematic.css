@@ -1,7 +1,7 @@
 /* Opt-in only: the production tokens, pages and API remain the same outside the preview. */
 html:root[data-studio-preview="cinematic"] {
   color-scheme: dark;
-  --font-body: 'Manrope', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  --font-body: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif;
   --font-display: var(--font-body);
   --surface-base: #06121c;
   --cine-sky-center: #315f81;
@@ -112,15 +112,21 @@ html:root[data-studio-preview="cinematic"][data-theme="dark"] {
   --bg-1: #0c1b28;
   --bg-2: #132735;
 }
-html[data-studio-preview="cinematic"] body { background: var(--surface-base); }
-html:root body:has(.novel-workbench, .ai-chat-shell) {
+html[data-studio-preview="cinematic"] body {
+  background: var(--surface-base);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: auto;
+  -moz-osx-font-smoothing: auto;
+}
+html[data-studio-preview="cinematic"] body :is(button, input, textarea, select) { font-family: inherit; }
+html:root body:has(.video-preview-page, .novel-workbench, .ai-chat-shell) {
   --font-body: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif;
   --font-display: var(--font-body);
   font-family: var(--font-body);
   -webkit-font-smoothing: auto;
   -moz-osx-font-smoothing: auto;
 }
-html:root body:has(.novel-workbench, .ai-chat-shell) :is(button, input, textarea, select) { font-family: inherit; }
+html:root body:has(.video-preview-page, .novel-workbench, .ai-chat-shell) :is(button, input, textarea, select) { font-family: inherit; }
 html[data-studio-preview="cinematic"] .cinematic-shell { height: 100dvh; display: flex; flex-direction: column; overflow: hidden; isolation: isolate; position: relative; background: transparent; }
 .cinematic-sky { position: fixed; inset: 0; z-index: -2; pointer-events: none; background: radial-gradient(ellipse at 4% 100%, #77c9ee30, transparent 52%), radial-gradient(ellipse at 96% 100%, #8fbcf028, transparent 50%), linear-gradient(180deg, var(--cine-sky-edge) 0%, var(--cine-sky-middle) 53%, var(--cine-sky-center) 100%); transition: background .3s; }
 .cinematic-aurora { position: fixed; inset: 0; z-index: -1; pointer-events: none; background: radial-gradient(ellipse at 12% 55%, #209a9c0c, transparent 55%), radial-gradient(ellipse at 95% 60%, #937bba10, transparent 58%); }

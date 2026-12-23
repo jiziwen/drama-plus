@@ -77,6 +77,7 @@ export interface ScriptVideoGenerationInput {
   allowLibTV?: boolean
   allowUpdream?: boolean
   videoCliAccountId?: string
+  sameSceneTailBlocking?: boolean
 }
 
 export class ScriptVideoGenerationValidationError extends Error {
@@ -571,7 +572,8 @@ async function prepareSubmission(input: ScriptVideoGenerationInput) {
     episodeAssetIds: input.episodeAssetIds,
     lightingRanges: input.lightingRanges, referenceLimits: capabilities, promptMode: input.promptMode ?? getVideoPromptMode(), duration,
     allowMissingReferences: input.allowMissingReferences, requireVoices: !input.allowMissingReferences,
-    blackVideoReference: blackVideoDecision.attach }
+    blackVideoReference: blackVideoDecision.attach,
+    ...(input.sameSceneTailBlocking && { sameSceneTailBlocking: true }) }
   const { delivery, continuation } = await prepareCardDelivery(card, assets, options, input.continuationSource)
   const firstFrameUrl = continuation?.mode === 'first-frame' ? continuation.imageUrl : undefined
   const supplements = supplementaryImageReferences(delivery)

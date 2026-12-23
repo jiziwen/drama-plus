@@ -3,6 +3,12 @@ import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { buildDirectoryZipBuffer, extractSkillZipBuffer } from './drama-skill-archive.js'
 import {
+  computeSkillDirStatSignature,
+  getCachedSkillItem,
+  invalidateSkillCatalogCache,
+  setCachedSkillItem,
+} from './drama-skill-fast-cache.js'
+import {
   readSkillSubfileHistoryDetail,
   resetSkillToBaseline,
   seedCopiedSkillBaseline,
@@ -149,18 +155,28 @@ export async function listDramaSkills(rootDir = DEFAULT_REPO_ROOT): Promise<Dram
     for (const entry of dirents) {
       if (!entry.isDirectory() || !SKILL_ID_RE.test(entry.name)) continue
       const skillDir = path.join(stageAbs, entry.name)
-      const skillMdPath = path.join(skillDir, 'SKILL.md')
-      const skillMd = await fs.readFile(skillMdPath, 'utf8').catch(() => null)
+      const skillMdStat = await fs.stat(path.join(skillDir, 'SKILL.md')).catch(() => null)
+      if (!skillMdStat || !skillMdStat.isFile()) continue
+
+      const files = await listEditableFiles(skillDir)
+      const cacheKey = path.resolve(skillDir)
+      const statSig = await computeSkillDirStatSignature(skillDir, files)
+      const cached = getCachedSkillItem(cacheKey, statSig)
+      if (cached) {
+        items.push(cached)
+        continue
+      }
+
+      const skillMd = await fs.readFile(path.join(skillDir, 'SKILL.md'), 'utf8').catch(() => null)
       if (skillMd === null) continue
 
       const meta = parseSkillMetadata(skillMd, entry.name)
       const tuningRaw = await fs.readFile(path.join(skillDir, 'TUNING.md'), 'utf8').catch(() => '')
       const tuning = parseTuningFile(tuningRaw)
       const rules = tuning.rules
-      const files = await listEditableFiles(skillDir)
       const history = await syncAndInspectSkillHistory(skillDir, files)
 
-      items.push({
+      const builtItem: DramaSkillCatalogItem = {
         id: entry.name,
         stage,
         builtin: isBuiltinDramaSkill(stage, entry.name),
@@ -176,7 +192,10 @@ export async function listDramaSkills(rootDir = DEFAULT_REPO_ROOT): Promise<Dram
         lastModifiedAt: history.lastModifiedAt,
         recentChangedFiles: history.recentChangedFiles,
         baselineChangedFiles: history.baselineChangedFiles,
-      })
+      }
+      const postSig = await computeSkillDirStatSignature(skillDir, files)
+      setCachedSkillItem(cacheKey, postSig, builtItem)
+      items.push(builtItem)
     }
   }
 
@@ -412,6 +431,17 @@ export async function resetDramaSkillBaseline(
   return item
 }
 
+export async function listDramaSkillRevisions(
+  rootDir = DEFAULT_REPO_ROOT,
+): Promise<Record<string, string>> {
+  const skills = await listDramaSkills(rootDir)
+  const revisions: Record<string, string> = {}
+  for (const sk of skills) {
+    revisions[`${sk.stage}:${sk.id}`] = sk.revisionHash
+  }
+  return revisions
+}
+
 export async function deleteDramaSkill(
   stage: DramaSkillStage,
   id: string,
@@ -428,6 +458,7 @@ export async function deleteDramaSkill(
   }
   const skillDir = resolveSkillDir(stage, id, rootDir)
   await fs.rm(skillDir, { recursive: true, force: true })
+  invalidateSkillCatalogCache(skillDir)
   await pruneDramaSkillSuitesBySkill(stage, id, rootDir)
 }
 

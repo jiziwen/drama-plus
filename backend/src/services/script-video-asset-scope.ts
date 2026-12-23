@@ -13,7 +13,7 @@ const nextSegmentHeading = /→衔接至(?:第[ \t]*\d+[ \t]*[段场集]|视频�
 const nextSegmentSentence = /(?:^|(?<=[。！？；;]))[ \t]*(?:下一(?:个)?片段|下(?:一)?[段场集])(?:[：:]|[ \t]*(?:的?开场|的?开头|从|才|再|将|会|接入|转入|切到|切至|切入))/gu
 const summaryHeading = /^[ \t]*(?:独立生成|本段事件)[ \t]*[：:]/u
 const recapHeading = /^[ \t]*前镜回顾[ \t]*[：:]/u
-const numberedShot = /^镜头[ \t]*(\d+)(?:[ \t]*(?:[（(：:][^\r\n]*)?)\r?$/gmu
+const numberedShot = /^[ \t]*(?:[【\[]?[ \t]*镜头[ \t]*(\d+)[ \t]*[】\]]?)(?:[ \t]*(?:[（(：:｜|\d][^\r\n]*)?)\r?$/gmu
 const dialogueHeading = /^[ \t]*(?:对白[ \t]*[/／][ \t]*音效|对白|台词|画外音|旁白|心声)[ \t]*[：:][ \t]*/u
 const foleyHeading = /^[ \t]*(?:物理音效|音效|环境音|环境声|背景音效|背景音|拟音|动作音|音乐|配乐|BGM|SFX)(?:[（(][^）)\n]*[）)])?[ \t]*[：:]/iu
 const foleySuffix = /[（(](?:物理音效|音效|环境音|环境声|背景音效|背景音|拟音|动作音|BGM|SFX)[）)][。.!！?？ \t]*$/iu
@@ -23,7 +23,7 @@ const cameraHeading = `${cameraLabel}(?:[\\t ]*[／/、][\\t ]*${cameraLabel})*[
 const cameraStart = new RegExp(`^[\\t ]*${cameraHeading}`, 'u')
 const inlineCamera = new RegExp(`(?:^|[；;。])[\\t ]*${cameraHeading}`, 'u')
 const inlineFields = new RegExp(`(?:^|[；;。])[\\t ]*(?:(${cameraHeading})|(?:画面与动作|画面|动作|对白(?:[\\t ]*[/／][\\t ]*音效)?|台词|旁白|画外音|心声|情绪提示|音效|环境音|拟音|补充镜头指示)[\\t ]*[：:])`, 'gu')
-const visualHeading = /^[ \t]*(?:镜头[ \t]*\d|(?:前镜回顾|←承上|→衔接(?:至[^：:\r\n]*)?|末镜停在|开场画面|场景(?:[一二三四五六七八九十\d]+)?|人物|角色设定|总时长|画面与动作|独立生成|本段事件)[ \t]*[：:])/u
+const visualHeading = /^[ \t]*(?:[【\[]?[ \t]*镜头[ \t]*\d|(?:前镜回顾|←承上|→衔接(?:至[^：:\r\n]*)?|末镜停在|开场画面|场景(?:[一二三四五六七八九十\d]+)?|人物|角色设定|总时长|画面与动作|独立生成|本段事件)[ \t]*[：:])/u
 
 export function isScriptVideoCameraHeading(text: string) {
   return cameraStart.test(text)

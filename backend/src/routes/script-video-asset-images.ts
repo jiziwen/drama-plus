@@ -264,10 +264,21 @@ export function createScriptVideoAssetImages(store: Pick<ScriptVideoStore, 'summ
       item.taskId = taskId
       await publish(owner, { imageTaskId: taskId })
       const deadline = Date.now() + 14 * 60_000
+      let deliveryRecoveryAttempts = 0
       do {
         if (controller.signal.aborted) return
         const task = dependencies.readImageTask(owner, taskId)
         if (task?.status === 'canceled') return
+        if (task?.status === 'delivery_pending' && deliveryRecoveryAttempts < 2 && !controller.signal.aborted) {
+          deliveryRecoveryAttempts++
+          try {
+            await dependencies.recoverImageTask(taskId)
+            await delay(dependencies.pollIntervalMs, undefined, { ref: false, signal: controller.signal })
+            continue
+          } catch {
+            // Fall through and publish delivery_pending if recovery cannot start
+          }
+        }
         if (task?.status !== 'processing') {
           if (task?.status === 'failed' && task.errorCode === 'image_rate_limited') {
             const previous = state.limit
@@ -493,7 +504,7 @@ export function createScriptVideoAssetImages(store: Pick<ScriptVideoStore, 'summ
     const requestedSet = new Set(input.assetIds)
     const missingOnly = 'missingOnly' in input && input.missingOnly
     const skipAsset = (asset: ImageAsset) => asset.imageStatus === 'generating' ||
-      asset.imageStatus === 'delivery_pending' || (missingOnly && !!asset.image?.trim())
+      (missingOnly && (asset.imageStatus === 'delivery_pending' || !!asset.image?.trim()))
     const snapshotAssets = (snapshot?.assets ?? []) as ImageAsset[]
     const snapshotById = new Map(snapshotAssets.map(asset => [asset.id, asset]))
     let needsText = false

@@ -308,7 +308,7 @@ export function qcAndBuildStoryboardEpisode(opts) {
     let segLastSpokenEnd = null
     const segShotsBody = shotBlocks.join('\n')
 
-    const extraGates = runProfileSegmentGates(shotBlocks, snum)
+    const extraGates = runProfileSegmentGates(shotBlocks, snum, { rawSegs, segIdx, epNum, opts })
     errors.push(...extraGates.errors)
     warnings.push(...extraGates.warnings)
 

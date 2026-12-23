@@ -3,6 +3,9 @@
 // 可直接在短剧工坊修改下方语速上限、镜头密度或词表，并通过 push-skill 实时同步网页
 // ============================================================================
 
+import fs from 'node:fs'
+import path from 'node:path'
+
 export const SKILL_PROFILE = 'fengzi'
 export const GATE_COUNT = 12
 export const DEFAULT_MAX_SPEED = 6.5 // 台词每秒字数硬上限（字/秒）
@@ -187,6 +190,52 @@ export function checkShotCraftGates8And10And11(params) {
   return errors
 }
 
-export function runProfileSegmentGates() {
+function extractSegScenes(rawSeg) {
+  const m = /^场景：([^\n]+)$/mu.exec(String(rawSeg || ''))
+  if (!m) return []
+  return extractMentionTokens(m[1])
+}
+
+function peekNextEpFirstScene(epNum, opts) {
+  if (!opts || !Number.isFinite(epNum)) return null
+  const nextPad = `ep${String(epNum + 1).padStart(3, '0')}`
+  const candidates = []
+  if (opts.outDir) candidates.push(path.join(path.resolve(opts.outDir), '_episodes_src', `${nextPad}.txt`))
+  if (opts.scriptPath) {
+    const dir = path.dirname(path.resolve(opts.scriptPath))
+    candidates.push(path.join(dir, `${nextPad}.md`), path.join(dir, `${nextPad}.txt`))
+  }
+  for (const fp of candidates) {
+    if (!fs.existsSync(fp)) continue
+    const txt = fs.readFileSync(fp, 'utf8')
+    const m = /^\*{0,2}场景\*{0,2}[：:]\s*([^\r\n]+)/mu.exec(txt)
+    if (m) return m[1].split(/[、，,→]|->/u)[0].replace(/^@+/u, '').trim() || null
+  }
+  return null
+}
+
+export function runProfileSegmentGates(shotBlocks = [], snum = 1, ctx = null) {
+  if (!ctx || !Array.isArray(ctx.rawSegs) || !shotBlocks.length) return { errors: [], warnings: [] }
+  const curScenes = extractSegScenes(ctx.rawSegs[ctx.segIdx])
+  const endingScene = curScenes.length ? curScenes[curScenes.length - 1] : null
+  if (!endingScene) return { errors: [], warnings: [] }
+  let nextOpeningScene = null
+  if (ctx.segIdx + 1 < ctx.rawSegs.length) {
+    nextOpeningScene = extractSegScenes(ctx.rawSegs[ctx.segIdx + 1])[0] ?? null
+  } else {
+    nextOpeningScene = peekNextEpFirstScene(ctx.epNum, ctx.opts)
+  }
+  if (!nextOpeningScene || endingScene !== nextOpeningScene) return { errors: [], warnings: [] }
+  const lastShot = shotBlocks[shotBlocks.length - 1]
+  const mEnd = /^\[镜头\d+\]\s*[\d.]+[–-]([\d.]+)s/u.exec(lastShot)
+  if (mEnd && Number.parseFloat(mEnd[1]) > 30.005) {
+    return { errors: [`[Gate-SameSceneTailWide] Seg ${snum}: tail panoramic shot ends at ${mEnd[1]}s (> 30.0s hard cap); the 0.8–1.2s blocking window must fit inside <= 30.0s total duration.`], warnings: [] }
+  }
+  if (/淡入黑屏|黑屏淡出|渐黑/u.test(lastShot)) {
+    return { errors: [`[Gate-SameSceneTailWide] Seg ${snum}: next segment continues in '@${nextOpeningScene}', so final shot must not fade to black.`], warnings: [] }
+  }
+  if (!/正面全景|俯视全景|微俯视全景|高机位全景|全景站位|全景定格|全景收尾/u.test(lastShot)) {
+    return { errors: [`[Gate-SameSceneTailWide] Seg ${snum}: next segment opens in the same scene '@${nextOpeningScene}'; final shot's last 0.8–1.2s must present '正面全景' or '微俯视全景' spatial blocking for next-segment reference frame.`], warnings: [] }
+  }
   return { errors: [], warnings: [] }
 }

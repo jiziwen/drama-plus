@@ -14,6 +14,8 @@ export type ScriptVideoChange = {
   order?: string[]
 }
 
+import { syncRenamedAssetInProjectPrompts } from './script-video-asset-lookup.js'
+
 type Document = Record<string, any>
 const own = (value: object, key: string) => Object.prototype.hasOwnProperty.call(value, key)
 const object = (value: unknown): value is Document => !!value && typeof value === 'object' && !Array.isArray(value)
@@ -129,6 +131,7 @@ export function applyScriptVideoChanges<T extends Document>(project: T, changes:
       // Replaying a create never overwrites an entity another page has edited.
     }
     if (!entity) throw new Error('编辑内容已被删除，草稿仍保留在本机')
+    const priorAssetName = change.target === 'asset' && typeof entity.name === 'string' ? entity.name : undefined
     for (const [field, value] of Object.entries(change.fields || {})) {
       const parts = safePath(change.target, field)
       let parent = entity
@@ -137,6 +140,14 @@ export function applyScriptVideoChanges<T extends Document>(project: T, changes:
         parent = parent[part]
       }
       parent[parts.at(-1)!] = clone(value)
+    }
+    if (
+      change.target === 'asset'
+      && priorAssetName
+      && typeof entity.name === 'string'
+      && entity.name !== priorAssetName
+    ) {
+      syncRenamedAssetInProjectPrompts(result, String(entity.id), priorAssetName, entity.name)
     }
     for (const field of change.unset || []) {
       const parts = safePath(change.target, field)

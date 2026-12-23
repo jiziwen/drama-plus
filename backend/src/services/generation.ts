@@ -1135,10 +1135,17 @@ async function saveImageResult(record: SysTaskRecord, source: {
 }
 
 function deferImageDelivery(id: number, error: unknown) {
-  logTaskWarn('ImageTask', 'delivery-pending', { id, error: safeTaskError(error) })
+  const detail = safeTaskError(error)
+  logTaskWarn('ImageTask', 'delivery-pending', { id, error: detail })
   const timeout = error instanceof Error && ['TimeoutError', 'AbortError'].includes(error.name)
+  const httpStatus = /^Download failed:\s*(\d{3})$/u.exec(detail)?.[1]
+  const errorMsg = timeout
+    ? '图片已生成，原图下载超时。'
+    : (httpStatus === '403' || httpStatus === '404' || httpStatus === '410')
+      ? `图片已生成，但上游临时图链无法访问（HTTP ${httpStatus}），请点击「重新生成图片」。`
+      : '图片已生成，下载保存到资产时网络中断，请点击「重试取图」。'
   db.update(schema.sysTask).set({ status: 'delivery_pending', errorCode: 'image_delivery_pending',
-    errorMsg: timeout ? '图片已生成，原图下载超时。' : '图片已生成，暂未保存到资产。', updatedAt: now() })
+    errorMsg, updatedAt: now() })
     .where(eq(schema.sysTask.id, id)).run()
   scheduleRetiredUploadCleanup()
 }

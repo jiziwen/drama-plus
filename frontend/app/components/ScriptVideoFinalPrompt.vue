@@ -1,6 +1,6 @@
 <template>
   <div class="sv-final-prompt" :class="{ 'sv-final-prompt--workspace': workspace }">
-    <details v-if="generationNotices.length" class="sv-generation-notices">
+    <details v-if="generationNotices.length" open class="sv-generation-notices">
       <summary>生成提示（{{ generationNotices.length }} 项）</summary>
       <ul>
         <li v-for="notice in generationNotices" :key="notice">{{ notice }}</li>

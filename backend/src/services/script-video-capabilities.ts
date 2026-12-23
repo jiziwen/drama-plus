@@ -84,10 +84,10 @@ export function resolveScriptVideoCardDuration(
   card: { duration: number; prompt?: string; finalPromptEdit?: { text: string } },
 ): number {
   const editedText = card.finalPromptEdit?.text
-  if (editedText !== undefined) {
-    return extractScriptVideoPromptDuration(editedText, card.duration) ?? card.duration
-  }
-  return extractScriptVideoPromptDuration(card.prompt, card.duration) ?? card.duration
+  const raw = editedText !== undefined
+    ? (extractScriptVideoPromptDuration(editedText, card.duration) ?? card.duration)
+    : (extractScriptVideoPromptDuration(card.prompt, card.duration) ?? card.duration)
+  return Number.isFinite(raw) ? Math.min(30, Math.max(1, raw)) : 15
 }
 
 interface ComfyVideoSettings {

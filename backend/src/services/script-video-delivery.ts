@@ -4,6 +4,12 @@ import { annotateScriptVideoInnerOs, hasExplicitScriptVideoInnerOs, hasScriptVid
 import { mapScriptVideoSoundLine, scriptVideoSpeakerSeparator, speechClosers, unquotedSpeaker, withoutScriptVideoVoiceCues } from './script-video-foley.js'
 import { annotateScriptVideoAssets, describeScriptVideoReferenceProblem, isScriptVideoPromptUpload, scriptVideoAudioReferences, type AssetMention, type MentionAsset, type ScriptVideoReferenceProblem } from './script-video-mentions.js'
 import { type ScriptVideoAssetBindingRequirement } from './script-video-asset-scenes.js'
+import {
+  ASSET_MENTION_WORD_END_RE,
+  collectAssetLookupForms,
+  normalizeAssetSearchKey,
+} from './script-video-asset-lookup.js'
+import { promptHasTailPanoramicBlocking } from './script-video-tail-blocking.js'
 import { scriptVideoCharacterBase } from './script-video-asset-identity.js'
 import { isScriptVideoSceneQualifier } from './script-video-asset-package.js'
 import { isScriptVideoNonvisualMention, scriptVideoAssetScopeRanges, scriptVideoShotHeadings, splitScriptVideoHandoff } from './script-video-asset-scope.js'
@@ -102,6 +108,8 @@ export interface ScriptVideoDeliveryOptions {
   allowMissingReferences?: boolean
   /** Attach the 2s black placeholder video for eligible Seedance (>10s) deliveries. */
   blackVideoReference?: boolean
+  /** Reinforce 0.8–1.2s frontal/overhead panoramic tail blocking when the next segment continues in the same scene. */
+  sameSceneTailBlocking?: boolean
 }
 
 const pictureDuties: Record<string, string> = {
@@ -661,25 +669,27 @@ function buildMentionIndex<A extends ScriptVideoDeliveryAsset>(allAssets: readon
   const byId = new Map(allAssets.map(asset => [asset.id, asset]))
   const audioNames = scriptVideoAudioReferences(allAssets, body)
   const visualByName = new Map<string, A[]>()
-  const registerVisual = (name: string, asset: A) => {
+  const baseRoleByName = new Map<string, A[]>()
+  const registerInto = (map: Map<string, A[]>, name: string, asset: A) => {
     const trimmed = name.trim()
     if (!trimmed) return
-    const list = visualByName.get(trimmed)
-    if (!list) visualByName.set(trimmed, [asset])
+    const list = map.get(trimmed)
+    if (!list) map.set(trimmed, [asset])
     else if (!list.some(item => item.id === asset.id)) list.push(asset)
   }
   for (const asset of allAssets) {
     if (asset.kind === 'audio') continue
-    if (asset.name) registerVisual(asset.name, asset)
-    for (const alias of asset.aliases ?? []) registerVisual(alias, asset)
+    const { exactVariants, baseRoleVariants } = collectAssetLookupForms(asset)
+    for (const v of exactVariants) registerInto(visualByName, v, asset)
+    for (const base of baseRoleVariants) registerInto(baseRoleByName, base, asset)
   }
 
-  const allNames = [...new Set([...audioNames.keys(), ...visualByName.keys()])]
+  const allNames = [...new Set([...audioNames.keys(), ...visualByName.keys(), ...baseRoleByName.keys()])]
     .sort((a, b) => b.length - a.length)
   const nameAlternation = allNames.length ? allNames.map(escapeRegExp).join('|') + '|' : ''
   const longerNames = new Map<string, string[]>()
   const promptUploadIds = new Set(allAssets.filter(isScriptVideoPromptUpload).map(asset => asset.id))
-  return { byId, audioNames, visualByName, nameAlternation, longerNames, promptUploadIds }
+  return { byId, audioNames, visualByName, baseRoleByName, nameAlternation, longerNames, promptUploadIds }
 }
 
 /** 统一扫描显式 @ 以及已绑定的完整名称（跳过引号内的台词原文）。
@@ -696,7 +706,7 @@ function scanExplicitAtMentions<A extends ScriptVideoDeliveryAsset>(
 ) {
   // 显式音色名由当前正文决定，不能沿用其他片段的音色列表。
   const cached = index && !body.includes('@音色[') ? index : undefined
-  const { byId, audioNames, visualByName, nameAlternation } = cached ?? buildMentionIndex(allAssets, body)
+  const { byId, audioNames, visualByName, baseRoleByName, nameAlternation } = cached ?? buildMentionIndex(allAssets, body)
   const quoted = quotedDialogueSpans(body)
   const spanByStart = new Map(namedSpans.map(span => [span.start, span]))
   const mentions: ExplicitMention[] = []
@@ -741,8 +751,7 @@ function scanExplicitAtMentions<A extends ScriptVideoDeliveryAsset>(
     }
 
     const nextChar = body[end] || ''
-    const invalidEnd = (/[A-Za-z0-9_-]$/u.test(rawName) && /[A-Za-z0-9_-]/u.test(nextChar))
-      || (rawName.startsWith('音色[') && nextChar === '-' && /[0-9]/u.test(body[end + 1] || ''))
+    const invalidEnd = ASSET_MENTION_WORD_END_RE.test(nextChar)
 
     if (!invalidEnd) {
       const audioAsset = audioNames.get(rawName)
@@ -761,7 +770,9 @@ function scanExplicitAtMentions<A extends ScriptVideoDeliveryAsset>(
         }
         continue
       }
-      const candidates = visualByName.get(rawName)
+      const directCandidates = visualByName.get(rawName)
+      const fallbackRoleCandidates = directCandidates?.length ? undefined : baseRoleByName.get(rawName)
+      const candidates = directCandidates?.length ? directCandidates : fallbackRoleCandidates
       if (candidates?.length) {
         const active = candidates.filter(asset => !excluded.has(asset.id))
         if (!active.length) continue
@@ -770,6 +781,7 @@ function scanExplicitAtMentions<A extends ScriptVideoDeliveryAsset>(
         if (pool.length > 1) {
           const preferred = pool.filter(asset => preferredIds.has(asset.id))
           if (preferred.length === 1) pool = preferred
+          else if (preferred.length > 1) pool = preferred
         }
         if (pool.length === 1) {
           const asset = pool[0]!
@@ -1159,7 +1171,7 @@ function manualAssetCandidates(text: string, assets: readonly ScriptVideoDeliver
   const exact = new Map<string, ScriptVideoDeliveryAsset | null>()
   const variants = new Map<string, ScriptVideoDeliveryAsset | null>()
   const roles = new Map<string, ScriptVideoDeliveryAsset | null>()
-  const key = (name: string) => name.normalize('NFKC').replace(/[-·](?!\d+$)/gu, '_')
+  const key = (name: string) => normalizeAssetSearchKey(name)
   const add = (map: typeof exact, name: string, asset: ScriptVideoDeliveryAsset) => {
     if (!name) return
     const prior = map.get(name)
@@ -1324,6 +1336,33 @@ function inspectScriptVideoDelivery<A extends ScriptVideoDeliveryAsset>(
         speakers: [...allAssets.filter(asset => isVoiceAssetKind(asset.kind)).map(asset => asset.name),
           ...(options.cast?.map(role => role.name) ?? [])],
       })
+      const needsStructuredRecovery = !card.manuallyAdded && Array.isArray(card.shots) && card.shots.length > 0 && (
+        !body.includes('@')
+        || (/^对白[／/]音效[：:]/mu.test(body) && card.shots.some(s => (s?.speakerAssetIds?.length ?? 0) > 0))
+      )
+      if (needsStructuredRecovery) {
+        const allowedSet = options.episodeAssetIds
+          ? new Set([
+              ...options.episodeAssetIds,
+              ...(card.assetIds ?? []),
+              ...(card.manualAssetIds ?? []),
+              ...(card.manualReferenceAssetIds ?? []),
+            ])
+          : null
+        const scopedAssets = allowedSet ? allAssets.filter(a => allowedSet.has(a.id)) : allAssets
+        const recovered = annotateScriptVideoAssets(body, scopedAssets, card.assetIds ?? [], {
+          card,
+          characters: card.characters,
+          cast: options.cast,
+          excludedIds: card.excludedAssetIds,
+          autoBind: true,
+          assetNameCache: options.assetNameCache,
+        })
+        if (recovered.problems.length > 0 && !options.preview && !options.allowMissingReferences) {
+          throw new Error(describeScriptVideoReferenceProblem(body, recovered.problems[0]!))
+        }
+        body = recovered.text
+      }
     }
   }
 
@@ -1575,8 +1614,14 @@ export function buildScriptVideoDelivery<A extends ScriptVideoDeliveryAsset>(
     }
   }
   for (const id of activeImages) {
-    if (!byId.get(id)?.image) {
-      referenceIssue('找不到分镜绑定的资产或图片：' + (byId.get(id)?.name || id), true)
+    const targetAsset = byId.get(id)
+    if (!targetAsset?.image) {
+      const msg = targetAsset
+        ? (options.preview
+            ? `资产「@${targetAsset.name}」已匹配成功，但尚未生成或上传参考图，提示词中暂保留原名`
+            : '找不到分镜绑定的资产或图片：' + targetAsset.name)
+        : '找不到分镜绑定的资产或图片：' + id
+      referenceIssue(msg, true)
       unavailable.add(id)
       activeImages.delete(id)
     }
@@ -1883,7 +1928,10 @@ export function buildScriptVideoDelivery<A extends ScriptVideoDeliveryAsset>(
       castContinuity, opening, space, lighting.prompt, styleInstructions]
     : [styleInstructions, header, includeBlackVideo ? blackVideoNote : '', opening, castContinuity, space, lighting.prompt]
   const prefixParts = prefix.filter(Boolean)
-  const bodyParts = [seedance25 && screenTextNotes(body), output].filter(Boolean)
+  const tailBlockingSafeguard = options.sameSceneTailBlocking && !promptHasTailPanoramicBlocking(output)
+    ? '【段尾站位收尾】：本段最后 0.8–1.2 秒（计入本段总时长内，单段总时长严禁超过 30 秒）画面平稳落幅在当前场景的正面全景（或微俯视全景）站位，清晰展现当前在场人物与关键道具的相对位置与朝向，无黑屏淡出、无剧烈运动模糊。'
+    : ''
+  const bodyParts = [seedance25 && screenTextNotes(body), output, tailBlockingSafeguard].filter(Boolean)
   const prefixText = prefixParts.join('\n\n')
   const bodyText = bodyParts.join('\n\n')
   const prompt = [prefixText, bodyText].filter(Boolean).join('\n\n').trim()

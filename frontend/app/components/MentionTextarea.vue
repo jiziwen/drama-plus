@@ -458,8 +458,19 @@ watch(() => [props.options, props.previewOnHover], () => {
 // 可引用名（按长度降序，保证最长匹配优先）及其分组样式（kind code 判断）
 const mentionNames = computed(() => {
   const seen = new Map()
+  const addForm = (form, group) => {
+    if (form && !seen.has(form)) seen.set(form, group)
+  }
   for (const o of props.options) {
-    if (o.value && !o.previewOnly && !seen.has(o.value)) seen.set(o.value, mentionTokenGroup(o.kind))
+    if (!o.value || o.previewOnly) continue
+    const group = mentionTokenGroup(o.kind)
+    addForm(o.value, group)
+    addForm(o.value.replace(/\(/gu, '（').replace(/\)/gu, '）'), group)
+    addForm(o.value.replace(/（/gu, '(').replace(/）/gu, ')'), group)
+    if (!/[-_－＿]\d+$/u.test(o.value)) {
+      addForm(o.value.replace(/[-－·・]/gu, '_'), group)
+      addForm(o.value.replace(/[_＿·・]/gu, '-'), group)
+    }
   }
   return [...seen.entries()].sort((a, b) => b[0].length - a[0].length)
 })
@@ -549,7 +560,7 @@ function activeMention() {
   if (!ta) return null
   const pos = ta.selectionStart
   const before = ta.value.slice(0, pos)
-  const m = before.match(/@([^\s@]{0,20})$/)
+  const m = before.match(/@([^\s@]{0,80})$/)
   if (!m) return null
   return { start: pos - m[0].length, end: pos, query: m[1] }
 }
@@ -578,9 +589,13 @@ function mentionAfterCaret() {
   return null
 }
 
+const normMentionQuery = s => String(s || '').normalize('NFKC').toLowerCase().replace(/[（【\[]/gu, '(').replace(/[）】\]]/gu, ')').replace(/[-－＿·・]/gu, '_')
 const optionType = opt => opt.audioNumber ? `音频${opt.audioNumber}` : opt.group
-const matchesOption = (option, query) => [option.value, option.label, optionType(option)]
-  .some(value => String(value || '').toLowerCase().includes(query))
+const matchesOption = (option, query) => {
+  const nq = normMentionQuery(query)
+  return [option.value, option.label, optionType(option)]
+    .some(value => normMentionQuery(value).includes(nq))
+}
 const filteredOptions = computed(() => {
   const q = searchQuery.value.trim().toLowerCase()
   return props.options.filter(option => !option.previewOnly && (!q || matchesOption(option, q)))

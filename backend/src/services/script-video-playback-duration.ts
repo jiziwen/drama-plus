@@ -26,41 +26,62 @@ async function measureFile(url: string) {
   return playback.duration
 }
 
-// 同一片段只取选用版本。同一文件在不同片段重复播放时，按出现次数累加，仅读取一次。
-export class ProjectPlaybackMeter {
-  private scans = new Map<string, { key: string; result: PlaybackDuration; finishedAt: number }>()
+type Scan = {
+  key: string
+  result: PlaybackDuration
+  finishedAt: number
+  lastRead: number
+  working: boolean
+  remaining: Map<string, number>
+}
 
-  constructor(private readonly measure: (url: string) => Promise<number | null> = measureFile) {}
+// 不把整部剧的所有视频一次塞进全局队列。每个项目一次排一个，离开后暂停，回来续算。
+export class ProjectPlaybackMeter {
+  private scans = new Map<string, Scan>()
+
+  constructor(private readonly measure: (url: string) => Promise<number | null> = measureFile,
+    private readonly now: () => number = Date.now) {}
 
   read(projectId: string, urls: string[]): PlaybackDuration {
     const key = JSON.stringify(urls)
-    const previous = this.scans.get(projectId)
-    if (previous?.key === key && (previous.result.pending || Date.now() - previous.finishedAt < 60_000)) {
-      return { ...previous.result }
+    const now = this.now()
+    let scan = this.scans.get(projectId)
+    if (!scan || scan.key !== key || (!scan.result.pending && now - scan.finishedAt >= 60_000)) {
+      const remaining = new Map<string, number>()
+      for (const url of urls) remaining.set(url, (remaining.get(url) ?? 0) + 1)
+      scan = { key, remaining, finishedAt: now, lastRead: now, working: false,
+        result: { seconds: 0, measured: 0, unavailable: 0, pending: urls.length } }
     }
-
-    const result = { seconds: 0, measured: 0, unavailable: 0, pending: urls.length }
-    const scan = { key, result, finishedAt: Date.now() }
-    if (this.scans.size >= 128) {
-      for (const [id, old] of this.scans) {
-        if (!old.result.pending) { this.scans.delete(id); break }
-      }
-    }
+    scan.lastRead = now
+    this.scans.delete(projectId)
     this.scans.set(projectId, scan)
-    const counts = new Map<string, number>()
-    for (const url of urls) counts.set(url, (counts.get(url) ?? 0) + 1)
-    for (const [url, count] of counts) {
-      void probes.run(async () => {
-        if (this.scans.get(projectId) !== scan) return
-        const seconds = await this.measure(url).catch(() => null)
+    if (this.scans.size > 128) this.scans.delete(this.scans.keys().next().value!)
+    if (!scan.working && scan.result.pending) void this.resume(projectId, scan)
+    return { ...scan.result }
+  }
+
+  private async resume(projectId: string, scan: Scan) {
+    scan.working = true
+    const wanted = () => this.scans.get(projectId) === scan && this.now() - scan.lastRead < 10_000
+    try {
+      for (const [url, count] of scan.remaining) {
+        if (!wanted()) break
+        const seconds = await probes.run(async () => {
+          if (!wanted()) return undefined
+          try { return await this.measure(url) } catch { return null }
+        })
+        if (seconds === undefined) break
+        const { result } = scan
         if (seconds && Number.isFinite(seconds) && seconds > 0) {
           result.seconds += seconds * count
           result.measured += count
         } else result.unavailable += count
         result.pending -= count
-        if (!result.pending) scan.finishedAt = Date.now()
-      })
+        scan.remaining.delete(url)
+        if (!result.pending) scan.finishedAt = this.now()
+      }
+    } finally {
+      scan.working = false
     }
-    return { ...result }
   }
 }

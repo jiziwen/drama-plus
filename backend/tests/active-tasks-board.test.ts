@@ -238,3 +238,57 @@ test('buildActiveTasksBoard 支持按昨天 / 近7天 / 自定义日期查询历
     await fs.rm(dir, { recursive: true, force: true })
   }
 })
+
+test('资产生图尚未派发时按真实队列统计，组外不可见，取消后立即消失', async t => {
+  const { createScriptVideoAssetImages } = await import('../src/routes/script-video-asset-images.js')
+  const { ImageServerLoad } = await import('../src/services/script-video-image-load.js')
+  const dir = await fs.mkdtemp(path.join(os.tmpdir(), 'board-image-'))
+  const store = new ScriptVideoStore(dir)
+  t.after(async () => { await store.close(); await fs.rm(dir, { recursive: true, force: true }) })
+  const projects = await Promise.all(['甲', '乙'].map(title => store.create(title, undefined,
+    { ownerUsername: 'alice', ownerGroupId: 'team' })))
+  const serverLoad = new ImageServerLoad()
+  serverLoad.observeLag(600, 1)
+  const { routes } = createScriptVideoAssetImages(store, {
+    workers: 0, serverLoad,
+    selectTextImageModel: () => ({ configId: 1, model: 'test' }),
+    generateImage: async () => assert.fail('未派发的任务不能发送到上游'),
+  })
+  const send = async (id: string, assetIds: string[], cancel = false) => {
+    const res = await routes.request('/projects/' + id + '/assets/generate' + (cancel ? '/cancel' : ''),
+      { method: 'POST', body: JSON.stringify({ assetIds }) })
+    assert.equal(res.status, 200, await res.text())
+  }
+  for (const [index, { id }] of projects.entries()) {
+    const ids = index ? ['a','b','c','d'] : ['a']
+    await store.mutateAssets(id, () => ({ assets: ids.map(id => ({
+      id, name: '角色' + id, kind: 'prop', imagePrompt: id, image: '',
+    })), result: undefined }))
+    await send(id, ids)
+  }
+  const group = { ...otherUserCtx, groupIds: new Set(['team']) }
+  const board = await buildActiveTasksBoard(group, store)
+  assert.equal(board.summary.queuedCount, 5)
+  assert.equal(board.summary.runningCount, 0)
+  assert.equal(board.typeCounts.image, 5)
+  assert.deepEqual(board.projects.map(p => p.queued).sort(), [1, 4])
+  assert.ok(board.items.every(item => item.stage.includes('较慢') && item.title.includes('角色')))
+  assert.equal((await buildActiveTasksBoard(otherUserCtx, store)).items.length, 0)
+  await send(projects[0]!.id, ['a'], true)
+  assert.equal((await buildActiveTasksBoard(adminCtx, store)).summary.queuedCount, 4)
+  await send(projects[1]!.id, ['a','b','c','d'], true)
+  assert.equal((await buildActiveTasksBoard(group, store)).summary.activeTotal, 0)
+})
+
+test('生图提交与系统任务交接时按请求去重，已取消的预约不再计数', async () => {
+  const { pendingImageItems, registerImageQueue } = await import('../src/services/active-tasks-image-queue.js')
+  const store = {}
+  const entry = { owner: { projectId: 'p', assetId: 'a', requestId: 'r' }, selection: { model: 'test' }, queuedAt: 1000 }
+  const owned = new Set(['r'])
+  registerImageQueue(store, { queue: [], running: new Set([entry]), owned, load: { limit: 1 } })
+  const projects = new Map([['p', { title: '测试', assetNames: new Map(), ownerUsername: 'test' }]])
+  assert.equal(pendingImageItems(store, projects, new Set(), 6000)[0]?.elapsedSec, 5)
+  assert.equal(pendingImageItems(store, projects, new Set(['r']), 6000).length, 0)
+  owned.clear()
+  assert.equal(pendingImageItems(store, projects, new Set(), 6000).length, 0)
+})

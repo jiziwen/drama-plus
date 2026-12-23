@@ -1,3 +1,4 @@
+import { pendingImageItems } from './active-tasks-image-queue.js'
 import { gte, or, inArray, desc } from 'drizzle-orm'
 import { db, schema } from '../db/index.js'
 import { canAccessResource, type AccessContext } from './user-access.js'
@@ -148,12 +149,13 @@ export async function buildActiveTasksBoard(
     projectHistoryStats.set(title, existing)
   }
 
+  const activeImageRequests = new Set<string>()
   // 1. sys_task (video / image / voice)
   for (const task of sysTasks) {
     const dramaInfo = typeof task.dramaId === 'number' ? dramaNameById.get(task.dramaId) : undefined
     const owner = { ownerUsername: task.ownerUsername ?? dramaInfo?.ownerUsername ?? null, ownerGroupId: task.ownerGroupId ?? dramaInfo?.ownerGroupId ?? null }
     const linkedVideoJob = videoJobByTaskId.get(task.id)
-    const paramsObj = parseJsonSafe<{ scriptVideoAsset?: { projectId?: string; assetId?: string; assetName?: string } }>(task.params)
+    const paramsObj = parseJsonSafe<{ scriptVideoAsset?: { projectId?: string; assetId?: string; assetName?: string; requestId?: string } }>(task.params)
     const voiceReq = task.type === 'video' ? scriptVideoVoiceRequest(task.params) : undefined
 
     const svProjectId = linkedVideoJob?.projectId ?? paramsObj?.scriptVideoAsset?.projectId ?? voiceReq?.projectId ?? null
@@ -189,6 +191,7 @@ export async function buildActiveTasksBoard(
     const status = (task.status || 'processing').toLowerCase()
 
     if (status === 'pending' || status === 'processing') {
+      if (type === 'image' && paramsObj?.scriptVideoAsset?.requestId) activeImageRequests.add(paramsObj.scriptVideoAsset.requestId)
       const elapsedSec = safeElapsedSec(createdMs, nowMs)
       const isQueued = status === 'pending' || task.stage === 'queued'
       items.push({
@@ -407,6 +410,7 @@ export async function buildActiveTasksBoard(
     })
   }
 
+  items.push(...pendingImageItems(store, projectMeta, activeImageRequests, nowMs))
   items.sort((a, b) => (a.status !== b.status ? (a.status === 'running' ? -1 : 1) : a.slow !== b.slow ? (a.slow ? -1 : 1) : b.elapsedSec - a.elapsedSec))
   historyItems.sort((a, b) => (Date.parse(b.finishedAt) || 0) - (Date.parse(a.finishedAt) || 0))
   recentFinished.sort((a, b) => (Date.parse(b.finishedAt) || 0) - (Date.parse(a.finishedAt) || 0))

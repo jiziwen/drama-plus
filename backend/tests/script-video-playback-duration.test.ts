@@ -67,3 +67,22 @@ test('全项目按选用视频的真实时长累加，切换版本和删除分�
   assert.deepEqual(await read(), { estimatedSeconds: 27.5, seconds: 2.5, measured: 1, unavailable: 0, pending: 0 })
   assert.equal((await app.request('/projects/not-here/playback-duration')).status, 404)
 })
+
+test('离开项目后只完成当前文件，重新打开时续算，重复路径只探测一次', async () => {
+  const { ProjectPlaybackMeter } = await import('../src/services/script-video-playback-duration.js')
+  let now = 100
+  const seen: string[] = []
+  const meter = new ProjectPlaybackMeter(async url => {
+    seen.push(url)
+    now += 11_000
+    return 2
+  }, () => now)
+  const urls = ['a', 'a', 'b']
+  assert.equal(meter.read('p', urls).pending, 3)
+  await pause(0)
+  assert.deepEqual(seen, ['a'])
+  assert.equal(meter.read('p', urls).pending, 1)
+  await pause(0)
+  assert.deepEqual(meter.read('p', urls), { pending: 0, seconds: 6, unavailable: 0, measured: 3 })
+  assert.deepEqual(seen, ['a', 'b'])
+})

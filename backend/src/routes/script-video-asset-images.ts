@@ -1,3 +1,4 @@
+import { registerImageQueue } from '../services/active-tasks-image-queue.js'
 import { randomUUID } from 'node:crypto'
 import { AsyncLocalStorage } from 'node:async_hooks'
 import { AdaptiveImageLimit } from '../services/script-video-image-limit.js'
@@ -52,6 +53,7 @@ type ImageAsset = ScriptVideoAssetImageFields & {
   imageRequestId?: string
 }
 type ImageRequest = {
+  queuedAt: number
   owner: ImageOwner
   taskId?: number
   context: ReturnType<typeof AsyncLocalStorage.snapshot>
@@ -163,6 +165,7 @@ export function createScriptVideoAssetImages(store: Pick<ScriptVideoStore, 'summ
   const owned = new Set<string>()
   const controllers = new Map<string, AbortController>()
   const running = new Set<ImageRequest>()
+  registerImageQueue(store, { queue, running, owned, load: dependencies.serverLoad })
   let active = 0
   const limits = new Map<number, AdaptiveImageLimit>()
   let wake: ReturnType<typeof setTimeout> | undefined
@@ -635,7 +638,7 @@ export function createScriptVideoAssetImages(store: Pick<ScriptVideoStore, 'summ
           const aspect = Object.hasOwn(imageAspect, asset.kind) ? imageAspect[asset.kind as keyof typeof imageAspect] : undefined
           if ((!prompt.trim() && !isBlendReference) || !aspect) return asset
           items.push({
-            context, retries: 0,
+            context, retries: 0, queuedAt: Date.now(),
             owner: { projectId, assetId: asset.id, requestId },
             prompt,
             selection: resolved.selection,

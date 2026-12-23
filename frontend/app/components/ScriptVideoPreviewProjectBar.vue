@@ -2,8 +2,7 @@
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, useId, watch } from "vue";
 import { ArrowDown, ArrowUp, Check, ChevronDown, Plus, Trash2 } from "lucide-vue-next";
 import BaseSelect from "~/components/BaseSelect.vue";
-import { scriptVideoRequest } from "~/utils/scriptVideoClient";
-import { playbackDurationLabel, type ProjectPlaybackDuration } from "~/utils/scriptVideoPlaybackDuration";
+import { useProjectPlaybackDuration } from "~/composables/useProjectPlaybackDuration";
 import type { ScriptVideoEpisodeProgress } from "~/utils/scriptVideoPreview";
 
 type ProjectOption = { id: string; title: string; revision?: number };
@@ -46,29 +45,7 @@ const deleteTitleId = useId();
 const deleteMessageId = useId();
 const pendingProject = ref<ProjectOption | null>(null);
 const selectedProject = computed(() => props.projects.find(project => project.id === props.projectId));
-const playback = ref<ReturnType<typeof playbackDurationLabel>>();
-watch([() => selectedProject.value?.id, () => selectedProject.value?.revision, projectMenuOpen],
-  ([id, , open], [previousId], onCleanup) => {
-    if (id !== previousId) playback.value = undefined;
-    if (!import.meta.client || !id || id === 'loading') return;
-    const controller = new AbortController();
-    let timer: ReturnType<typeof setTimeout>;
-    const refresh = async () => {
-      try {
-        const stats = await scriptVideoRequest<ProjectPlaybackDuration>(
-          `/projects/${encodeURIComponent(id)}/playback-duration`, 'GET', undefined, controller.signal,
-        );
-        if (controller.signal.aborted) return;
-        playback.value = playbackDurationLabel(stats);
-        if (stats.pending) timer = setTimeout(refresh, 1200);
-      } catch {
-        if (controller.signal.aborted) return;
-        playback.value = { short: '时长暂不可用', detail: '读取项目时长失败，重新打开项目列表可重试' };
-      }
-    };
-    timer = setTimeout(refresh, id !== previousId || open ? 0 : 450);
-    onCleanup(() => { clearTimeout(timer); controller.abort(); });
-  }, { immediate: true });
+const playback = useProjectPlaybackDuration(selectedProject, projectMenuOpen);
 const confirmedCount = computed(
   () => props.episodes.filter((episode) => episode.confirmed).length,
 );

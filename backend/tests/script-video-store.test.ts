@@ -17,6 +17,7 @@ const { getScriptVideoStylePreset, scriptVideoPromptStylePrefix, SCRIPT_VIDEO_CU
 const { getCurrentScriptVideoStylePreset } = await import('../src/services/script-video-style-source.js')
 const { diffScriptVideoChanges } = await import('../src/services/script-video-sync.js')
 const { buildScriptVideoDelivery } = await import('../src/services/script-video-delivery.js')
+const { buildNextEpisodeTailBlockingHint } = await import('../src/services/script-video-tail-blocking.js')
 const { resolveScriptVideoResolution, scriptVideoModelResolutions } = await import('../src/services/script-video-resolution.js')
 type ScriptVideoStore = InstanceType<typeof ScriptVideoStore>
 after(async () => {
@@ -459,7 +460,14 @@ test('手选音色在录音替换、角色改名和同名音频加入后仍对�
   const lead = voiceAsset('lead', '阿宁')
   const episodeId = project.episodeId
   project.assets = [lead]
-  project.episodes[0].cards = [voiceCard('cut', lead, '@阿宁 @音色[阿宁]：“听我说。”')]
+  const dialogue = '@阿宁 @音色[阿宁]：“听我说。”'
+  project.episodes[0].cards = [
+    voiceCard('cut', lead, dialogue),
+    { ...voiceCard('edited', lead, dialogue), finalPromptEdit: {
+      bodyOnly: true, text: dialogue,
+      references: [{ key: 'audio:lead', tag: '@音色[阿宁]', name: '音色[阿宁]', named: true }],
+    } },
+  ]
   await store.update(project.id, project, project.revision)
 
   await store.applyChanges(project.id, { clientId: randomUUID(), sequence: 1, changes: [
@@ -471,6 +479,9 @@ test('手选音色在录音替换、角色改名和同名音频加入后仍对�
   const card = saved.episodes.find(episode => episode.id === episodeId)!.cards[0]
   assert.match(card.prompt, /@阿宁_礼服 @音色\[阿宁_礼服\]-2/u)
   assert.match(card.shots[0].dialogue, /@阿宁_礼服 @音色\[阿宁_礼服\]-2/u)
+  const edit = saved.episodes[0].cards[1].finalPromptEdit!
+  assert.match(edit.text, /@阿宁_礼服 @音色\[阿宁_礼服\]-2/u)
+  assert.equal(edit.references.find(ref => ref.key === 'audio:lead')?.tag, '@音色[阿宁_礼服]-2')
   const delivery = buildScriptVideoDelivery(card, saved.assets)
   assert.deepEqual(delivery.voices.map(voice => voice.asset.voiceAudio?.url), ['/static/uploads/new-voice.wav'])
   assert.match(delivery.prompt, /@音频1/u)
@@ -1267,11 +1278,12 @@ test('AI and paid video jobs reject stale writes and prevent duplicate submissio
     // A normal retry from the confirmed outline may now send a different default prompt.
     const oldDefault = '保持原有分段边界，超时请求确认'
     const newDefault = '压缩次要动作，台词说不完时自动调整时长'
+    const withTailHint = (prompt: string) => `${prompt}\n\n${buildNextEpisodeTailBlockingHint(retimedEpisode.number)}`
     const received: string[] = []
     const timingApp = createScriptVideoRoutes(restarted, { ...dependencies,
       generateScriptVideoCards: async (input, _runner, options) => {
         received.push(input.systemPrompt!)
-        if (input.systemPrompt === oldDefault) {
+        if (input.systemPrompt === withTailHint(oldDefault)) {
           await options!.onProgress!({phase:'generating', completed:0, total:plannedCards.length, repairAttempts:0}, {
             cards: [], attempts:1, repairAttempts:0, partialRaw:{cards:[]},
           })
@@ -1293,7 +1305,7 @@ test('AI and paid video jobs reject stale writes and prevent duplicate submissio
       if (systemPrompt === oldDefault) assert.equal(job.code, 'USER_INPUT_REQUIRED')
       else assert.equal(job.status, 'completed')
     }
-    assert.deepEqual(received, [oldDefault, newDefault])
+    assert.deepEqual(received, [withTailHint(oldDefault), withTailHint(newDefault)])
 
     const { db, schema } = await import('../src/db/index')
     const now = new Date().toISOString()
@@ -1331,7 +1343,7 @@ test('AI and paid video jobs reject stale writes and prevent duplicate submissio
 
     const legacy302App = createScriptVideoRoutes(restarted, { ...dependencies,
       generateScriptVideoCards: async (input, _runner, options) => {
-        const cards = input.systemPrompt === '旧任务已收到分镜' ? plannedCards.slice(0, 1) : []
+        const cards = input.systemPrompt === withTailHint('旧任务已收到分镜') ? plannedCards.slice(0, 1) : []
         await options!.onProgress!({
           phase: 'generating', completed: cards.length, total: plannedCards.length,
         }, { cards: [], attempts: 1, partialRaw: { cards } })

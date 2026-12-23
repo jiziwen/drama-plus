@@ -18,8 +18,6 @@ import {
   resolveCardSceneSpan,
   SAME_SCENE_TAIL_BLOCKING_GUIDANCE,
 } from '../src/services/script-video-tail-blocking.js'
-import { checkFfmpegSuite, ffmpegPath } from '../src/utils/ffmpeg.js'
-import { AUTO_BLOCKING_FRAME_ID, pickBestNonBlackTailFrameIndex } from '../src/utils/video-blocking-frame.js'
 
 test('统一 @资产 归一化匹配、新式 [镜头N] 识别、未生图提示与资产改名全局联动', () => {
   const catalog: ScriptVideoDeliveryAsset[] = [
@@ -127,27 +125,21 @@ test('智能同场景段尾 0.8–1.2s 正面/俯视全景站位判定（含段�
   const closeUpTailShots = [
     '[镜头1] 0.0–3.0s｜3.0s｜眼角微颤｜面部极近特写\n【复合运镜】：机位位于面前0.5米，朝向面部特写。\n【极速动势与拆招】：眉心紧锁。',
   ]
-  const panoramicTailShots = [
-    '[镜头1] 0.0–3.0s｜3.0s｜走廊定格｜微俯视全景站位\n【复合运镜】：机位位于走廊高处离地2.4米，朝向走廊深处微俯视全景站位，最后1.0秒稳定拍清两人在走廊左右相对站位。',
-  ]
+  const panoramicTail = '[镜头1] 0.0–1.0s｜1.0s｜走廊定格｜微俯视全景站位\n【复合运镜】：微俯视全景站位，稳定拍清两人在走廊左右相对站位。\n【台词】：无。\n【信息音频】：无。'
 
-  // Episode 1 finale followed by Episode 2 opening in SAME scene (`地牢走廊_室内_夜`):
-  const crossEpErrors = checkSameSceneTailPanoramicGate(closeUpTailShots, 1, {
+  // Episode 2 opens in the same scene, so Episode 1 must end on a separate silent wide shot.
+  const checkTail = (shots: string[]) => checkSameSceneTailPanoramicGate(shots, 1, {
     rawSegs: ['场景：@地牢走廊_室内_夜'],
     segIdx: 0,
     epNum: 1,
     opts: { scriptPath: ep1Script },
   })
+  const crossEpErrors = checkTail(closeUpTailShots)
   assert.equal(crossEpErrors.length, 1)
   assert.match(crossEpErrors[0]!, /Gate-SameSceneTailWide/u)
-
-  const crossEpPass = checkSameSceneTailPanoramicGate(panoramicTailShots, 1, {
-    rawSegs: ['场景：@地牢走廊_室内_夜'],
-    segIdx: 0,
-    epNum: 1,
-    opts: { scriptPath: ep1Script },
-  })
-  assert.deepEqual(crossEpPass, [])
+  assert.deepEqual(checkTail([panoramicTail]), [])
+  assert.match(checkTail([panoramicTail.replace('0.0–1.0s｜1.0s', '0.0–3.0s｜3.0s')])[0]!, /standalone final shot/u)
+  assert.match(checkTail([panoramicTail.replace('【台词】：无。', '【台词】：走。')])[0]!, /silent/u)
 
   // Episode 2 finale with NO Episode 3 -> cliffhanger close-up is allowed!
   const finalePass = checkSameSceneTailPanoramicGate(closeUpTailShots, 1, {
@@ -166,6 +158,8 @@ test('后端同场景串行排队 + 跨场景并行 + 自动截取非黑屏全�
   process.env.STORAGE_PATH = path.join(root, 'static')
   process.env.MYSQL_AUTO_IMPORT = 'false'
 
+  const { checkFfmpegSuite, ffmpegPath } = await import('../src/utils/ffmpeg.js')
+  const { AUTO_BLOCKING_FRAME_ID, pickBestNonBlackTailFrameIndex } = await import('../src/utils/video-blocking-frame.js')
   const { ScriptVideoStore } = await import('../src/services/script-video-store.js')
   const { createScriptVideoRoutes } = await import('../src/routes/script-video.js')
   const { createDramaSkillsRoutes } = await import('../src/routes/drama-skills.js')
@@ -229,6 +223,7 @@ test('后端同场景串行排队 + 跨场景并行 + 自动截取非黑屏全�
   }
 
   const nowIso = new Date().toISOString()
+  assert.equal(db.$client.name, process.env.SQLITE_PATH)
   db.insert(schema.aiServiceConfigs).values({
     id: 1,
     serviceType: 'video',

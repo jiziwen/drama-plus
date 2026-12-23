@@ -150,6 +150,7 @@ function rewriteAtMentionsInText(text: string, oldVariants: readonly string[], n
   const quoted = collectQuotedSpans(text)
   const inQuotes = (pos: number) => quoted.some(([s, e]) => s <= pos && pos < e)
 
+  // Leave @音色[...] for the store to resolve by asset ID after all edits, including same-name audio additions.
   const atRe = new RegExp(`(?<![A-Za-z0-9_.-])@(${sorted.map(escapeRegExp).join('|')})`, 'gu')
   let updated = ''
   let cursor = 0
@@ -163,11 +164,6 @@ function rewriteAtMentionsInText(text: string, oldVariants: readonly string[], n
     }
   }
   updated += text.slice(cursor)
-
-  const voiceRe = new RegExp(`@音色\\[(${sorted.map(escapeRegExp).join('|')})\\]`, 'gu')
-  updated = updated.replace(voiceRe, (full, _inner, offset: number) =>
-    inQuotes(offset) ? full : `@音色[${newName}]`,
-  )
 
   // Sync bare items in structured asset declaration header lines (人物：... / 场景：... / 道具：...)
   return updated.split('\n').map((line) => {
@@ -225,12 +221,13 @@ export function syncRenamedAssetInProjectPrompts(
         }
         if (Array.isArray(card.finalPromptEdit.references)) {
           for (const ref of card.finalPromptEdit.references) {
+            if (ref?.named && typeof ref.tag === 'string' && ref.tag.startsWith('@音色[') && ref.tag !== `@${oldName}`) continue
             const matchesId = ref?.key === `image:${assetId}` || ref?.key === `audio:${assetId}`
             const matchesOld = typeof ref?.name === 'string' && oldVariants.includes(ref.name.trim())
             if (matchesId || matchesOld) {
               ref.name = newName
               if (ref.named && typeof ref.tag === 'string' && ref.tag.startsWith('@')) {
-                ref.tag = ref.tag.startsWith('@音色[') ? `@音色[${newName}]` : `@${newName}`
+                ref.tag = `@${newName}`
               }
             }
           }

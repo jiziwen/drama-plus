@@ -6,14 +6,15 @@ import path from 'node:path'
 import { test } from 'node:test'
 import { Hono } from 'hono'
 import type { ScriptVideoGenerationInput } from '../src/services/script-video-generation.js'
-import { AUTO_BLOCKING_FRAME_ID } from '../src/utils/video-blocking-frame.js'
 
 test('多集批量生成视频（全选 / 多选）：汇总各集进度、按集序串联跨集同场景排队、新场景跨集并发', async (t) => {
   const root = await fs.mkdtemp(path.join(os.tmpdir(), 'multi-ep-video-batch-'))
+  process.env.SQLITE_PATH = path.join(root, 'test.sqlite3')
   process.env.HUOBAO_DATA_DIR = root
   process.env.STORAGE_PATH = path.join(root, 'static')
   process.env.MYSQL_AUTO_IMPORT = 'false'
 
+  const { AUTO_BLOCKING_FRAME_ID } = await import('../src/utils/video-blocking-frame.js')
   const { ScriptVideoStore } = await import('../src/services/script-video-store.js')
   const { createScriptVideoRoutes } = await import('../src/routes/script-video.js')
   const { db, schema } = await import('../src/db/index.js')
@@ -44,6 +45,7 @@ test('多集批量生成视频（全选 / 多选）：汇总各集进度、按�
   })
 
   const nowIso = new Date().toISOString()
+  assert.equal(db.$client.name, process.env.SQLITE_PATH)
   db.insert(schema.aiServiceConfigs).values({
     id: 1,
     serviceType: 'video',

@@ -340,15 +340,23 @@ export function checkSameSceneTailPanoramicGate(shotBlocks, snum, ctx) {
   }
   if (!nextOpeningScene || endingScene !== nextOpeningScene) return []
   const lastShot = shotBlocks[shotBlocks.length - 1]
-  const mEnd = /^\[镜头\d+\]\s*[\d.]+[–-]([\d.]+)s/u.exec(lastShot)
-  if (mEnd && Number.parseFloat(mEnd[1]) > 30.005) {
-    return [`[Gate-SameSceneTailWide] Seg ${snum}: tail panoramic shot ends at ${mEnd[1]}s (> 30.0s hard cap); the 0.8–1.2s blocking window must fit inside <= 30.0s total duration.`]
+  const mShot = /^\[镜头\d+\]\s*([\d.]+)[–-]([\d.]+)s｜([\d.]+)s/u.exec(lastShot)
+  const endSec = mShot ? Number.parseFloat(mShot[2]) : null
+  const durSec = mShot ? Number.parseFloat(mShot[3]) : null
+  if (endSec !== null && endSec > 30.005) {
+    return [`[Gate-SameSceneTailWide] Seg ${snum}: tail panoramic shot ends at ${endSec}s (> 30.0s hard cap); the 0.8–1.2s blocking window must fit inside <= 30.0s total duration.`]
   }
   if (/淡入黑屏|黑屏淡出|渐黑/u.test(lastShot)) {
     return [`[Gate-SameSceneTailWide] Seg ${snum}: next segment continues in '@${nextOpeningScene}', so final shot must not fade to black.`]
   }
   if (!/正面全景|俯视全景|微俯视全景|高机位全景|全景站位|全景定格|全景收尾/u.test(lastShot)) {
-    return [`[Gate-SameSceneTailWide] Seg ${snum}: next segment opens in the same scene '@${nextOpeningScene}'; final shot's last 0.8–1.2s must present '正面全景' or '微俯视全景' spatial blocking for next-segment reference frame.`]
+    return [`[Gate-SameSceneTailWide] Seg ${snum}: next segment opens in the same scene '@${nextOpeningScene}'; final shot must be a standalone 0.8–1.2s '正面全景' or '微俯视全景' spatial blocking shot for next-segment reference frame.`]
+  }
+  if (durSec !== null && (durSec < 0.79 || durSec > 1.21)) {
+    return [`[Gate-SameSceneTailWide] Seg ${snum}: next segment opens in the same scene '@${nextOpeningScene}'; tail panoramic anchor must be a standalone final shot of 0.8–1.2s (got ${durSec}s; do not merge into the preceding dialogue/moving shot).`]
+  }
+  if (!(lastShot.includes('【台词】：无。') && lastShot.includes('【信息音频】：无。'))) {
+    return [`[Gate-SameSceneTailWide] Seg ${snum}: next segment opens in the same scene '@${nextOpeningScene}'; standalone 0.8–1.2s tail panoramic shot must be silent ('【台词】：无。' and '【信息音频】：无。') so the final frame stays clean and steady.`]
   }
   return []
 }

@@ -62,7 +62,7 @@ export async function pullProjectStandalone(params: { auth: BridgeRemoteAuth; pr
     .sort((a, b) => (a.number ?? 0) - (b.number ?? 0))
     .map((ep, idx) => {
       const num = ep.number ?? idx + 1
-      const text = (ep.confirmedScript || ep.script || '').trim()
+      const text = ep.script?.trim() || ep.confirmedScript?.trim() || ''
       const cleanTitle = (ep.title || `第${num}集`).replace(/^第\d+集[·：:\s]*/u, '')
       return /^第\d+集[：:]/u.test(text) ? text : `第${num}集：${cleanTitle}\n${text}`
     })
@@ -194,7 +194,7 @@ export async function pushPackStandalone(params: {
       const byNum = new Map<number, { title: string; script: string }>()
       existing.episodes.forEach((ep, idx) => {
         const num = ep.number ?? idx + 1
-        byNum.set(num, { title: ep.title || `第${num}集`, script: (ep.confirmedScript || ep.script || '').trim() })
+        byNum.set(num, { title: ep.title || `第${num}集`, script: ep.script?.trim() || ep.confirmedScript?.trim() || '' })
       })
       effectivePackObj = {
         ...rawObj,

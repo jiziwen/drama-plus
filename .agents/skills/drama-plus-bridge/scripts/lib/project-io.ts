@@ -173,7 +173,7 @@ export async function pullProjectForStoryboard(params: {
     .sort((a, b) => (a.number ?? 0) - (b.number ?? 0))
     .map((ep, idx) => {
       const num = ep.number ?? idx + 1
-      const text = (ep.confirmedScript || ep.script || '').trim()
+      const text = ep.script?.trim() || ep.confirmedScript?.trim() || ''
       const cleanTitle = (ep.title || `第${num}集`).replace(/^第\d+集[·：:\s]*/u, '')
       return /^第\d+集[：:]/u.test(text) ? text : `第${num}集：${cleanTitle}\n${text}`
     })
@@ -312,7 +312,7 @@ export async function pushDramaPackToProject(params: {
       const remoteProj = await fetchRemoteJson<ScriptVideoProject>(auth, `/script-video/projects/${encodeURIComponent(targetId!)}`)
       const scriptByNum = new Map<number, string>()
       for (const rEp of remoteProj.episodes ?? []) {
-        const s = (rEp.confirmedScript || rEp.script || '').trim()
+        const s = rEp.script?.trim() || rEp.confirmedScript?.trim() || ''
         if (rEp.number && s) scriptByNum.set(rEp.number, s)
       }
       for (const ep of eps) {

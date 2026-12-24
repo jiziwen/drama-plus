@@ -196,9 +196,21 @@ export function getScriptVideoOutlineDurationIssues(
 
 export function resolveScriptVideoMentions(
   prompt: string,
-  assets: ReadonlyArray<{ id: string; name: string }>,
+  assets: ReadonlyArray<{ id: string; name: string; aliases?: readonly string[] }>,
 ) {
-  const known = [...assets].filter((a) => a.name).sort((a, b) => b.name.length - a.name.length)
+  const known: Array<{ id: string; name: string; matchText: string; isPrimary: boolean }> = []
+  for (const asset of assets) {
+    if (asset.name) {
+      known.push({ id: asset.id, name: asset.name, matchText: asset.name, isPrimary: true })
+    }
+    for (const alias of asset.aliases ?? []) {
+      const trimmed = alias?.trim()
+      if (trimmed && trimmed !== asset.name) {
+        known.push({ id: asset.id, name: asset.name, matchText: trimmed, isPrimary: false })
+      }
+    }
+  }
+  known.sort((a, b) => b.matchText.length - a.matchText.length || Number(b.isPrimary) - Number(a.isPrimary))
   const mentions: Array<{
     id: string
     name: string
@@ -207,8 +219,8 @@ export function resolveScriptVideoMentions(
   }> = []
   const unknown = new Set<string>()
   for (let start = prompt.indexOf('@'); start !== -1; start = prompt.indexOf('@', start + 1)) {
-    const asset = known.find((a) => prompt.startsWith(a.name, start + 1))
-    const end = start + 1 + (asset?.name.length || 0)
+    const asset = known.find((a) => prompt.startsWith(a.matchText, start + 1))
+    const end = start + 1 + (asset?.matchText.length || 0)
     if (asset && !/[A-Za-z0-9_\-－＿·・]/u.test(prompt[end] || '')) {
       mentions.push({ id: asset.id, name: asset.name, start, end })
       start = end - 1

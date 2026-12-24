@@ -22,6 +22,9 @@ import {
 } from '../src/services/script-video-asset-package.js'
 import { ScriptVideoStore, ScriptVideoStoreError } from '../src/services/script-video-store.js'
 import { episodeAssetSourceDigest } from '../src/services/script-video-episode-assets.js'
+import { mergeScriptVideoProjectAsset } from '../src/services/script-video-asset-merge.js'
+import { buildScriptVideoDelivery } from '../src/services/script-video-delivery.js'
+import { resolveScriptVideoMentions } from '../src/services/script-video-types.js'
 
 const isolatedDbDir = mkdtempSync(join(tmpdir(), 'sv-concurrent-db-'))
 process.env.SQLITE_PATH = join(isolatedDbDir, 'test.sqlite3')
@@ -640,4 +643,69 @@ test('删除分集联动清理：清掉按集提取任务、清洗已删集号�
     await store.close()
     await rm(dir, { recursive: true, force: true })
   }
+})
+
+test('合并为同一资产（consolidate）后，不同旧名写入确认别名并在分镜解析、preservePromptFormat 计划与最终交付中持续匹配', () => {
+  const project: any = {
+    id: 'proj-merge-alias',
+    title: '合并别名分镜匹配测试',
+    assets: [
+      { id: 'scene-morning', kind: 'scene', name: '安渔卧室_室内_晨', versionLabel: '晨', image: '/static/uploads/morning.png' },
+      { id: 'scene-dawn', kind: 'scene', name: '安渔卧室_室内_凌晨', versionLabel: '凌晨', image: '/static/uploads/dawn.png' },
+    ],
+    episodes: [
+      {
+        id: 'ep-1',
+        number: 1,
+        title: '第 1 集',
+        script: '场次：1-01\n场景：安渔卧室_室内_凌晨',
+        cards: [
+          {
+            id: 'card-1',
+            title: '片段 1',
+            duration: 12,
+            preservePromptFormat: true,
+            prompt: '场景：@安渔卧室_室内_凌晨\n镜头1：0-12s，安渔卧室_室内_凌晨窗外泛白。',
+            assetIds: ['scene-dawn'],
+            shots: [{ id: 's1', duration: 12, visualAssetIds: ['scene-dawn'] }],
+          },
+          {
+            id: 'card-2',
+            title: '后续新片段（仅靠别名匹配）',
+            duration: 10,
+            preservePromptFormat: true,
+            prompt: '场景：@安渔卧室_室内_凌晨\n镜头1：0-10s，镜头推进床边。',
+            assetIds: [],
+            shots: [],
+          },
+        ],
+      },
+    ],
+  }
+
+  const merged = mergeScriptVideoProjectAsset(project, 'scene-dawn', {
+    targetAssetId: 'scene-morning',
+    mode: 'consolidate',
+    keepSourceNameAsAlias: true,
+  })
+  assert.equal(merged.reboundCards, 1)
+  assert.ok(merged.aliases.includes('安渔卧室_室内_凌晨'))
+  assert.equal(project.assets.length, 1)
+
+  // 1) resolveScriptVideoMentions 识别别名（供 preservePromptFormat 计划与新导入分镜使用）
+  const resolved = resolveScriptVideoMentions(project.episodes[0].cards[1].prompt, project.assets)
+  assert.deepEqual(resolved.unknown, [])
+  assert.deepEqual(resolved.mentions.map(hit => hit.id), ['scene-morning'])
+
+  // 2) refreshScriptVideoAssetPlan 已为既有片段和仅写旧名的新片段绑定目标资产
+  assert.ok(project.episodes[0].cards[0].assetPlan.imageAssetIds.includes('scene-morning'))
+  assert.ok(project.episodes[0].cards[1].assetPlan.imageAssetIds.includes('scene-morning'))
+
+  // 3) 最终视频交付将 @旧名 与同段内裸写旧名一并映射到目标主图的 @图片1
+  const delivery = buildScriptVideoDelivery(project.episodes[0].cards[0], project.assets, { preview: true })
+  assert.equal(delivery.images.length, 1)
+  assert.equal(delivery.images[0].id, 'scene-morning')
+  assert.match(delivery.prompt, /场景：@图片1/u)
+  assert.match(delivery.prompt, /@图片1窗外泛白/u)
+  assert.doesNotMatch(delivery.prompt, /安渔卧室_室内_凌晨/u)
 })

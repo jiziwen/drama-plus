@@ -76,27 +76,6 @@
             <em v-else-if="projectGeneratingAssetsCount" class="vp-project-assets-status" role="status">生成中 {{ projectGeneratingAssetsCount }}</em>
           </button>
           <button
-            type="button"
-            class="btn btn-sm"
-            aria-haspopup="dialog"
-            title="装一次万能推送 Skill，以后在任意 AI 对话聊完剧本/资产/分镜直接推到这里"
-            @click="pushSkillModalOpen = true"
-          >
-            <Download :size="14" aria-hidden="true" />
-            <span>万能推送 Skill</span>
-          </button>
-          <button
-            v-if="selectedProjectId"
-            type="button"
-            class="btn btn-sm"
-            aria-haspopup="dialog"
-            title="增量导入 01 剧本包 / 02 资产包 / 03 分镜包（自动保留已生图片、配音与剧本）"
-            @click="dialog = 'pack-import'"
-          >
-            <Package :size="14" aria-hidden="true" />
-            <span>导入制作包</span>
-          </button>
-          <button
             ref="workspaceActionsTrigger"
             type="button"
             class="btn btn-sm vp-project-settings-btn"
@@ -2177,10 +2156,6 @@
         @submitted="onMultiEpisodeBatchUpdated"
         @canceled="onMultiEpisodeBatchUpdated"
       />
-      <DramaPushSkillModal
-        :open="pushSkillModalOpen"
-        @close="pushSkillModalOpen = false"
-      />
     </Teleport>
   </div>
 </template>
@@ -2224,7 +2199,6 @@ import ScriptVideoAssetBasePicker from '~/components/ScriptVideoAssetBasePicker.
 import ScriptVideoAssetTransferModal from '~/components/ScriptVideoAssetTransferModal.vue'
 import ScriptVideoMultiEpisodeBatchModal from '~/components/ScriptVideoMultiEpisodeBatchModal.vue'
 import ScriptVideoPackExportModal from '~/components/ScriptVideoPackExportModal.vue'
-import DramaPushSkillModal from '~/components/DramaPushSkillModal.vue'
 import { uploadScriptVideoCardFile } from '~/utils/scriptVideoCardUpload'
 import ScriptVideoAssetReferenceDialog, { type ReferenceImageSubmitPayload } from '~/components/ScriptVideoAssetReferenceDialog.vue'
 import ScriptVideoAssetPrimaryReferenceDialog, { type PrimaryReferenceImageSubmitPayload } from '~/components/ScriptVideoAssetPrimaryReferenceDialog.vue'
@@ -2320,6 +2294,10 @@ import {
   importPreviewAssets,
   planPreviewAssetImport,
 } from '~/utils/scriptVideoPreviewAssets'
+import {
+  formatManagedAssetMergeOption,
+  orderManagedAssetMergeCandidates,
+} from '~/utils/scriptVideoManagedAssetMerge'
 import {
   validatePreviewCards,
   type PreviewValidation,
@@ -3167,14 +3145,17 @@ const managedAssetChildPresets = computed(() => {
   return kind ? (managedAssetVariantPresets[kind] ?? []) : []
 })
 const mergeCandidateAssets = computed(() => {
-  const current = editingManagedAsset.value?.asset
-  if (!current || current.kind === 'audio') return []
-  return assets.value.filter(item => item.id !== current.id && item.kind === current.kind)
+  const editing = editingManagedAsset.value
+  return orderManagedAssetMergeCandidates(assets.value, editing?.asset, {
+    parentAssetId: editing?.parentAsset?.id,
+    subjectAssetIds: editing?.subjectAssetIds,
+    primaryAssetIds: primaryAssetImageIds.value,
+  })
 })
-const mergeCandidateOptions = computed(() => mergeCandidateAssets.value.map(candidate => ({
-  value: candidate.id,
-  label: `${candidate.name}${candidate.versionLabel ? `（${candidate.versionLabel}）` : ''}`,
-})))
+const mergeCandidateOptions = computed(() => {
+  const parentAssetId = editingManagedAsset.value?.parentAsset?.id
+  return mergeCandidateAssets.value.map(candidate => formatManagedAssetMergeOption(candidate, { parentAssetId }))
+})
 let managedAssetReturnFocus: HTMLElement | undefined
 const editingManagedAsset = computed(() => {
   if (!editingAssetId.value) return
@@ -7484,7 +7465,6 @@ async function recoverFailedVideo(projectId: string, episodeId: string, task: Ta
   }
 }
 const multiEpisodeBatchModal = ref<InstanceType<typeof ScriptVideoMultiEpisodeBatchModal> | null>(null)
-const pushSkillModalOpen = ref(false)
 const cardVideoUploadInput = ref<HTMLInputElement | null>(null)
 const pendingCardVideoUploadTarget = ref<{ projectId: string; episodeId: string; cardId: string; cardTitle: string; segmentNumber: number } | null>(null)
 const uploadingCardVideoId = ref('')

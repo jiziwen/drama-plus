@@ -831,7 +831,13 @@ function scanExplicitAtMentions<A extends ScriptVideoDeliveryAsset>(
   }
   for (const hit of mentions) {
     const asset = byId.get(hit.id)
-    if (hit.usage !== 'audio') registerExplicitBound(asset)
+    if (hit.usage !== 'audio') {
+      registerExplicitBound(asset)
+      if (hit.explicit && body[hit.start] === '@') {
+        const spelling = body.slice(hit.start + 1, hit.end)
+        if (spelling && spelling !== asset?.name) registerExplicitBound(asset, spelling)
+      }
+    }
   }
   for (const { asset, spelling } of declaredImages) {
     registerExplicitBound(asset)

@@ -1,4 +1,6 @@
 import { computed, onScopeDispose, ref, shallowRef, toRaw, watch } from 'vue'
+import { uploadAPI } from '~/composables/useApi'
+import { prepareImageUpload } from '~/utils/prepareImageUpload'
 import { updateScriptVideoReferenceChoice, validScriptVideoFrameTime } from '../../../backend/src/services/script-video-reference-settings'
 import type { ScriptVideoFrameChoice, ScriptVideoReferenceFrameRow, ScriptVideoReferenceFrames, ScriptVideoReferenceSettings } from '../../../backend/src/services/script-video-reference-settings'
 
@@ -141,7 +143,7 @@ export function useScriptVideoReferenceFrames(
     if (!card || !state?.frames || changing.value) return
     const settings = card.referenceFrameSettings
     const choice = choiceOf(settings, row)
-    if (choice?.mode !== 'manual') return
+    if (choice?.mode !== 'manual' && choice?.mode !== 'image') return
     if (row.kind === 'frame') {
       if (!row.frameId || !state.frames.some(item => item.frameId === row.frameId)) return
       card.referenceFrameSettings = updateScriptVideoReferenceChoice(settings, { ...row, instruction }, choice)
@@ -229,5 +231,53 @@ export function useScriptVideoReferenceFrames(
     }
     return saved
   }
-  return { frames, loading, changing, error, refresh, loadSources, choose, setInstruction }
+
+  async function chooseCustomImage(row: ScriptVideoReferenceFrameRow, file: File) {
+    const scope = current(), available = frames.value
+    if (!scope || !available || changing.value || loading.value) return false
+    const frameId = row.kind === 'frame' ? row.frameId ?? newFrameId() : newFrameId()
+    const controller = writer = new AbortController(), version = sourceVersion
+    const original = choiceOf(scope.card.referenceFrameSettings, row)
+    const originalChoice = JSON.stringify(original)
+    changing.value = true
+    if (reader || timer) refreshQueued = true
+    cancelRead()
+    error.value = ''
+    let saved = false
+    try {
+      const prepared = await prepareImageUpload(file)
+      if (controller.signal.aborted) return false
+      const uploaded = await uploadAPI.image(prepared)
+      if (controller.signal.aborted) return false
+      const imageUrl = uploaded?.url
+      if (!imageUrl) throw new Error('上传图片失败，未返回图片地址')
+      const card = current()?.card
+      if (!card || controller.signal.aborted) return false
+      const prior = card.referenceFrameSettings
+      const latest = choiceOf(prior, row)
+      if (JSON.stringify(latest) !== originalChoice) throw new Error('这张参考帧的设置已更新，请刷新后重试。')
+      const imageName = file.name.trim().slice(0, 180)
+      const choice: ScriptVideoFrameChoice = { mode: 'image', imageUrl, ...(imageName && { imageName }) }
+      const migrate = available.frames && row.kind !== 'frame'
+      const settings = migrate
+        ? updateScriptVideoReferenceChoice(updateScriptVideoReferenceChoice(prior, row, undefined), { kind: 'frame', frameId }, choice)
+        : updateScriptVideoReferenceChoice(prior, { ...row, frameId, instruction: undefined }, choice)
+      if (settings) card.referenceFrameSettings = settings
+      else delete card.referenceFrameSettings
+      await save(scope.projectId)
+      saved = !controller.signal.aborted
+    } catch (cause) {
+      if (!controller.signal.aborted) error.value = cause instanceof Error ? cause.message : '上传自定义参考图失败'
+    } finally {
+      if (controller === writer && (saved || sourceVersion !== version)) await load(false, !saved)
+      if (controller === writer) {
+        changing.value = false
+        writer = undefined
+        if (refreshQueued) queueRefresh()
+      }
+    }
+    return saved
+  }
+
+  return { frames, loading, changing, error, refresh, loadSources, choose, chooseCustomImage, setInstruction }
 }

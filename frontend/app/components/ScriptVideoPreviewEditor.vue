@@ -500,6 +500,7 @@
         <ScriptVideoReferenceFrames
           v-if="frameEditor" :key="card.id" compact :frames="frameEditor.frames.value" :loading="frameEditor.loading.value" :changing="frameEditor.changing.value"
           :error="frameEditor.error.value" :load-sources="frameEditor.loadSources" :choose="frameEditor.choose"
+          :choose-custom-image="frameEditor.chooseCustomImage"
           :set-instruction="frameEditor.setInstruction" @retry="frameEditor.refresh"
           @preview="(name, url) => openMediaPreview('image', name, url)"
         />
@@ -543,6 +544,17 @@
             @click="openFinalPromptDialog"
           >
             最终提示词
+          </button>
+          <button
+            type="button"
+            class="sv-button sv-quiet"
+            :disabled="!canUploadPromptMedia || isGenerating || uploadingCardVideo"
+            :title="previewVideoUrl ? '上传本地视频并替换当前成片（原版本保留在版本历史中）' : '上传本地视频作为本段成片'"
+            @click="$emit('upload-card-video')"
+          >
+            <LoaderCircle v-if="uploadingCardVideo" :size="13" class="animate-spin" aria-hidden="true" />
+            <Upload v-else :size="13" aria-hidden="true" />
+            <span>{{ uploadingCardVideo ? '正在上传…' : previewVideoUrl ? '替换视频' : '上传视频' }}</span>
           </button>
           <button
             type="button"
@@ -822,6 +834,7 @@ const props = withDefaults(
     segmentStart?: number
     canUploadPromptMedia?: boolean
     uploadingPromptMedia?: 'image' | 'audio'
+    uploadingCardVideo?: boolean
     running?: boolean
     canCancelVideo?: boolean
     cancelingVideo?: boolean
@@ -854,6 +867,7 @@ const emit = defineEmits<{
   'consume-restored-revision': []
   export: []
   'promote-video-version': [url: string]
+  'upload-card-video': []
   'upload-prompt-media': [file: File, kind: 'image' | 'audio']
   'open-asset-detail': [assetId: string, event?: MouseEvent]
 }>()

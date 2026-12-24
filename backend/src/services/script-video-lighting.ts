@@ -1,9 +1,12 @@
+import fs from 'node:fs/promises'
+import path from 'node:path'
+import { STORAGE_ROOT } from '../utils/paths.js'
 import type { ScriptVideoLightingRange } from './script-video-delivery.js'
 import { buildScriptVideoEpisodeLightingPlan, type ScriptVideoLightingSceneRange } from './script-video-lighting-plan.js'
 import { previousScriptVideoRender } from './script-video-predecessor.js'
 import type { ScriptVideoJob, ScriptVideoProject } from './script-video-store.js'
 import { officialScriptVideoUrl, type ScriptVideoVersion } from './script-video-versions.js'
-import type { ScriptVideoFrameChoice } from './script-video-reference-settings.js'
+import { scriptVideoReferenceImageUrl, type ScriptVideoFrameChoice } from './script-video-reference-settings.js'
 import { compareVideoLightingFrames, extractVideoLightingFrame } from '../utils/video-lighting-frame.js'
 import { extractVideoReferenceFrame } from '../utils/video-reference-frame.js'
 
@@ -111,7 +114,14 @@ export async function prepareScriptVideoLighting(
   const frames = new Map<string, Promise<string | null>>()
   for (const { range, sceneKey, source, choice } of plans) {
     let imageUrl: string | null = null
-    if (source?.manualSeconds !== undefined) {
+    if (choice?.mode === 'image') {
+      const safeUrl = scriptVideoReferenceImageUrl(choice.imageUrl)
+      if (safeUrl) {
+        const abs = path.join(STORAGE_ROOT, safeUrl.replace(/^\/static\//u, ''))
+        const exists = await fs.access(abs).then(() => true, () => false)
+        if (exists) imageUrl = safeUrl
+      }
+    } else if (source?.manualSeconds !== undefined) {
       const key = JSON.stringify([source.videoUrl, source.manualSeconds])
       let frame = frames.get(key)
       if (!frame) {
@@ -120,8 +130,8 @@ export async function prepareScriptVideoLighting(
       }
       imageUrl = await frame
     }
-    if (choice?.mode === 'manual' && !imageUrl)
-      warnings.push((range.frameId ? range.sceneName : '镜头' + range.startShot + '的手选光线参考帧') + '不可用，请重新选帧或移除该参考。')
+    if ((choice?.mode === 'manual' || choice?.mode === 'image') && !imageUrl)
+      warnings.push((range.frameId ? range.sceneName : '镜头' + range.startShot + '的手选光线参考帧') + '不可用，请重新选帧、重新上传图片或移除该参考。')
     ranges.push({ ...range, sceneKey, ...(imageUrl && { source, imageUrl }) })
   }
   return { ranges, warnings }

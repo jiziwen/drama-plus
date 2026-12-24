@@ -183,4 +183,109 @@ test('多集批量生成视频（全选 / 多选）：汇总各集进度、按�
   assert.ok(e2c1Launch, 'e2-c1 must launch automatically after e1-c2 completes')
   assert.equal(e2c1Launch.card.referenceFrameSettings?.frames?.[AUTO_BLOCKING_FRAME_ID]?.sourceEpisodeId, 'ep-1')
   assert.equal(e2c1Launch.card.referenceFrameSettings?.frames?.[AUTO_BLOCKING_FRAME_ID]?.sourceCardId, 'e1-c2')
+
+  // 4) Upload local video onto an ungenerated card (e2-c2) -> replaced=false; then replace on already-generated card (e1-c1) -> replaced=true & preserves old version!
+  const mkVideoForm = (name: string) => {
+    const fd = new FormData()
+    fd.set('file', new File([Buffer.from('fake-mp4-bytes')], name, { type: 'video/mp4' }))
+    return fd
+  }
+  const uploadNewRes = await app.request(`/projects/${id}/episodes/ep-1/cards/e1-c1/video-upload`, {
+    method: 'POST',
+    body: mkVideoForm('replace_ep1.mp4'),
+  })
+  assert.equal(uploadNewRes.status, 200, await uploadNewRes.clone().text())
+  const replaceData = ((await uploadNewRes.json()) as { data: { url: string; replaced: boolean; versions: any[] } }).data
+  assert.equal(replaceData.replaced, true, 'e1-c1 already had official video -> replaced must be true')
+  assert.ok(replaceData.url.startsWith('/static/videos/'))
+  assert.ok(replaceData.versions.length >= 2, 'previous version must be preserved in videoVersions history')
+  assert.equal(replaceData.versions.at(-1)?.modelLabel, '本地替换')
+  t.after(() => fs.rm(path.join(STORAGE_ROOT, replaceData.url.replace(/^\/static\//u, '')), { force: true }).catch(() => {}))
+
+  // Active running card e2-c2 must reject upload with 409 VIDEO_ACTIVE
+  const activeUploadRes = await app.request(`/projects/${id}/episodes/ep-2/cards/e2-c2/video-upload`, {
+    method: 'POST',
+    body: mkVideoForm('blocked.mp4'),
+  })
+  assert.equal(activeUploadRes.status, 409)
+
+  // Add a fresh draft card e2-c3 -> upload -> replaced=false & status becomes ready
+  await store.mutateEpisode(id, 'ep-2', (rec) => {
+    const ep2 = rec.project.episodes.find((e: any) => e.id === 'ep-2')!
+    ep2.cards.push({
+      id: 'e2-c3',
+      title: '未生成测试段',
+      scene: '后院竹林_室外_夜',
+      prompt: '场景：@后院竹林_室外_夜',
+      preservePromptFormat: true,
+      assetIds: ['sc-yard'],
+      duration: 6,
+      shots: [],
+      version: 1,
+      status: 'draft',
+    })
+    return { result: null, documentChanged: true }
+  })
+  const firstUploadRes = await app.request(`/projects/${id}/episodes/ep-2/cards/e2-c3/video-upload`, {
+    method: 'POST',
+    body: mkVideoForm('first_upload.mp4'),
+  })
+  assert.equal(firstUploadRes.status, 200, await firstUploadRes.clone().text())
+  const firstUploadData = ((await firstUploadRes.json()) as { data: { url: string; replaced: boolean; versions: any[] } }).data
+  assert.equal(firstUploadData.replaced, false, 'ungenerated card must report replaced=false')
+  assert.equal(firstUploadData.versions.at(-1)?.modelLabel, '本地上传')
+  t.after(() => fs.rm(path.join(STORAGE_ROOT, firstUploadData.url.replace(/^\/static\//u, '')), { force: true }).catch(() => {}))
+
+  // Invalid file format must fail with 400
+  const badForm = new FormData()
+  badForm.set('file', new File(['not a video'], 'notes.txt', { type: 'text/plain' }))
+  const badRes = await app.request(`/projects/${id}/episodes/ep-2/cards/e2-c3/video-upload`, {
+    method: 'POST',
+    body: badForm,
+  })
+  assert.equal(badRes.status, 400)
+
+  // 5) Custom uploaded image in continuity reference frames (mode: 'image') -> validates, loads ready, and injects @图片N!
+  const { buildScriptVideoDelivery } = await import('../src/services/script-video-delivery.js')
+  const { planScriptVideoLighting, prepareScriptVideoLighting } = await import('../src/services/script-video-lighting.js')
+  const { scriptVideoReferenceSettings } = await import('../src/services/script-video-reference-settings.js')
+  const customRefSettings = scriptVideoReferenceSettings({
+    frames: {
+      'frame-custom-1': {
+        mode: 'image',
+        imageUrl: mockSceneUrl,
+        imageName: '自定义站位图.jpg',
+        instruction: '参考这张自定义图片里的空间布局和打光方向。',
+      },
+    },
+  })
+  assert.equal(customRefSettings?.frames?.['frame-custom-1']?.mode, 'image')
+  await store.mutateEpisode(id, 'ep-2', (rec) => {
+    const c = rec.project.episodes.find((e: any) => e.id === 'ep-2')!.cards.find((x: any) => x.id === 'e2-c3')!
+    c.referenceFrameSettings = customRefSettings
+    return { result: null, documentChanged: true }
+  })
+  const refFramesRes = await app.request(`/projects/${id}/episodes/ep-2/cards/e2-c3/reference-frames`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ scope: 'selected' }),
+  })
+  assert.equal(refFramesRes.status, 200)
+  const refFramesData = ((await refFramesRes.json()) as { data: { frames: any[] } }).data
+  const customRow = refFramesData.frames.find(f => f.frameId === 'frame-custom-1')
+  assert.equal(customRow?.mode, 'image')
+  assert.equal(customRow?.state, 'ready')
+  assert.equal(customRow?.imageUrl, mockSceneUrl)
+  assert.equal(customRow?.sourceLabel, '自定义站位图.jpg')
+
+  const projAfterCustom = await store.get(id)
+  const plan = planScriptVideoLighting(projAfterCustom, 'ep-2')['e2-c3'] || []
+  const preparedCustom = await prepareScriptVideoLighting(plan)
+  assert.equal(preparedCustom.warnings.length, 0)
+  const c3Card = projAfterCustom.episodes.find(e => e.id === 'ep-2')!.cards.find((x: any) => x.id === 'e2-c3')!
+  const c3Delivery = buildScriptVideoDelivery(c3Card as any, projAfterCustom.assets as any, {
+    promptMode: 'inline',
+    lightingRanges: preparedCustom.ranges,
+  })
+  assert.match(c3Delivery.prompt, /参考这张自定义图片里的空间布局和打光方向/u)
 })

@@ -470,7 +470,9 @@
             :segment-start="cards.slice(0, cards.findIndex((item) => item.id === selectedCard?.id)).reduce((sum, item) => sum + item.duration, 0)"
             :can-upload-prompt-media="canEditSharedProject"
             :uploading-prompt-media="uploadingPromptMedia.get(currentProject.id)"
+            :uploading-card-video="uploadingCardVideoId === selectedCard.id"
             @upload-prompt-media="uploadPromptMedia"
+            @upload-card-video="triggerCardVideoUpload(selectedCard!)"
             :video-voice-warning="videoVoiceWarningForCard(selectedCard.id)"
             :recovering-video-delivery="isVideoDeliveryRecovery(videoGenerationTaskByCard.get(selectedCard.id))"
             :video-failure="selectedVideoFailure"
@@ -706,6 +708,17 @@
               </button>
               <button
                 type="button"
+                class="vp-segment-upload"
+                :disabled="!canEditSharedProject || busy || videoRequestPending || status === 'generating' || uploadingCardVideoId === card.id"
+                :aria-label="`${playable ? '替换' : '上传'}第 ${number} 段 ${card.title} 视频`"
+                :title="playable ? '替换视频' : '上传视频'"
+                @click.stop="triggerCardVideoUpload(card)"
+              >
+                <LoaderCircle v-if="uploadingCardVideoId === card.id" :size="12" class="animate-spin" aria-hidden="true" />
+                <Upload v-else :size="12" aria-hidden="true" />
+              </button>
+              <button
+                type="button"
                 class="vp-segment-delete"
                 :disabled="busy || videoRequestPending || status === 'generating'"
                 :aria-label="`删除第 ${number} 段 ${card.title}`"
@@ -727,6 +740,12 @@
     </div>
 
     <input
+      ref="cardVideoUploadInput"
+      type="file"
+      accept=".mp4,.mov,.webm,.m4v,video/mp4,video/quicktime,video/webm"
+      hidden
+      @change="onCardVideoFileSelected"
+    /><input
       ref="assetFolderInput"
       type="file"
       webkitdirectory
@@ -2206,6 +2225,7 @@ import ScriptVideoAssetTransferModal from '~/components/ScriptVideoAssetTransfer
 import ScriptVideoMultiEpisodeBatchModal from '~/components/ScriptVideoMultiEpisodeBatchModal.vue'
 import ScriptVideoPackExportModal from '~/components/ScriptVideoPackExportModal.vue'
 import DramaPushSkillModal from '~/components/DramaPushSkillModal.vue'
+import { uploadScriptVideoCardFile } from '~/utils/scriptVideoCardUpload'
 import ScriptVideoAssetReferenceDialog, { type ReferenceImageSubmitPayload } from '~/components/ScriptVideoAssetReferenceDialog.vue'
 import ScriptVideoAssetPrimaryReferenceDialog, { type PrimaryReferenceImageSubmitPayload } from '~/components/ScriptVideoAssetPrimaryReferenceDialog.vue'
 import { runPrimaryAssetReferenceGenerate } from '~/utils/scriptVideoPrimaryReferenceGenerate'
@@ -7465,6 +7485,53 @@ async function recoverFailedVideo(projectId: string, episodeId: string, task: Ta
 }
 const multiEpisodeBatchModal = ref<InstanceType<typeof ScriptVideoMultiEpisodeBatchModal> | null>(null)
 const pushSkillModalOpen = ref(false)
+const cardVideoUploadInput = ref<HTMLInputElement | null>(null)
+const pendingCardVideoUploadTarget = ref<{ projectId: string; episodeId: string; cardId: string; cardTitle: string; segmentNumber: number } | null>(null)
+const uploadingCardVideoId = ref('')
+function triggerCardVideoUpload(card: PreviewCard) {
+  if (!requireSharedProjectEdit() || uploadingCardVideoId.value) return
+  const segIndex = cards.value.findIndex(item => item.id === card.id)
+  pendingCardVideoUploadTarget.value = {
+    projectId: currentProject.value.id,
+    episodeId: currentEpisode.value.id,
+    cardId: card.id,
+    cardTitle: card.title,
+    segmentNumber: segIndex >= 0 ? segIndex + 1 : 1,
+  }
+  const el = cardVideoUploadInput.value
+  if (el) {
+    el.value = ''
+    el.click()
+  }
+}
+async function onCardVideoFileSelected(event: Event) {
+  const input = event.target as HTMLInputElement
+  const file = input.files?.[0]
+  input.value = ''
+  const target = pendingCardVideoUploadTarget.value
+  pendingCardVideoUploadTarget.value = null
+  if (!file || !target) return
+  uploadingCardVideoId.value = target.cardId
+  try {
+    await saveProjectNow(target.projectId)
+    const res = await uploadScriptVideoCardFile({
+      projectId: target.projectId,
+      episodeId: target.episodeId,
+      cardId: target.cardId,
+      file,
+    })
+    await refreshVideoEpisodeAfterTaskUpdate(target.projectId, target.episodeId)
+    toast.success(
+      res.replaced
+        ? `第 ${target.segmentNumber} 段视频已替换（原版本仍保留在版本记录中）`
+        : `第 ${target.segmentNumber} 段视频已上传`,
+    )
+  } catch (error) {
+    toast.error(error instanceof Error ? error.message : '上传视频失败，请重试')
+  } finally {
+    if (uploadingCardVideoId.value === target.cardId) uploadingCardVideoId.value = ''
+  }
+}
 async function openMultiEpisodeVideoBatch() {
   if (!requireSharedProjectEdit()) return
   if (videoModelLoading.value || videoSelectionPending.value) {
@@ -10038,13 +10105,13 @@ onBeforeUnmount(() => {
 .vp-card-track::-webkit-scrollbar-thumb:hover { background: var(--accent); }
 .vp-segment-item {
   --vp-segment-action-size: 24px;
-  --vp-segment-actions-width: var(--vp-segment-action-size);
+  --vp-segment-actions-width: calc(2 * var(--vp-segment-action-size) + 4px);
   position: relative;
   min-width: 0;
   flex: 0 0 clamp(140px, 11vw, 155px);
 }
 .vp-segment-item--playable {
-  --vp-segment-actions-width: calc(2 * var(--vp-segment-action-size) + 4px);
+  --vp-segment-actions-width: calc(3 * var(--vp-segment-action-size) + 8px);
 }
 .vp-segment-card {
   position: relative;
@@ -10110,7 +10177,13 @@ onBeforeUnmount(() => {
   color: #fff;
   cursor: pointer;
 }
-.vp-segment-play:hover { background: #274754; }
+.vp-segment-play:hover,
+.vp-segment-upload:hover:not(:disabled) { background: #274754; }
+.vp-segment-upload:disabled,
+.vp-segment-delete:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
 .vp-segment-delete:hover:not(:disabled) {
   background: var(--color-danger, #b94c52);
 }

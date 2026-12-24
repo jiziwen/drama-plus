@@ -11,7 +11,7 @@
       <button type="button" class="btn btn-sm btn-ghost" :disabled="busy" @click="$emit('retry')">重新读取</button>
     </p>
     <div v-for="(row, index) in rows" :key="editKeys.get(keyOf(row)) ?? keyOf(row)" class="sv-frame-row">
-      <button v-if="row.mode === 'manual' && row.imageUrl" type="button" class="sv-frame-preview" :aria-label="`查看${label(row)}图片`"
+      <button v-if="isActiveMode(row) && row.imageUrl" type="button" class="sv-frame-preview" :aria-label="`查看${label(row)}图片`"
         aria-haspopup="dialog" title="点击查看大图" @click="previewFrame(row)">
         <img :src="thumbOf(row.imageUrl)" :alt="label(row)" class="sv-frame-thumb" loading="lazy" decoding="async" />
       </button>
@@ -21,10 +21,10 @@
         <span>{{ frameStatus(row) }}<template v-if="row.sourceLabel"> · 来源 {{ row.sourceLabel }}</template><template v-if="row.state === 'ready' && row.seconds !== undefined"> · {{ row.seconds.toFixed(2) }} 秒</template></span>
       </div>
       <div class="sv-frame-actions">
-        <button v-if="row !== newFrame" type="button" class="btn btn-sm btn-ghost" :aria-label="`为${label(row)}选帧`" :disabled="busy || !canPick(row)" @click="openPicker(row)">{{ row.mode === 'manual' ? '换帧' : '选帧' }}</button>
-        <button v-if="row.mode === 'manual'" type="button" class="btn btn-sm btn-ghost" :aria-label="`移除${label(row)}`" :disabled="busy" @click="change(row, 'clear')">移除</button>
+        <button v-if="row !== newFrame" type="button" class="btn btn-sm btn-ghost" :aria-label="`为${label(row)}选帧或换图`" :disabled="busy || !canPick(row)" @click="openPicker(row)">{{ row.mode === 'image' ? '换图' : row.mode === 'manual' ? '换帧' : '选帧' }}</button>
+        <button v-if="isActiveMode(row)" type="button" class="btn btn-sm btn-ghost" :aria-label="`移除${label(row)}`" :disabled="busy" @click="change(row, 'clear')">移除</button>
       </div>
-      <div v-if="frames?.frames && row.mode === 'manual'" class="sv-frame-instruction">
+      <div v-if="frames?.frames && isActiveMode(row)" class="sv-frame-instruction">
         <div>
           <label :for="`frame-instruction-${keyOf(row)}`">本帧用途</label>
           <button type="button" :disabled="changing || row.instruction === DEFAULT_FRAME_INSTRUCTION"
@@ -50,10 +50,14 @@
         <div class="sv-frame-actions">
           <span v-if="seconds !== undefined">当前 {{ seconds.toFixed(2) }} 秒</span>
           <button type="button" class="btn btn-sm btn-primary" :disabled="busy || !ready || !!playbackError" @click="useFrame(row)">使用当前帧</button>
-          <button type="button" class="btn btn-sm btn-ghost" :disabled="changing" @click="pickedKey = ''">取消</button>
+          <button type="button" class="btn btn-sm btn-ghost" :disabled="changing || uploadingImage" @click="pickedKey = ''">取消</button>
+          <button v-if="chooseCustomImage" type="button" class="btn btn-sm" :disabled="busy || uploadingImage" @click="triggerCustomImage(row)">
+            {{ uploadingImage ? '上传中…' : '上传自定义图' }}
+          </button>
         </div>
       </div>
     </div>
+    <input ref="customImageInput" type="file" accept="image/png,image/jpeg,image/webp,image/gif" hidden @change="onCustomImagePicked" />
   </section>
 </template>
 
@@ -72,18 +76,23 @@ const props = defineProps<{
   error: string
   loadSources?: () => Promise<ScriptVideoReferenceFrames | undefined>
   choose: (row: Row, mode: FrameSelection, seconds?: number, source?: FrameSource) => Promise<boolean>
+  chooseCustomImage?: (row: Row, file: File) => Promise<boolean>
   setInstruction?: (row: Row, instruction: string) => string | undefined
 }>()
 const emit = defineEmits<{ retry: []; preview: [name: string, url: string] }>()
+const isActiveMode = (row: Row) => row.mode === 'manual' || row.mode === 'image'
 const emptyTail: Row = { kind: 'tail', mode: 'off', state: 'off' }
 const emptyStyle: Row = { kind: 'lighting', mode: 'off', state: 'off' }
 const newFrame: Row = { kind: 'frame', mode: 'off', state: 'off' }
+const customImageInput = ref<HTMLInputElement>()
+const pendingImageRow = ref<Row>()
+const uploadingImage = ref(false)
 const rows = computed(() => {
   if (!props.frames) return []
   const legacy = [props.frames.tail ?? emptyTail, ...(props.frames.lighting.length
     ? [...props.frames.lighting].sort((a, b) => (a.startShot ?? Infinity) - (b.startShot ?? Infinity)) : [emptyStyle])]
   if (!props.frames.frames) return legacy
-  return [...legacy.filter(row => row.mode === 'manual'), ...props.frames.frames,
+  return [...legacy.filter(row => isActiveMode(row)), ...props.frames.frames,
     ...(pickedKey.value === keyOf(newFrame) ? [newFrame] : [])]
 })
 const loadingSources = ref(false)
@@ -138,6 +147,7 @@ const selectedSource = computed(() => pickerSources.value.find(source =>
   source.cardId === pickedSourceCardId.value && source.videoUrl === pickedSource.value &&
   source.sourceEpisodeId === pickedSourceEpisodeId.value))
 function canPick(row: Row) {
+  if (row.kind === 'frame' || props.chooseCustomImage) return true
   if (row.videoUrl) return true
   if (row.kind === 'lighting' && row.startShot === undefined) return false
   return manualSources.value.length > 0 || (!!props.frames && !!props.loadSources)
@@ -152,6 +162,7 @@ function previewFrame(row: Row) {
   if (row.imageUrl) emit('preview', label(row), row.imageUrl)
 }
 function frameStatus(row: Row) {
+  if (row.mode === 'image') return row.state === 'ready' ? '自定义图片' : '自定义图片暂不可用'
   if (row.mode !== 'manual') return '未选帧'
   return row.state === 'ready' ? '手动选帧' : '已选帧暂不可用'
 }
@@ -237,6 +248,36 @@ function useFrame(row: Row) {
   video.pause()
   const time = Number.isFinite(video.duration) ? Math.min(video.currentTime, video.duration) : video.currentTime
   void change(row, 'manual', time, selectedSource.value)
+}
+function triggerCustomImage(row: Row) {
+  if (!props.chooseCustomImage || busy.value || uploadingImage.value) return
+  pendingImageRow.value = row
+  const el = customImageInput.value
+  if (el) {
+    el.value = ''
+    el.click()
+  }
+}
+async function onCustomImagePicked(event: Event) {
+  const input = event.target as HTMLInputElement
+  const file = input.files?.[0]
+  input.value = ''
+  const row = pendingImageRow.value
+  pendingImageRow.value = undefined
+  if (!file || !row || !props.chooseCustomImage) return
+  uploadingImage.value = true
+  try {
+    const saved = await props.chooseCustomImage(row, file)
+    if (saved) {
+      pickedKey.value = ''
+      if (row === newFrame) {
+        const inputs = section.value?.querySelectorAll('.sv-frame-instruction')
+        inputs?.[inputs.length - 1]?.scrollIntoView({ block: 'nearest' })
+      }
+    }
+  } finally {
+    uploadingImage.value = false
+  }
 }
 </script>
 

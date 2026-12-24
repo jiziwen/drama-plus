@@ -6,6 +6,7 @@ import { scriptVideoAssetBindingIssues } from '../services/script-video-asset-bi
 import { scriptVideoCapabilities, scriptVideoDurationOverride } from '../services/script-video-capabilities.js'
 import { getScriptVideoMissingVoices } from '../services/script-video-delivery.js'
 import { scriptVideoMissingVoicesMessage } from '../services/script-video-generation.js'
+import { handleScriptVideoCardUpload } from '../services/script-video-card-upload.js'
 import {
   handleListProjectVideoBatchEpisodes,
   handleSubmitMultiEpisodeVideoBatch,
@@ -61,6 +62,15 @@ export function registerScriptVideoSceneBatchRoutes(app: Hono, wiring: SceneBatc
   app.post('/projects/:id/video-batch', async (c) => {
     try {
       return await handleSubmitMultiEpisodeVideoBatch(c, wiring, c.req.param('id'))
+    } catch (error) {
+      return wiring.respondError(c, error)
+    }
+  })
+
+  app.post('/projects/:id/episodes/:episodeId/cards/:cardId/video-upload', async (c) => {
+    try {
+      const { id, episodeId, cardId } = c.req.param()
+      return await handleScriptVideoCardUpload(c, wiring, id, episodeId, cardId)
     } catch (error) {
       return wiring.respondError(c, error)
     }

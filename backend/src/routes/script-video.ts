@@ -1370,6 +1370,18 @@ export function createScriptVideoRoutes(
           : adjacentCandidate
         const frameId = plan.range.frameId
         if (frameId) {
+          if (plan.choice?.mode === 'image') {
+            frames.push({
+              kind: 'frame',
+              frameId,
+              mode: 'image',
+              state: 'missing',
+              imageUrl: plan.choice.imageUrl,
+              sourceLabel: plan.choice.imageName || '自定义图片',
+              instruction: card.referenceFrameSettings?.frames?.[frameId]?.instruction,
+            })
+            continue
+          }
           frames.push({ kind: 'frame', frameId, mode, state: 'missing', ...info,
             seconds: source?.manualSeconds, instruction: card.referenceFrameSettings?.frames?.[frameId]?.instruction })
           continue

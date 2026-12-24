@@ -1,14 +1,26 @@
 export const DEFAULT_FRAME_INSTRUCTION = '本帧不参与任何画面生成，只用于参考同场人物的受光方向、阴影、曝光与色调；机位、构图、人物站位和动作全部按本镜分镜。'
 
-export type ScriptVideoFrameChoice = { mode: 'off' } | {
-  mode: 'manual'
-  videoUrl: string
-  seconds: number
-  sourceCardId?: string
-  sourceEpisodeId?: string
+export type ScriptVideoImageFrameChoice = {
+  mode: 'image'
+  imageUrl: string
+  imageName?: string
 }
 
-export type ScriptVideoCustomFrame = Extract<ScriptVideoFrameChoice, { mode: 'manual' }> & { instruction: string }
+export type ScriptVideoFrameChoice =
+  | { mode: 'off' }
+  | {
+      mode: 'manual'
+      videoUrl: string
+      seconds: number
+      sourceCardId?: string
+      sourceEpisodeId?: string
+    }
+  | ScriptVideoImageFrameChoice
+
+export type ScriptVideoCustomFrame = (
+  | Extract<ScriptVideoFrameChoice, { mode: 'manual' }>
+  | ScriptVideoImageFrameChoice
+) & { instruction: string }
 
 export type ScriptVideoReferenceSettings = {
   /** 独立编号防止删除或替换一帧时，其他帧的用途发生错位。 */
@@ -61,6 +73,13 @@ export function scriptVideoReferenceSourceUrl(value: unknown) {
   return '/' + value.replace(/^\//u, '')
 }
 
+export function scriptVideoReferenceImageUrl(value: unknown) {
+  if (typeof value !== 'string' || value.length > 1024 ||
+      !/^\/?static\/(?:uploads|videos)\/[^?#%\\\p{Cc}]+\.(?:png|jpe?g|webp|gif)$/iu.test(value) ||
+      value.replace(/^\//u, '').split('/').some(part => !part || part === '.' || part === '..')) return undefined
+  return '/' + value.replace(/^\//u, '')
+}
+
 export function scriptVideoReferenceSettings(input: unknown): ScriptVideoReferenceSettings | undefined {
   if (input === undefined) return undefined
   const invalid = () => { throw new Error('分镜参考帧设置无效') }
@@ -77,6 +96,15 @@ export function scriptVideoReferenceSettings(input: unknown): ScriptVideoReferen
           (sourceEpisodeId === undefined || !!sourceCardId && validScriptVideoReferenceCardId(sourceEpisodeId)))
         return { mode: 'manual', videoUrl, seconds: Number(value.seconds.toFixed(3)), ...(sourceCardId && { sourceCardId }),
           ...(sourceEpisodeId && { sourceEpisodeId }) }
+    }
+    if (value.mode === 'image' && Object.keys(value).every(key => ['mode', 'imageUrl', 'imageName'].includes(key))) {
+      const imageUrl = scriptVideoReferenceImageUrl(value.imageUrl)
+      const imageName = typeof value.imageName === 'string' && value.imageName.trim().length <= 180
+        ? value.imageName.trim()
+        : undefined
+      if (imageUrl && (value.imageName === undefined || typeof value.imageName === 'string')) {
+        return { mode: 'image', imageUrl, ...(imageName && { imageName }) }
+      }
     }
     return invalid()
   }
@@ -97,7 +125,7 @@ export function scriptVideoReferenceSettings(input: unknown): ScriptVideoReferen
       if (!validScriptVideoFrameId(id) || !object(value)) return invalid()
       const { instruction = DEFAULT_FRAME_INSTRUCTION, ...source } = value
       const frame = choice(source)
-      if (frame.mode !== 'manual' || typeof instruction !== 'string') return invalid()
+      if ((frame.mode !== 'manual' && frame.mode !== 'image') || typeof instruction !== 'string') return invalid()
       frames[id] = { ...frame, instruction }
     }
   }
@@ -123,7 +151,7 @@ export function updateScriptVideoReferenceChoice(
     const id = reference.frameId
     if (!validScriptVideoFrameId(id)) throw new Error('参考帧编号无效')
     const frames = { ...settings?.frames }
-    if (choice?.mode === 'manual') frames[id] = { ...choice,
+    if (choice?.mode === 'manual' || choice?.mode === 'image') frames[id] = { ...choice,
       instruction: reference.instruction ?? frames[id]?.instruction ?? DEFAULT_FRAME_INSTRUCTION }
     else delete frames[id]
     if (Object.keys(frames).length) next.frames = frames

@@ -13,7 +13,12 @@ import { isMidjourneyBlend } from '../services/adapters/midjourney-image.js'
 import { cancelImageTask, generateImage, recoverImageTask } from '../services/generation.js'
 import { assertImageMode, resolveMediaConfig, validateReferenceImages } from '../services/media-selection.js'
 import { projectModelOptions, projectModelSelection, type ProjectModelSelection } from '../services/project-model-options.js'
-import { scriptVideoMidjourneySceneDescription, scriptVideoMidjourneyScenePrompt, upgradeLegacyCharacterLayout } from '../services/script-video-asset-image-prompt.js'
+import {
+  prepareScriptVideoReferenceImagePrompt,
+  scriptVideoMidjourneySceneDescription,
+  scriptVideoMidjourneyScenePrompt,
+  upgradeLegacyCharacterLayout,
+} from '../services/script-video-asset-image-prompt.js'
 import { rewriteScriptVideoMidjourneyScene } from '../services/script-video-midjourney-scene-rewrite.js'
 import { parseTextSelectionKey, resolveScriptVideoTextSelection } from '../services/script-video-text-selection.js'
 import { ScriptVideoStoreError, type ScriptVideoStore } from '../services/script-video-store.js'
@@ -634,7 +639,10 @@ export function createScriptVideoAssetImages(store: Pick<ScriptVideoStore, 'summ
           const requestId = requests.get(asset.id)
           const resolved = resolvedByAssetId.get(asset.id)
           if (!requestId || !resolved || asset.imageStatus === 'generating' || (midjourney && asset.kind !== 'scene')) return asset
-          const prompt = resolvePrompt(asset)
+          const rawPrompt = resolvePrompt(asset)
+          const prompt = resolved.refs?.length && !isBlendReference
+            ? prepareScriptVideoReferenceImagePrompt(asset.kind, rawPrompt, resolved.refs.length, asset.isCrowd)
+            : rawPrompt
           const aspect = Object.hasOwn(imageAspect, asset.kind) ? imageAspect[asset.kind as keyof typeof imageAspect] : undefined
           if ((!prompt.trim() && !isBlendReference) || !aspect) return asset
           items.push({

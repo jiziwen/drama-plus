@@ -164,6 +164,23 @@ test('画布生图按所选账号、模型和参考图提交，恢复时只取�
   assert.deepEqual(await pollCanvasImage(original, () => false), result)
   assert.ok(calls.some(a => a.includes('model=Qwen Edit') && a.includes('modeType=image2image') && a.includes('ref1')))
   assert.equal(calls.filter(a => a.includes('--run')).length, 1)
+  const { ensureJimengReferencePlaceholders, ensureLibTVReferencePlaceholders } = await import('../src/services/canvas-image.js')
+  assert.equal(
+    ensureJimengReferencePlaceholders('换穿暗玄甲胄', ['res-1']),
+    '严格参考{{res:res-1}}，完全锁定核心主体外貌、结构与画风一致：\n换穿暗玄甲胄',
+  )
+  assert.equal(
+    ensureJimengReferencePlaceholders('保留 {{res:res-1}} 五官，换穿暗玄甲胄', ['res-1']),
+    '保留 {{res:res-1}} 五官，换穿暗玄甲胄',
+  )
+  assert.equal(
+    ensureJimengReferencePlaceholders('保留 {{res:res-1}} 五官', ['res-1', 'res-2']),
+    '同时参考{{res:res-2}}。\n保留 {{res:res-1}} 五官',
+  )
+  assert.equal(
+    ensureLibTVReferencePlaceholders('换穿暗玄甲胄', ['node-1']),
+    '严格参考@图片1{{Node node-1}}，完全锁定核心主体外貌、结构与画风一致：\n换穿暗玄甲胄',
+  )
   unlinkCanvasImage(lib)
   assert.equal(projectModelOptions({ configId: libImage.id }).length, 0)
 })

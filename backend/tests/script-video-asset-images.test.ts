@@ -732,10 +732,12 @@ test('垫图生成路由支持参考图列表、自定义提示词与模型列�
   for (let i = 0; i < 40 && calls.length < 2; i++) await delay(5)
   assert.equal(calls.length, 2)
   assert.deepEqual(calls[0]!.referenceImages, ['/static/images/hero-old.png', '/static/uploads/style-ref.png'])
-  assert.equal(calls[0]!.prompt, '保持角色脸型不变，换为雪夜战甲')
+  assert.match(calls[0]!.prompt, /^【严格参考 @图片1、@图片2】/u)
+  assert.ok(calls[0]!.prompt.endsWith('\n保持角色脸型不变，换为雪夜战甲'))
   assert.equal(calls[0]!.galleryAspect, '16:9')
   assert.deepEqual(calls[1]!.referenceImages, ['/static/uploads/sword.png'])
-  assert.equal(calls[1]!.prompt, '古剑缠绕青色雷光，纯白底单品展示')
+  assert.match(calls[1]!.prompt, /^【严格参考 @图片1 锁定主体】/u)
+  assert.ok(calls[1]!.prompt.endsWith('\n古剑缠绕青色雷光，纯白底单品展示'))
   assert.equal(calls[1]!.galleryAspect, '1:1')
 
   // Complete tasks and verify image updated while original stored imagePrompt remains untouched
@@ -850,7 +852,8 @@ test('资产关联底图 baseAssetId：生图自动使用底图作为参考图�
   const plainCall = calls.find(call => call.scriptVideoAsset?.assetId === 'plain')!
   assert.equal(childCall.model, 'gemini-image')
   assert.deepEqual(childCall.referenceImages, ['/static/images/chuyi-parent.png'])
-  assert.equal(childCall.prompt, '侍卫皂衣')
+  assert.match(childCall.prompt, /^【严格参考 @图片1 锁脸与主体】/u)
+  assert.ok(childCall.prompt.endsWith('\n侍卫皂衣'))
   assert.equal(plainCall.model, 'text-only')
   assert.equal(plainCall.referenceImages, undefined)
 

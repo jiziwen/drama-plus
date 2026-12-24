@@ -71,6 +71,7 @@ test('script-to-video.vue creates child asset under current subject on 垫图生
   // Creates new child asset linked to subjectId + versionLabel + assetIdentity
   assert.match(source, /const childId = previewId\('asset'\)/)
   assert.match(source, /subjectId,\s*versionLabel,\s*image: '',\s*assetIdentity: `\$\{subjectName\}｜\$\{versionLabel\}`/)
+  assert.match(source, /\.\.\.\(linkedBaseAssetId && \{ baseAssetId: linkedBaseAssetId \}\)/)
   // Generates image for the newly created childId (never overwriting sourceAssetId)
   assert.match(source, /assetIds: \[childId\]/)
   assert.match(source, /referenceImages: payload\.referenceImages/)

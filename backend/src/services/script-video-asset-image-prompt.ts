@@ -106,6 +106,58 @@ export function upgradeLegacyCharacterLayout(kind: string, prompt: string, isCro
   return scriptVideoAssetImagePrompt(kind, prompt, undefined, false)
 }
 
+const antiReferenceFaceClause = /(?:[，,、；;]\s*)?不参考(?:任何)?(?:明星|真实|网红|真人)(?:[或、/／及与]?(?:明星|真实|网红|真人))*(?:的)?(?:面容|长相|容貌|脸部|脸)(?=[。，,；;！？!\s]|$)/gu
+const explicitReferenceTag = /@(?:图片|图像)[\t ]*\d+|\{\{(?:res|node):/u
+
+/** 垫图生图时清理“不参考明星或真实网红面容”等反向排斥词，避免模型误判为排斥参考图人物五官。 */
+export function stripAntiReferenceFaceClause(prompt: string): string {
+  return prompt
+    .replace(antiReferenceFaceClause, '')
+    .replace(/[，,、]\s*(?=[。；;！？!])/gu, '')
+    .replace(/([。；;])\s*\1+/gu, '$1')
+    .replace(/^\s*[，,、；;。]+/gmu, '')
+    .trim()
+}
+
+/**
+ * 为资产垫图（含关联底图 baseAssetId、垫图生成子资产、主图垫图）组装高优先级一致性锁定提示词：
+ * - 自动清理反向排斥参考脸的句段；
+ * - 若用户未显式写 @图片1，自动按资产类型前置 @图片1（及多图 @图片2…）强锁脸/锁空间/锁主体指令，
+ *   让即梦/LibTV 走正文占位符强绑定（prompt_placeholder），同时压过长文描述中的泛化外貌词。
+ */
+export function prepareScriptVideoReferenceImagePrompt(
+  kind: string,
+  prompt: string,
+  referenceCount: number,
+  isCrowd = false,
+): string {
+  const trimmed = prompt.trim()
+  if (!trimmed || referenceCount <= 0) return prompt
+  const cleaned = stripAntiReferenceFaceClause(trimmed)
+  if (!cleaned) return trimmed
+  if (explicitReferenceTag.test(cleaned)) return cleaned
+  const tags = Array.from({ length: referenceCount }, (_, i) => `@图片${i + 1}`).join('、')
+  let directive: string
+  if (referenceCount === 1) {
+    if (kind === 'character' && !isCrowd) {
+      directive = '【严格参考 @图片1 锁脸与主体】完全保留 @图片1 中同一人物的五官、脸型、神态、肤色、年龄感、体型比例与整体画风，严禁换脸或重绘成其他人；若后文外貌文字与 @图片1 冲突，一律以 @图片1 为准，仅按以下要求调整服饰、状态、配饰或构图：'
+    } else if (kind === 'character') {
+      directive = '【严格参考 @图片1】保持 @图片1 中群像人物长相、服装基调与画风一致，仅按以下要求调整状态与细节：'
+    } else if (kind === 'scene') {
+      directive = '【严格参考 @图片1 锁定空间结构】完全保留 @图片1 的三宫格机位构图、建筑骨架、门窗出入口方位、固定陈设布局、透视尺度与画风，严禁改建户型或移动固定陈设；仅按以下要求调整时段、光线、天气或局部状态：'
+    } else {
+      directive = '【严格参考 @图片1 锁定主体】完全保留 @图片1 的主体外形轮廓、结构比例、核心材质与画风，仅按以下要求调整状态或局部细节：'
+    }
+  } else if (kind === 'character' && !isCrowd) {
+    directive = `【严格参考 ${tags}】以 @图片1 为核心人物基准，完全锁定 @图片1 的五官、脸型、神态、年龄感与体型比例（严禁换脸），综合其余参考图元素，按以下要求生成：`
+  } else if (kind === 'scene') {
+    directive = `【严格参考 ${tags}】以 @图片1 为核心空间基准，锁定其主体建筑结构、方位与画风，综合其余参考图元素，按以下要求生成：`
+  } else {
+    directive = `【严格参考 ${tags}】以 @图片1 为核心主体基准，保留其外形结构与画风，综合其余参考图元素，按以下要求生成：`
+  }
+  return `${directive}\n${cleaned}`
+}
+
 export function scriptVideoAssetImagePrompt(kind: string, prompt: string, name?: string, isCrowd = false): string {
   if (kind === 'character' && isCrowd) {
     const body = stripCharacterLayout(prompt)

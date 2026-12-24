@@ -40,6 +40,36 @@ async function inScratch<T>(action: (directory: string) => Promise<T>) {
   finally { await rm(directory, { recursive: true, force: true }).catch(() => {}) }
 }
 
+export function ensureJimengReferencePlaceholders(boundPrompt: string, references: readonly string[]): string {
+  if (!references.length) return boundPrompt
+  const missing = references.filter(id => !boundPrompt.includes(`{{res:${id}}}`))
+  if (!missing.length) return boundPrompt
+  const tags = missing.map(id => `{{res:${id}}}`).join('、')
+  const trimmed = boundPrompt.trim()
+  if (missing.length === references.length) {
+    return trimmed
+      ? `严格参考${tags}，完全锁定核心主体外貌、结构与画风一致：\n${trimmed}`
+      : `严格参考${tags}进行生成`
+  }
+  return `同时参考${tags}。\n${trimmed}`
+}
+
+export function ensureLibTVReferencePlaceholders(boundPrompt: string, keys: readonly string[]): string {
+  if (!keys.length) return boundPrompt
+  const missing = keys
+    .map((key, index) => ({ key, index }))
+    .filter(({ key }) => !boundPrompt.includes(`{{Node ${key}}}`))
+  if (!missing.length) return boundPrompt
+  const tags = missing.map(({ key, index }) => `@图片${index + 1}{{Node ${key}}}`).join('、')
+  const trimmed = boundPrompt.trim()
+  if (missing.length === keys.length) {
+    return trimmed
+      ? `严格参考${tags}，完全锁定核心主体外貌、结构与画风一致：\n${trimmed}`
+      : `严格参考${tags}进行生成`
+  }
+  return `同时参考${tags}。\n${trimmed}`
+}
+
 async function jimeng(input: Request, files: string[], controls: Controls) {
   const { profileId, provider, model, size } = input
   const item = (await readJimengImageModels()).find(m => m.id === model)
@@ -60,7 +90,8 @@ async function jimeng(input: Request, files: string[], controls: Controls) {
   }, async (projectId, markUsed) => {
     const references: string[] = []
     for (const file of files) references.push(await uploadJimengReference(projectId, file, 'image'))
-    const prompt = bindJimengPrompt(input.prompt, references.map(resourceId => ({ kind: 'image', resourceId })))
+    const boundPrompt = bindJimengPrompt(input.prompt, references.map(resourceId => ({ kind: 'image', resourceId })))
+    const prompt = ensureJimengReferencePlaceholders(boundPrompt, references)
     markUsed()
     return createJimengImageDraft({ projectId, model, prompt, ratio, resolution, references }, accountId)
   })
@@ -94,7 +125,8 @@ async function libtv(input: Request, files: string[], controls: Controls) {
     for (const [i, file] of files.entries()) {
       keys.push(returnedNode(await runLibTVCli(['upload', name + '-' + (i + 1), '--project', projectId, '--type', 'image', '--file', file])))
     }
-    const prompt = bindLibTVPrompt(input.prompt, keys.map(key => ({ kind: 'image', key })))
+    const boundPrompt = bindLibTVPrompt(input.prompt, keys.map(key => ({ kind: 'image', key })))
+    const prompt = ensureLibTVReferencePlaceholders(boundPrompt, keys)
     markUsed()
     const nodeKey = returnedNode(await runLibTVCli([
       'node', 'create', name, '--project', projectId, '--type', 'image', '-s', 'model=' + item.name,

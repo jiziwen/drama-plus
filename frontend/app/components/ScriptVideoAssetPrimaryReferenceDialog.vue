@@ -150,6 +150,7 @@
             <input v-model="savePrompt" type="checkbox" :disabled="busy" />
             <span>同步保存修改后的提示词到当前资产</span>
           </label>
+          <p class="vp-primary-ref-hint">支持用 @图片1、@图片2 指代上方参考图；未手写时提交会自动注入 @图片1 锁脸/锁主体指令并清除“不参考真实面容”等反向词。</p>
         </section>
 
         <p v-if="localError" class="vp-primary-ref-error" role="alert">{{ localError }}</p>
@@ -174,6 +175,7 @@ import { ImagePlus, Images, LoaderCircle, RotateCcw, Search, Sparkles, Star, Upl
 import BaseSelect from '~/components/BaseSelect.vue'
 import type { ReferenceImageModelOption } from '~/components/ScriptVideoAssetReferenceDialog.vue'
 import { MAX_ASSET_REFERENCES, useAssetReferenceUpload } from '~/composables/useAssetReferenceUpload'
+import { stripAntiReferenceFaceClause } from '../../../backend/src/services/script-video-asset-image-prompt'
 
 export type PrimaryReferenceDialogTargetAsset = {
   id: string
@@ -297,7 +299,7 @@ async function open(asset: PrimaryReferenceDialogTargetAsset, source?: EventTarg
   const defaultImage = asset.image?.trim() || ''
   targetAsset.value = { id: asset.id, name: asset.name, kind: asset.kind, image: defaultImage, imagePrompt: asset.imagePrompt || '' }
   reset(defaultImage ? [defaultImage] : [])
-  prompt.value = asset.imagePrompt?.trim() || ''
+  prompt.value = stripAntiReferenceFaceClause(asset.imagePrompt?.trim() || '')
   savePrompt.value = true
   modelTouched.value = false
   assetPickerOpen.value = false

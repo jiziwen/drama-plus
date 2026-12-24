@@ -5818,6 +5818,14 @@ async function submitAssetReferenceImageGeneration(payload: ReferenceImageSubmit
     sourceAsset.subjectId = subjectId
   }
 
+  const primaryRefUrl = payload.referenceImages[0]?.trim()
+  const matchedRefAsset = primaryRefUrl
+    ? (sourceAsset.image?.trim() === primaryRefUrl
+        ? sourceAsset
+        : project.assets.find(item => item.kind !== 'audio' && item.image?.trim() === primaryRefUrl))
+    : undefined
+  const linkedBaseAssetId = matchedRefAsset?.id || (sourceAsset.image?.trim() ? sourceAsset.id : sourceAsset.baseAssetId)
+
   const childId = previewId('asset')
   const childAsset: PreviewAsset = {
     id: childId,
@@ -5827,6 +5835,7 @@ async function submitAssetReferenceImageGeneration(payload: ReferenceImageSubmit
     versionLabel,
     image: '',
     assetIdentity: `${subjectName}｜${versionLabel}`,
+    ...(linkedBaseAssetId && { baseAssetId: linkedBaseAssetId }),
     imagePrompt: payload.prompt,
     ...inheritPrimaryAssetVoiceFields(primary),
   }
@@ -8636,6 +8645,7 @@ function createManagedAssetChild() {
   project.assets.push({
     id, name: uniqueName(name), kind: primary.kind, subjectId, versionLabel, image: '',
     assetIdentity: `${subject.name}｜${versionLabel}`,
+    ...(primary.kind !== 'audio' && { baseAssetId: primary.id }),
     ...(primary.kind !== 'audio' && { imagePrompt: '' }),
     ...inheritedVoice,
   })

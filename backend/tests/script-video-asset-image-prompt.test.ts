@@ -2,7 +2,9 @@ import assert from 'node:assert/strict'
 import test from 'node:test'
 import {
   isIndoorScenePrompt,
+  prepareScriptVideoReferenceImagePrompt,
   scriptVideoAssetImagePrompt,
+  stripAntiReferenceFaceClause,
   stripCharacterLayout,
   scriptVideoMidjourneySceneDescription,
   scriptVideoMidjourneyScenePrompt,
@@ -113,4 +115,38 @@ test('室内场景三宫格约束顶棚梁下高位俯拍不露房梁且侧墙�
   const outdoor = scriptVideoAssetImagePrompt('scene', outdoorPrompt, '皇宫校场_室外_白天')
   assert.match(outdoor, /从入口一侧或东南高空约 45° 斜俯瞰/u)
   assert.doesNotMatch(outdoor, /左右两侧墙严禁开设额外门洞|裸露房梁结构/u)
+})
+
+test('垫图生图提示词自动清理防参考面容反向词，并注入分类型 @图片1 强锁指令', () => {
+  const fullCharPrompt = scriptVideoAssetImagePrompt('character', '鹅蛋脸少女，浅灰现代薄睡衣，长发披肩。')
+  assert.match(fullCharPrompt, /不参考明星或真实网红面容/u)
+
+  const cleaned = stripAntiReferenceFaceClause(fullCharPrompt)
+  assert.doesNotMatch(cleaned, /不参考明星或真实网红面容/u)
+  assert.match(cleaned, /肤色干净自然。画面无文字/u)
+
+  // 单图角色垫图：自动前置 @图片1 锁脸指令并清除防参考词
+  const refChar = prepareScriptVideoReferenceImagePrompt('character', fullCharPrompt, 1)
+  assert.match(refChar, /^【严格参考 @图片1 锁脸与主体】/u)
+  assert.doesNotMatch(refChar, /不参考明星或真实网红面容/u)
+  assert.ok(refChar.includes('鹅蛋脸少女，浅灰现代薄睡衣'))
+
+  // 单图场景垫图：自动前置 @图片1 锁定空间结构指令
+  const refScene = prepareScriptVideoReferenceImagePrompt('scene', '安渔卧室雪夜氛围', 1)
+  assert.match(refScene, /^【严格参考 @图片1 锁定空间结构】/u)
+  assert.ok(refScene.endsWith('\n安渔卧室雪夜氛围'))
+
+  // 多图角色垫图：前置 @图片1、@图片2
+  const refMulti = prepareScriptVideoReferenceImagePrompt('character', '换穿暗玄护甲', 2)
+  assert.match(refMulti, /^【严格参考 @图片1、@图片2】/u)
+  assert.ok(refMulti.endsWith('\n换穿暗玄护甲'))
+
+  // 用户已显式手写 @图片1：保留原句不重复包裹，仍剥离防参考词
+  const explicit = prepareScriptVideoReferenceImagePrompt('character', '保留 @图片1 脸型，不参考明星或真实网红面容，换上红衣。', 1)
+  assert.doesNotMatch(explicit, /^【严格参考/u)
+  assert.doesNotMatch(explicit, /不参考明星或真实网红面容/u)
+  assert.equal(explicit, '保留 @图片1 脸型，换上红衣。')
+
+  // 空提示词（如 mj_blend）原样返回
+  assert.equal(prepareScriptVideoReferenceImagePrompt('character', '', 2), '')
 })

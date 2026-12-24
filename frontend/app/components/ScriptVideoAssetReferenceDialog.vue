@@ -225,7 +225,7 @@
             :disabled="busy"
             :placeholder="isBlendModel ? 'mj_blend 模式将融合两张参考图，可留空' : '描述基于参考图要生成或调整的内容，例如：保持人物五官与服饰一致，改为侧身回眸、暖色夕阳逆光…'"
           />
-          <p class="vp-ref-gen-hint">本次提示词会保存到新建的子资产中；原资产图片与提示词均保持不变。</p>
+          <p class="vp-ref-gen-hint">本次提示词会保存到新建的子资产中（同时自动关联主参考底图，后续重抽仍走垫图）；未手写 @图片1 时，系统提交会自动注入锁脸/锁空间指令并清除防参考词。</p>
         </section>
 
         <p v-if="localError" class="vp-ref-gen-error" role="alert">{{ localError }}</p>
@@ -254,6 +254,7 @@ import { ImagePlus, LoaderCircle, RotateCcw, Sparkles, Star, Upload, X, ZoomIn }
 import BaseSelect from '~/components/BaseSelect.vue'
 import { uploadAPI } from '~/composables/useApi'
 import { prepareImageUpload } from '~/utils/prepareImageUpload'
+import { stripAntiReferenceFaceClause } from '../../../backend/src/services/script-video-asset-image-prompt'
 import type { ProjectModelOption } from '../../../backend/src/services/project-model-options'
 
 export type ReferenceImageModelOption = ProjectModelOption & { key: string }
@@ -391,7 +392,7 @@ async function open(asset: ReferenceDialogTargetAsset, source?: EventTarget | nu
   childName.value = initChildName
   childNameTouched.value = false
   references.value = defaultImage ? [defaultImage] : []
-  prompt.value = asset.imagePrompt?.trim() || ''
+  prompt.value = stripAntiReferenceFaceClause(asset.imagePrompt?.trim() || '')
   modelTouched.value = false
   selectedModelKey.value = props.defaultModelKey && props.models.some(option => option.key === props.defaultModelKey)
     ? props.defaultModelKey

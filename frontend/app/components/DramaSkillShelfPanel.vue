@@ -22,6 +22,7 @@
         @suite-saved="s => suites = [...suites, s]"
         @suite-deleted="id => suites = suites.filter(s => s.id !== id)"
         @open-suite-run="openSuiteRun()"
+        @open-push-skill="pushSkillOpen = true"
         @open-novels="emit('update:novelsOpen', true)"
         @open-import="emit('update:importOpen', true)"
         @open-bridge="emit('open-bridge')"
@@ -86,6 +87,11 @@
       @run-novel="onRunFromNovel"
     />
 
+    <DramaPushSkillModal
+      :open="pushSkillOpen"
+      @close="pushSkillOpen = false"
+    />
+
     <ConfirmDialog
       :open="Boolean(pendingDeleteSkill)"
       :title="pendingDeleteSkill ? `确认删除「${pendingDeleteSkill.displayName}」？` : ''"
@@ -132,6 +138,7 @@ import { toast } from 'vue-sonner'
 import ConfirmDialog from '~/components/ConfirmDialog.vue'
 import DramaNovelLibraryModal from '~/components/DramaNovelLibraryModal.vue'
 import DramaPackQuickStartPanel from '~/components/DramaPackQuickStartPanel.vue'
+import DramaPushSkillModal from '~/components/DramaPushSkillModal.vue'
 import DramaSkillAddModal from '~/components/DramaSkillAddModal.vue'
 import DramaSkillInspectorPanel from '~/components/DramaSkillInspectorPanel.vue'
 import DramaSkillNavigator from '~/components/DramaSkillNavigator.vue'
@@ -188,6 +195,7 @@ const {
   onNovelsCount: count => emit('novels-count', count),
 })
 
+const pushSkillOpen = ref(false)
 const addOpen = ref(false)
 const addingStage = ref<DramaSkillStage>('novel')
 const runOpen = ref(false)

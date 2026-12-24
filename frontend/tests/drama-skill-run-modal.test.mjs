@@ -43,6 +43,7 @@ test('DramaSkillRunModal and DramaBridgeAccessModal compile cleanly without nati
     ['DramaSkillDiffViewer.vue', 'drama-skill-diff-viewer'],
     ['DramaSkillTuningBox.vue', 'drama-skill-tuning-box'],
     ['DramaSkillDocReader.vue', 'drama-skill-doc-reader'],
+    ['DramaPushSkillModal.vue', 'drama-push-skill-modal'],
     ['DramaSkillInspectorPanel.vue', 'drama-skill-inspector-panel'],
     ['DramaSkillShelfPanel.vue', 'drama-skill-shelf-panel'],
     ['DramaSkillSuiteBar.vue', 'drama-skill-suite-bar'],

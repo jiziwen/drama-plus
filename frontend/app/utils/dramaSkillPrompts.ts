@@ -289,3 +289,27 @@ export function buildQuickConnectWorkspacePrompt(opts?: {
     '   - ③ 继续推进我账号下已有的短剧项目（可先用 `node drama-bridge.mjs projects` 列出供我选择）。',
   ].join('\n')
 }
+
+export function buildInstallPushSkillPrompt(opts?: {
+  serverOrigin?: string
+  bindCode?: string
+}): string {
+  const origin = (opts?.serverOrigin || 'https://shuiqing.tech').replace(/\/+$/u, '')
+  const code = opts?.bindCode || '<点击复制时自动签发15分钟免登录绑定码>'
+  const hasRealCode = Boolean(opts?.bindCode && !opts.bindCode.startsWith('<'))
+  const bundleUrl = hasRealCode
+    ? `${origin}/api/v1/drama-skills/push-skill/bundle?code=${encodeURIComponent(code)}`
+    : `${origin}/api/v1/drama-skills/push-skill/bundle`
+
+  const installNodeOneLiner = hasRealCode
+    ? `node -e "const fs=require('fs'),os=require('os'),p=require('path'),{execFileSync}=require('child_process');(async()=>{const r=await fetch('${bundleUrl}');if(!r.ok)throw new Error('HTTP '+r.status);const d=(await r.json()).data;const home=os.homedir();const roots=[p.join(home,'.agents','skills','drama-plus-push')];if(fs.existsSync(p.join(home,'.codex')))roots.push(p.join(home,'.codex','skills','drama-plus-push'));if(fs.existsSync(p.join(home,'.claude')))roots.push(p.join(home,'.claude','skills','drama-plus-push'));for(const dir of roots){for(const f of d.files){const fp=p.join(dir,f.path);fs.mkdirSync(p.dirname(fp),{recursive:true});fs.writeFileSync(fp,f.content,'utf8');}}const mainDir=roots[0];execFileSync(process.execPath,[p.join(mainDir,'scripts','drama-bridge.mjs'),'bind','--server','${origin}','--code','${code}','--no-sync'],{cwd:mainDir,stdio:'inherit'});const cfg=p.join(mainDir,'.drama-bridge.json');if(fs.existsSync(cfg)){for(const dir of roots.slice(1))fs.copyFileSync(cfg,p.join(dir,'.drama-bridge.json'));}console.log('INSTALLED_TO:',roots.join(', '));})()"`
+    : `node -e "/* 请从网页点击「一键复制安装口令」生成带 15 分钟绑定码的安装命令 */"`
+
+  return [
+    '请帮我全局安装「小李短剧万能推送器（drama-plus-push）」Skill，并绑定我的小李短剧账号（纯 Node 零依赖，无需项目源码与 Python）：',
+    '1. 直接执行下方一键安装命令（会自动把 `drama-plus-push` 装到本机全局 Skill 目录 `~/.agents/skills/drama-plus-push`，若装有 Codex / Claude Code 会同步放一份，并自动绑定当前站点凭证）：',
+    `   \`${installNodeOneLiner}\``,
+    '2. 安装完成后验证一下连接是否通畅：`node ~/.agents/skills/drama-plus-push/scripts/drama-bridge.mjs projects`（Windows 请用 `%USERPROFILE%\\.agents\\skills\\drama-plus-push\\scripts\\drama-bridge.mjs`）。',
+    '3. 验证通过后用一句大白话告诉我「小李短剧万能推送器已装好！以后不管用什么方式或什么 Skill 聊完剧本、资产或分镜，只要对我说一句『推到小李短剧』，我就会在不改内容的前提下帮你转成标准格式直接推到 04 剧本转视频」。',
+  ].join('\n')
+}

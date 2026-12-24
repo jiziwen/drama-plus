@@ -2,11 +2,22 @@ import { randomUUID } from 'node:crypto'
 import fs from 'node:fs'
 import os from 'node:os'
 import path from 'node:path'
+import { fileURLToPath } from 'node:url'
 
 export const DEFAULT_ONLINE_URL = 'https://shuiqing.tech'
 export const LOCAL_CONFIG_FILENAME = '.drama-bridge.json'
 const GLOBAL_CRED_PATH = path.join(os.homedir(), '.config', 'drama-plus-bridge', 'credentials.json')
 const LEGACY_CUSTODY_SESSION = path.join(os.homedir(), '.cache', 'drama-plus-custody', 'session.json')
+
+function resolvePackagedSkillConfigPath(): string | null {
+  try {
+    const scriptDir = path.dirname(fileURLToPath(import.meta.url))
+    const candidate = path.resolve(scriptDir, '..', LOCAL_CONFIG_FILENAME)
+    return fs.existsSync(candidate) ? candidate : null
+  } catch {
+    return null
+  }
+}
 
 export interface BridgeRemoteAuth {
   baseUrl: string
@@ -94,7 +105,9 @@ export function resolveStandaloneRemoteAuth(opts?: {
   cwd?: string
 }): BridgeRemoteAuth | null {
   const cwd = opts?.cwd ?? process.cwd()
-  const localCfg = readJsonIfExists<StoredBridgeConfig>(path.join(cwd, LOCAL_CONFIG_FILENAME))
+  const cwdCfg = readJsonIfExists<StoredBridgeConfig>(path.join(cwd, LOCAL_CONFIG_FILENAME))
+  const skillCfgPath = !cwdCfg ? resolvePackagedSkillConfigPath() : null
+  const localCfg = cwdCfg ?? (skillCfgPath ? readJsonIfExists<StoredBridgeConfig>(skillCfgPath) : null)
   const globalCfg = readJsonIfExists<StoredBridgeConfig>(GLOBAL_CRED_PATH)
   const custodyPath = opts?.cookieFile || process.env.DRAMA_COOKIE_FILE || LEGACY_CUSTODY_SESSION
   let legacyCfg: StoredBridgeConfig = {}

@@ -116,7 +116,7 @@ function isAgentBridgeCaller(c: Context): boolean {
   if (c.get('bridgeIdentity')) return true
   if (c.req.header(BRIDGE_TOKEN_HEADER)?.trim()) return true
   const auth = c.req.header('Authorization')?.trim() || ''
-  if (/^Bearer\s+(?:dpb_|dpbc_)/iu.test(auth)) return true
+  if (/^Bearer\s+(?:dbr_|dbc_|dpb_|dpbc_)/iu.test(auth)) return true
   return Boolean(verifyBridgeTokenFromRequest(c))
 }
 
@@ -153,7 +153,7 @@ export function createDramaSkillsRoutes(
   app.use('*', async (c, next) => {
     if (c.get('bridgeIdentity')?.bootstrapOnly) {
       const p = c.req.path
-      if (!p.endsWith('/bridge.mjs') && !p.endsWith('/bridge/exchange')) {
+      if (!p.endsWith('/bridge.mjs') && !p.endsWith('/bridge/exchange') && !p.endsWith('/push-skill/bundle')) {
         return c.json({ code: 401, message: '短期绑定码仅用于自举兑换，请先兑换正式令牌' }, 401)
       }
     }

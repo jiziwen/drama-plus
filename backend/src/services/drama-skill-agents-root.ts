@@ -15,6 +15,8 @@ const SKIP_TEMPLATE_NAMES = new Set([
 
 const ALWAYS_REFRESH_REL_PATHS = new Set([
   'skills/drama-plus-bridge/runtime/drama-bridge.mjs',
+  'skills/drama-plus-push/SKILL.md',
+  'skills/drama-plus-push/references/format-adapter.md',
 ])
 
 const seedPromises = new Map<string, Promise<void>>()

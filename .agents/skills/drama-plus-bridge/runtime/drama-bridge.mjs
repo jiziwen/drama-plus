@@ -948,10 +948,20 @@ import { randomUUID } from "node:crypto";
 import fs5 from "node:fs";
 import os2 from "node:os";
 import path5 from "node:path";
+import { fileURLToPath as fileURLToPath2 } from "node:url";
 var DEFAULT_ONLINE_URL = "https://shuiqing.tech";
 var LOCAL_CONFIG_FILENAME = ".drama-bridge.json";
 var GLOBAL_CRED_PATH = path5.join(os2.homedir(), ".config", "drama-plus-bridge", "credentials.json");
 var LEGACY_CUSTODY_SESSION = path5.join(os2.homedir(), ".cache", "drama-plus-custody", "session.json");
+function resolvePackagedSkillConfigPath() {
+  try {
+    const scriptDir = path5.dirname(fileURLToPath2(import.meta.url));
+    const candidate = path5.resolve(scriptDir, "..", LOCAL_CONFIG_FILENAME);
+    return fs5.existsSync(candidate) ? candidate : null;
+  } catch {
+    return null;
+  }
+}
 function normalizeServerOrigin(raw) {
   return String(raw || "").trim().replace(/\/+$/u, "");
 }
@@ -984,7 +994,9 @@ function findProfileForOrigin(cfg, origin) {
 }
 function resolveStandaloneRemoteAuth(opts) {
   const cwd = opts?.cwd ?? process.cwd();
-  const localCfg = readJsonIfExists(path5.join(cwd, LOCAL_CONFIG_FILENAME));
+  const cwdCfg = readJsonIfExists(path5.join(cwd, LOCAL_CONFIG_FILENAME));
+  const skillCfgPath = !cwdCfg ? resolvePackagedSkillConfigPath() : null;
+  const localCfg = cwdCfg ?? (skillCfgPath ? readJsonIfExists(skillCfgPath) : null);
   const globalCfg = readJsonIfExists(GLOBAL_CRED_PATH);
   const custodyPath = opts?.cookieFile || process.env.DRAMA_COOKIE_FILE || LEGACY_CUSTODY_SESSION;
   let legacyCfg = {};

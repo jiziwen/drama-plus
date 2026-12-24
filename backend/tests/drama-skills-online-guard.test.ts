@@ -5,6 +5,8 @@ import path from 'node:path'
 import test from 'node:test'
 import { Hono } from 'hono'
 import { createDramaSkillsRoutes } from '../src/routes/drama-skills.js'
+import { extractSkillZipBuffer } from '../src/services/drama-skill-archive.js'
+import { DEFAULT_REPO_ROOT } from '../src/services/drama-skill-catalog.js'
 import { ScriptVideoStore } from '../src/services/script-video-store.js'
 import { pushLocalSkillToServer } from '../../.agents/skills/drama-plus-bridge/scripts/lib/standalone-remote-io.js'
 
@@ -101,6 +103,36 @@ test('线上短剧工坊禁止通过 Agent(bridge) 修改 Skill，但允许网�
       }),
       /线上环境（https:\/\/shuiqing\.tech）已禁止通过 Agent 修改或推送 Skill/u,
     )
+
+    // 4. Universal drama-plus-push Skill bundle & downloadable zip (plain + embedded token)
+    const repoApp = new Hono()
+    repoApp.route('/drama-skills', createDramaSkillsRoutes(store, { rootDir: DEFAULT_REPO_ROOT, dataRoot }))
+
+    const bundleRes = await repoApp.request('/drama-skills/push-skill/bundle')
+    assert.equal(bundleRes.status, 200)
+    const bundleData = ((await bundleRes.json()) as { data: { name: string; files: Array<{ path: string; content: string }> } }).data
+    assert.equal(bundleData.name, 'drama-plus-push')
+    const bundlePaths = bundleData.files.map(f => f.path).sort()
+    assert.deepEqual(bundlePaths, ['SKILL.md', 'references/format-adapter.md', 'scripts/drama-bridge.mjs'])
+
+    const zipRes = await repoApp.request('/drama-skills/push-skill/download')
+    assert.equal(zipRes.status, 200)
+    assert.equal(zipRes.headers.get('content-type'), 'application/zip')
+    const entries = await extractSkillZipBuffer(Buffer.from(await zipRes.arrayBuffer()))
+    assert.ok(entries.has('SKILL.md'))
+    assert.ok(entries.has('references/format-adapter.md'))
+    assert.ok(entries.has('scripts/drama-bridge.mjs'))
+    assert.equal(entries.has('.drama-bridge.json'), false, 'generic zip must not embed personal credentials')
+
+    const readyZipRes = await repoApp.request('https://shuiqing.tech/drama-skills/push-skill/download?embedToken=1', {
+      headers: { Host: 'shuiqing.tech', 'X-Forwarded-Proto': 'https' },
+    })
+    assert.equal(readyZipRes.status, 200)
+    const readyEntries = await extractSkillZipBuffer(Buffer.from(await readyZipRes.arrayBuffer()))
+    assert.ok(readyEntries.has('.drama-bridge.json'), 'ready zip embeds .drama-bridge.json')
+    const embeddedCfg = JSON.parse(readyEntries.get('.drama-bridge.json')!.toString('utf8'))
+    assert.equal(embeddedCfg.serverUrl, 'https://shuiqing.tech')
+    assert.match(embeddedCfg.token, /^dbr_/u)
   } finally {
     await store.close()
     await fs.rm(tmpDir, { recursive: true, force: true })

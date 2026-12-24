@@ -284,6 +284,7 @@ export function issueDramaBridgeBindCodeApi() {
 export {
   buildDramaSkillRunPrompt,
   buildDramaSuiteRunPrompt,
+  buildInstallPushSkillPrompt,
   buildQuickConnectWorkspacePrompt,
   type DramaWorkspaceMode,
 } from '~/utils/dramaSkillPrompts'
@@ -296,4 +297,35 @@ export async function copyQuickConnectWorkspacePrompt(): Promise<void> {
   const { buildQuickConnectWorkspacePrompt: buildPrompt } = await import('~/utils/dramaSkillPrompts')
   const text = buildPrompt({ serverOrigin: origin, bindCode: issued?.code })
   await navigator.clipboard.writeText(text)
+}
+
+export async function copyInstallPushSkillPrompt(): Promise<void> {
+  const origin = typeof window !== 'undefined' && window.location?.origin
+    ? window.location.origin
+    : 'https://shuiqing.tech'
+  const issued = await issueDramaBridgeBindCodeApi()
+  const { buildInstallPushSkillPrompt: buildPrompt } = await import('~/utils/dramaSkillPrompts')
+  const text = buildPrompt({ serverOrigin: origin, bindCode: issued.code })
+  await navigator.clipboard.writeText(text)
+}
+
+export async function downloadDramaPushSkillZipApi(embedToken = false): Promise<void> {
+  const qs = embedToken ? '?embedToken=1' : ''
+  const resp = await fetch(`/api/v1/drama-skills/push-skill/download${qs}`, {
+    method: 'GET',
+    headers: { ...activeGroupHeaders() },
+  })
+  if (!resp.ok) {
+    const payload = await resp.json().catch(() => null)
+    throw new Error(apiErrorMessage(payload, resp.status))
+  }
+  const blob = await resp.blob()
+  const url = URL.createObjectURL(blob)
+  const link = document.createElement('a')
+  link.href = url
+  link.download = embedToken ? 'drama-plus-push-ready.zip' : 'drama-plus-push.zip'
+  document.body.appendChild(link)
+  link.click()
+  link.remove()
+  URL.revokeObjectURL(url)
 }

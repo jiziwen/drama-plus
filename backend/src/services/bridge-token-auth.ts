@@ -18,6 +18,7 @@ const TOUCH_INTERVAL_MS = 60 * 1000
 const BOOTSTRAP_ALLOWED_PATHS = new Set([
   '/api/v1/drama-skills/bridge.mjs',
   '/api/v1/drama-skills/bridge/exchange',
+  '/api/v1/drama-skills/push-skill/bundle',
 ])
 
 export interface VerifiedBridgeIdentity {

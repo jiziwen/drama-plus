@@ -76,6 +76,16 @@
             <em v-else-if="projectGeneratingAssetsCount" class="vp-project-assets-status" role="status">生成中 {{ projectGeneratingAssetsCount }}</em>
           </button>
           <button
+            type="button"
+            class="btn btn-sm"
+            aria-haspopup="dialog"
+            title="装一次万能推送 Skill，以后在任意 AI 对话聊完剧本/资产/分镜直接推到这里"
+            @click="pushSkillModalOpen = true"
+          >
+            <Download :size="14" aria-hidden="true" />
+            <span>万能推送 Skill</span>
+          </button>
+          <button
             v-if="selectedProjectId"
             type="button"
             class="btn btn-sm"
@@ -2148,6 +2158,10 @@
         @submitted="onMultiEpisodeBatchUpdated"
         @canceled="onMultiEpisodeBatchUpdated"
       />
+      <DramaPushSkillModal
+        :open="pushSkillModalOpen"
+        @close="pushSkillModalOpen = false"
+      />
     </Teleport>
   </div>
 </template>
@@ -2191,6 +2205,7 @@ import ScriptVideoAssetBasePicker from '~/components/ScriptVideoAssetBasePicker.
 import ScriptVideoAssetTransferModal from '~/components/ScriptVideoAssetTransferModal.vue'
 import ScriptVideoMultiEpisodeBatchModal from '~/components/ScriptVideoMultiEpisodeBatchModal.vue'
 import ScriptVideoPackExportModal from '~/components/ScriptVideoPackExportModal.vue'
+import DramaPushSkillModal from '~/components/DramaPushSkillModal.vue'
 import ScriptVideoAssetReferenceDialog, { type ReferenceImageSubmitPayload } from '~/components/ScriptVideoAssetReferenceDialog.vue'
 import ScriptVideoAssetPrimaryReferenceDialog, { type PrimaryReferenceImageSubmitPayload } from '~/components/ScriptVideoAssetPrimaryReferenceDialog.vue'
 import { runPrimaryAssetReferenceGenerate } from '~/utils/scriptVideoPrimaryReferenceGenerate'
@@ -7449,6 +7464,7 @@ async function recoverFailedVideo(projectId: string, episodeId: string, task: Ta
   }
 }
 const multiEpisodeBatchModal = ref<InstanceType<typeof ScriptVideoMultiEpisodeBatchModal> | null>(null)
+const pushSkillModalOpen = ref(false)
 async function openMultiEpisodeVideoBatch() {
   if (!requireSharedProjectEdit()) return
   if (videoModelLoading.value || videoSelectionPending.value) {

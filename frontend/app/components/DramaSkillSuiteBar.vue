@@ -1,6 +1,17 @@
 <template>
   <header class="card dsb-toolbar">
     <div class="dsb-left">
+      <button
+        type="button"
+        class="btn btn-sm btn-primary dsb-push-skill-btn"
+        title="装一次即可在任意对话把剧本/资产/分镜无损格式转换并推送到 04 剧本转视频"
+        @click="emit('open-push-skill')"
+      >
+        <Download :size="13" /> 安装万能推送 Skill
+      </button>
+
+      <span class="dsb-divider" aria-hidden="true" />
+
       <div class="dsb-field" :class="{ 'is-attention': styleAttention }">
         <span class="dsb-label"><Palette :size="13" /> 画风</span>
         <div class="dsb-style-select">
@@ -122,6 +133,7 @@ import { computed, ref, watch } from 'vue'
 import {
   BookmarkPlus,
   BookText,
+  Download,
   FolderSync,
   Layers,
   MoreHorizontal,
@@ -163,6 +175,7 @@ const emit = defineEmits<{
   'suite-saved': [suite: DramaSkillSuite]
   'suite-deleted': [id: string]
   'open-suite-run': []
+  'open-push-skill': []
   'open-novels': []
   'open-import': []
   'open-bridge': []
@@ -262,6 +275,8 @@ async function confirmRemoveSuite() {
   flex-wrap: wrap; gap: 10px; flex-shrink: 0;
 }
 .dsb-left, .dsb-right { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+.dsb-push-skill-btn { white-space: nowrap; }
+.dsb-divider { width: 1px; height: 20px; background: var(--border); flex-shrink: 0; }
 .dsb-field {
   display: inline-flex; align-items: center; gap: 6px; padding: 2px 4px; border-radius: 9px;
 }

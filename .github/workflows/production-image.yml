@@ -50,6 +50,7 @@ jobs:
         run: |
           node --test scripts/deploy/cos-dependency-layer.test.mjs
           python3 -B scripts/deploy/test_application_layers.py
+          bash scripts/deploy/test_resolve_runtime.sh
           python3 -B -m unittest discover -s scripts/deploy/cos_volume -p test_catalog.py
       - name: Install verified crane binary
         run: |
@@ -67,51 +68,7 @@ jobs:
         run: printf '%s' "$TCR_PASSWORD" | docker login ccr.ccs.tencentyun.com --username "$TCR_USERNAME" --password-stdin
       - name: Resolve compatible runtime layers
         id: runtime
-        run: |
-          tools="$RUNNER_TEMP/fabu-bin"
-          key=$(git ls-tree -r HEAD -- Dockerfile .dockerignore docker backend/package.json backend/package-lock.json | sha256sum | cut -d' ' -f1)
-          echo "key=$key" >> "$GITHUB_OUTPUT"
-          seed="$REGISTRY_IMAGE@sha256:bb17f8e0847720e606916356f11762c69480d8dc05ace5a0482c751d3a52d3ac"
-          # Only this exact transition adds a single verified executable to the previous runtime.
-          before_updream=974cbb1a454983a20d0ce20dee31ffd653448ec65c7c1ca10fc69d774843aa8e
-          with_updream=be6808b53ac8a5b7f9b768b6b3151408301881d27ba92abe19130cd06f1fc683
-          with_cos=35344c6e77f22d3ed04e905d8659ce72d0afc612d8245a87d72271f58c41a292
-          previous=c0038a69dff44b288f0627748a0cf91805cc7801
-          expected="$key"
-          if digest=$("$tools/crane" digest "$REGISTRY_IMAGE:runtime-$key"); then
-            base="$REGISTRY_IMAGE@$digest"
-          elif [[ "$key" == "$with_cos" ]]; then
-            # 上一版已经包含 Updream。仓库故障时保留错误，避免误触发全量推送。
-            digest=$("$tools/crane" digest "$REGISTRY_IMAGE:$previous")
-            base="$REGISTRY_IMAGE@$digest"
-            expected="$with_updream"
-            "$tools/crane" config "$base" | jq -e --arg sha "$previous" --arg source "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY" \
-              '.config.Labels["org.opencontainers.image.revision"] == $sha and .config.Labels["org.opencontainers.image.source"] == $source' >/dev/null
-            echo "cos_parent=$previous" >> "$GITHUB_OUTPUT"
-          elif [[ "$key" == "$with_updream" ]] && digest=$("$tools/crane" digest "$REGISTRY_IMAGE:runtime-$before_updream"); then
-            base="$REGISTRY_IMAGE@$digest"
-            expected="$before_updream"
-            echo "add_updream=true" >> "$GITHUB_OUTPUT"
-          elif [[ "$key" == 0580e99cc1ce9ffe169774e3d31d4dbca88ed46fce9aa196c0266ff15f4a7603 ]] && "$tools/crane" manifest "$seed" >/dev/null; then
-            base="$seed"
-            expected=''
-          else
-            base=''
-          fi
-          if [[ -n "$base" && -n "$expected" ]]; then
-            "$tools/crane" config "$base" | jq -e --arg key "$expected" \
-              '.os == "linux" and .architecture == "amd64" and .config.Labels["io.fabu.runtime-inputs"] == $key' > /dev/null
-          fi
-          printf 'base=%s\n' "$base" >> "$GITHUB_OUTPUT"
-      - name: Read the verified pre-COS dependency lock
-        if: steps.runtime.outputs.cos_parent != ''
-        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
-        with:
-          ref: ${{ steps.runtime.outputs.cos_parent }}
-          persist-credentials: false
-          path: .fabu-previous
-          sparse-checkout: backend/package-lock.json
-          sparse-checkout-cone-mode: false
+        run: bash scripts/deploy/resolve-runtime.sh
       - name: Generate static frontend assets
         if: steps.runtime.outputs.base != ''
         working-directory: frontend
@@ -125,8 +82,6 @@ jobs:
         env:
           RUNTIME_BASE: ${{ steps.runtime.outputs.base }}
           RUNTIME_KEY: ${{ steps.runtime.outputs.key }}
-          COS_PARENT: ${{ steps.runtime.outputs.cos_parent }}
-          ADD_UPDREAM: ${{ steps.runtime.outputs.add_updream }}
         shell: bash
         run: |
           layer=$(mktemp -d "$RUNNER_TEMP/fabu-layer.XXXXXXXX")
@@ -136,18 +91,6 @@ jobs:
           cp -a backend/workspace/. "$layer/app/workspace-template/"
           cp -a .agents/. "$layer/app/agents-template/"
           find "$layer/app/agents-template" \( -name '__pycache__' -o -name '*.pyc' -o -name '.backup.json' -o -name '.DS_Store' -o -name 'node_modules' \) -exec rm -rf {} +
-          if [[ -n "$COS_PARENT" ]]; then
-            node scripts/deploy/cos-dependency-layer.mjs .fabu-previous/backend/package-lock.json "$layer/app/backend"
-            (cd backend && node -e 'require("cos-nodejs-sdk-v5")')
-          fi
-          if [[ "$ADD_UPDREAM" == true ]]; then
-            # Reuse the full build's hash checks and offline CLI tests.
-            docker build --platform linux/amd64 --target updream-build --tag updream-build:checked .
-            install -d "$layer/usr/local/bin"
-            docker run --rm --network none --entrypoint cat updream-build:checked /build/updream > "$layer/usr/local/bin/updream"
-            test -s "$layer/usr/local/bin/updream"
-            chmod 0755 "$layer/usr/local/bin/updream"
-          fi
           python3 scripts/deploy/application_layers.py "$layer" "$layer.layers"
           export LC_ALL=C
           files=("$layer.layers"/*.tar.gz)
@@ -167,9 +110,6 @@ jobs:
           crane config "$REGISTRY_IMAGE:$GITHUB_SHA" | jq -e --arg sha "$GITHUB_SHA" --arg version "HUOBAO_VERSION=fabu-${GITHUB_SHA:0:12}" --arg key "$RUNTIME_KEY" \
             '.os == "linux" and .architecture == "amd64" and .config.Labels["org.opencontainers.image.revision"] == $sha and
              .config.Labels["io.fabu.runtime-inputs"] == $key and (.config.Env | index($version) != null)' > /dev/null
-          if [[ -n "$COS_PARENT" ]]; then
-            crane tag "$REGISTRY_IMAGE:$GITHUB_SHA" "runtime-$RUNTIME_KEY"
-          fi
       - name: Build the production image when runtime inputs change
         if: steps.runtime.outputs.base == ''
         env:

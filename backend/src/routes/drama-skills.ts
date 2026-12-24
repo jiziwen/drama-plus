@@ -5,6 +5,10 @@ import { z } from 'zod'
 import { DATA_ROOT } from '../utils/paths.js'
 import { badRequest, created, notFound, serverError, success } from '../utils/response.js'
 import { createDramaSkillsBridgeRoutes } from './drama-skills-bridge.js'
+import {
+  BRIDGE_TOKEN_HEADER,
+  verifyBridgeTokenFromRequest,
+} from '../services/bridge-token-auth.js'
 import { resolveDramaSkillsRuntimeRoot } from '../services/drama-skill-agents-root.js'
 import { scanDetectedStudioPacks } from '../services/drama-skill-archive.js'
 import {
@@ -82,9 +86,60 @@ function respondSkillError(c: Context, err: unknown) {
   return serverError(c, msg)
 }
 
+const ONLINE_AGENT_SKILL_WRITE_BLOCK_MSG =
+  '线上环境已锁定短剧工坊规则库：仅允许本地开发环境通过 Agent 修改 Skill；线上仅支持网页端选择、查看与手动编辑，禁止通过 Agent 修改规则内容（剧本转视频制作包推送不受影响）。'
+
+function isLocalOriginHost(rawHost?: string | null): boolean {
+  const host = String(rawHost || '').trim().toLowerCase().replace(/^\[|\]$/gu, '').split(':')[0] || ''
+  return (
+    host === 'localhost'
+    || host === '127.0.0.1'
+    || host === '0.0.0.0'
+    || host === '::1'
+    || host.endsWith('.local')
+  )
+}
+
+function isOnlineDramaSkillServer(c: Context): boolean {
+  if (process.env.NODE_ENV === 'production') return true
+  const fwdHost = c.req.header('X-Forwarded-Host')?.split(',')[0]?.trim()
+  const host = fwdHost || c.req.header('Host') || ''
+  if (host && !isLocalOriginHost(host)) return true
+  try {
+    const urlHost = new URL(c.req.url).hostname
+    if (urlHost && !isLocalOriginHost(urlHost)) return true
+  } catch {}
+  return false
+}
+
+function isAgentBridgeCaller(c: Context): boolean {
+  if (c.get('bridgeIdentity')) return true
+  if (c.req.header(BRIDGE_TOKEN_HEADER)?.trim()) return true
+  const auth = c.req.header('Authorization')?.trim() || ''
+  if (/^Bearer\s+(?:dpb_|dpbc_)/iu.test(auth)) return true
+  return Boolean(verifyBridgeTokenFromRequest(c))
+}
+
+function isSkillCatalogWriteRequest(c: Context): boolean {
+  const method = c.req.method.toUpperCase()
+  if (method === 'GET' || method === 'HEAD' || method === 'OPTIONS') return false
+  const p = c.req.path
+  if (
+    p.endsWith('/bridge/exchange')
+    || p.endsWith('/bridge/token-rotate')
+    || p.endsWith('/bridge/bind-code')
+    || p.endsWith('/novels')
+    || /\/novels\/[^/]+$/u.test(p)
+    || p.endsWith('/local-packs/import')
+  ) {
+    return false
+  }
+  return true
+}
+
 export function createDramaSkillsRoutes(
   store: ScriptVideoStore,
-  options?: { rootDir?: string; dataRoot?: string },
+  options?: { rootDir?: string; dataRoot?: string; forceOnlineGuard?: boolean },
 ) {
   const app = new Hono()
   const dataRoot = options?.dataRoot ?? DATA_ROOT
@@ -101,6 +156,10 @@ export function createDramaSkillsRoutes(
       if (!p.endsWith('/bridge.mjs') && !p.endsWith('/bridge/exchange')) {
         return c.json({ code: 401, message: '短期绑定码仅用于自举兑换，请先兑换正式令牌' }, 401)
       }
+    }
+    const isOnline = options?.forceOnlineGuard ?? isOnlineDramaSkillServer(c)
+    if (isOnline && isSkillCatalogWriteRequest(c) && isAgentBridgeCaller(c)) {
+      return c.json({ code: 403, message: ONLINE_AGENT_SKILL_WRITE_BLOCK_MSG }, 403)
     }
     await runtimeRoot.ensureReady()
     return next()

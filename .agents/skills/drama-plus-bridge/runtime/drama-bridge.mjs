@@ -1241,7 +1241,20 @@ var STAGE_TO_DIR = {
   assets: "02-assets",
   storyboard: "03-storyboard"
 };
+function isLocalBridgeServerUrl2(rawUrl) {
+  try {
+    const h = new URL(rawUrl).hostname.toLowerCase().replace(/^\[|\]$/gu, "");
+    return h === "localhost" || h === "127.0.0.1" || h === "0.0.0.0" || h === "::1" || h.endsWith(".local");
+  } catch {
+    return false;
+  }
+}
 async function pushLocalSkillToServer(params) {
+  if (!isLocalBridgeServerUrl2(params.auth.baseUrl)) {
+    throw new Error(
+      `线上环境（${params.auth.baseUrl}）已禁止通过 Agent 修改或推送 Skill！仅允许本地开发环境通过 Agent 修改；线上仅支持在网页端选择、查看与手动点击「编辑」。`
+    );
+  }
   const cwd = params.cwd ?? process.cwd();
   const stageDir = STAGE_TO_DIR[params.stage];
   if (!stageDir) throw new Error(`无效阶段 ${String(params.stage)}（可选：novel / assets / storyboard）`);

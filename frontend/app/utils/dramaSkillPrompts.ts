@@ -106,7 +106,12 @@ function buildTeamBootstrapBlock(opts: {
   if (opts.crossPushOnline) {
     lines.push('- 本次在本机拉取规则与小说，最终制作包通过 `node drama-bridge.mjs push-pack --online ...` 跨环境直推线上 `https://shuiqing.tech`（凭证按域名独立并存、互不覆盖；若本机尚未保存过线上凭证，请提示我在线上站点复制一次绑定码执行 `bind --server "https://shuiqing.tech" --code <线上绑定码> --no-sync`）。')
   }
-  lines.push('- 若对话中我要求修改任何 Skill 规则、配置或 `scripts/*` 执行脚本（无论是加调优要求、改 SKILL.md 参考文档，还是改 `.mjs`/`.js`/`.py` 校验执行文件），改完本地文件后请立即自动执行 `node drama-bridge.mjs push-skill --stage <novel|assets|storyboard> --id <skillId>` 推回网页（除非我明确要求另存为新副本才加 `--as-copy`），并提醒我可在网页「短剧工坊」右侧实时查看「原来是啥 ↔ 现在改成了啥」对比与一键撤回。')
+  const isLocalSite = isLocalStudioOrigin(origin)
+  if (isLocalSite) {
+    lines.push('- 若对话中我要求修改任何 Skill 规则、配置或 `scripts/*` 执行脚本（无论是加调优要求、改 SKILL.md 参考文档，还是改 `.mjs`/`.js`/`.py` 校验执行文件），改完本地文件后请立即自动执行 `node drama-bridge.mjs push-skill --stage <novel|assets|storyboard> --id <skillId>` 推回网页（除非我明确要求另存为新副本才加 `--as-copy`），并提醒我可在网页「短剧工坊」右侧实时查看「原来是啥 ↔ 现在改成了啥」对比与一键撤回。')
+  } else {
+    lines.push('- 【线上短剧工坊规则保护】当前连接的是线上站点，严禁通过 Agent 修改线上短剧工坊的 Skill 规则/脚本或执行 `push-skill`（服务端已拦截）；线上仅允许拉取只读规则、聊剧本，以及通过 `push-pack` 正常推送剧本/资产/分镜到「04 剧本转视频」。如需通过 Agent 改规则请切回本地环境，或由我在网页端手动点击「编辑」。')
+  }
   return lines.join('\n')
 }
 
@@ -258,6 +263,20 @@ export function buildQuickConnectWorkspacePrompt(opts?: {
   const bootstrapCmd = hasRealCode
     ? `node -e "const fs=require('fs');(async()=>{if(!fs.existsSync('drama-bridge.mjs')){const r=await fetch('${bridgeDownloadUrl}');if(!r.ok)throw new Error('HTTP '+r.status);fs.writeFileSync('drama-bridge.mjs',await r.text());}})()" && node drama-bridge.mjs sync --server "${origin}" --code "${code}"`
     : `node drama-bridge.mjs sync`
+
+  const isLocalSite = isLocalStudioOrigin(origin)
+  if (!isLocalSite) {
+    return [
+      '请把当前空文件夹连接为我的「小李短剧 AI 工作台」（纯 Node 零代码模式，无需项目源码与 Python）：',
+      '1. 先在当前目录执行下方命令，自动拉取单文件桥接器 `drama-bridge.mjs` 以及网站上的全部三段创作规则、参考文档、纯 Node 校验/打包脚本与全局画风预设：',
+      `   \`${bootstrapCmd}\``,
+      '2. 若当前目录还没有 `AGENTS.md`，请顺手生成一份简短的本地 `AGENTS.md` 备忘：注明后续在此目录对话先跑 `node drama-bridge.mjs sync` 保持规则最新；【线上规则保护】线上站点已禁止通过 Agent 修改或推送短剧工坊 Skill（严禁执行 `push-skill`），仅用于只读同步规则、聊剧本，以及通过 `push-pack` 正常推送剧本/资产/分镜到「04 剧本转视频」。',
+      '3. 同步完成后，请先不要自动开跑任何剧本，用简短大白话告诉我已连接就绪，并问我今天想做什么：',
+      '   - ① 开一部新短剧（先陪我聊剧本共创，或拉取小说直接转剧本并推到剧本转视频）；',
+      '   - ② 继续推进我账号下已有的短剧项目（可先用 `node drama-bridge.mjs projects` 列出供我选择）；',
+      '   - ③ 帮我解读某套创作规则怎么用（线上短剧工坊规则仅支持网页端查看与手动编辑，不通过 Agent 改写）。',
+    ].join('\n')
+  }
 
   return [
     '请把当前空文件夹连接为我的「小李短剧 AI 工作台」（纯 Node 零代码模式，无需项目源码与 Python）：',

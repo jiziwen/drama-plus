@@ -35,7 +35,8 @@
               <span class="dba-step-num">2</span>
               <div>
                 <strong>一键连接空文件夹（自动拉取网站全部 Skill 与执行脚本）</strong>
-                <p>无需先选画风或小说，点下方按钮复制后粘给空文件夹里的 AI，AI 会自动拉取单文件纯 Node 桥接器与本站全套 Skill，之后直接打字就能改规则或开新剧。</p>
+                <p v-if="isLocalSite">无需先选画风或小说，点下方按钮复制后粘给空文件夹里的 AI，AI 会自动拉取单文件纯 Node 桥接器与本站全套 Skill，之后直接打字就能改规则或开新剧。</p>
+                <p v-else>无需先选画风或小说，点下方按钮复制后粘给空文件夹里的 AI，AI 会自动拉取单文件纯 Node 桥接器与本站全套只读规则，之后可直接聊剧本、提资产、转分镜并推送剧集制作包。</p>
                 <button type="button" class="btn btn-sm btn-primary dba-inline-btn" :disabled="quickConnecting" @click="copyQuickConnect">
                   <Copy :size="13" /> {{ quickConnecting ? '正在签发绑定码并复制…' : '一键复制「连接空文件夹」指令' }}
                 </button>
@@ -44,9 +45,13 @@
 
             <div class="dba-step">
               <span class="dba-step-num">3</span>
-              <div>
+              <div v-if="isLocalSite">
                 <strong>双向实时同步：聊剧本 / 改规则都能直接推回网页</strong>
-                <p>支持「先聊剧本再推送」；同事跟 AI 聊天改了规则时，AI 会先确认“更新团队共用规则还是另存为个人副本”，再一键推回网页。</p>
+                <p>支持「先聊剧本再推送」；本地开发环境支持跟 AI 对话改规则并自动推回网页查看对比。</p>
+              </div>
+              <div v-else>
+                <strong>线上规则保护：仅允许网页手动编辑，禁止通过 Agent 修改规则</strong>
+                <p>支持「先聊剧本再推送」并将剧本/资产/分镜推回线上项目；但线上 Skill 规则仅支持在网页端选择、查看与手动点击「编辑」，不支持通过 Agent 推送改写。</p>
               </div>
             </div>
           </div>
@@ -118,6 +123,7 @@ import {
   rotateDramaBridgePersonalTokenApi,
   type DramaBridgeTokenStatus,
 } from '~/utils/dramaSkills'
+import { isLocalStudioOrigin } from '~/utils/dramaSkillPrompts'
 
 const props = defineProps<{ open: boolean }>()
 const emit = defineEmits<{ close: [] }>()
@@ -132,6 +138,7 @@ const newlyIssuedToken = ref('')
 const serverOrigin = computed(() =>
   typeof window !== 'undefined' && window.location?.origin ? window.location.origin : 'https://shuiqing.tech',
 )
+const isLocalSite = computed(() => isLocalStudioOrigin(serverOrigin.value))
 
 const manualBindCommand = computed(() =>
   newlyIssuedToken.value

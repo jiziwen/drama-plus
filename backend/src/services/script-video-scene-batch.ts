@@ -31,6 +31,7 @@ export interface SceneBatchCoordinatorDeps {
     continuation?: any
     lightingRanges?: any[]
     referenceNames?: any
+    jimengDraft?: { projectId: string; nodeId: string; canvasUrl: string }
   }>
   refreshEpisodeVideos: (projectId: string, episodeId: string) => Promise<unknown>
   selectTailTimestamp?: typeof selectNonBlackPanoramicTailTimestamp
@@ -172,6 +173,8 @@ export function createSceneBatchCoordinator(deps: SceneBatchCoordinatorDeps) {
             card: structuredClone(card),
             assets: structuredClone(record.project.assets),
             episodeAssetIds: deps.deliveryEpisodeAssetIds(record.project, episode),
+            episodeNumber: episode.number,
+            jimengDraftOnly: entry.allowJimeng && (entry.jimengDraftOnly ?? record.project.settings?.jimengDraftOnly === true),
             cast: structuredClone(cast),
             stylePreset: structuredClone(stylePreset),
             continuationSource,
@@ -196,6 +199,7 @@ export function createSceneBatchCoordinator(deps: SceneBatchCoordinatorDeps) {
       const submitted = await deps.startScriptVideoGeneration({
         projectId: entry.projectId,
         episodeId: entry.episodeId,
+        episodeNumber: prepared.episodeNumber ?? entry.episodeNumber,
         card: prepared.card,
         assets: prepared.assets,
         episodeAssetIds: prepared.episodeAssetIds,
@@ -209,6 +213,7 @@ export function createSceneBatchCoordinator(deps: SceneBatchCoordinatorDeps) {
         promptMode: entry.promptMode,
         allowMissingReferences: entry.allowMissingReferences,
         allowJimeng: entry.allowJimeng,
+        ...(prepared.jimengDraftOnly && { jimengDraftOnly: true }),
         allowLibTV: entry.allowLibTV,
         allowUpdream: entry.allowUpdream,
         videoCliAccountId: entry.videoCliAccountId,
@@ -235,6 +240,11 @@ export function createSceneBatchCoordinator(deps: SceneBatchCoordinatorDeps) {
           ?.tasks?.find((t: any) => t.id === entry.jobId)
         if (task) {
           task.taskId = submitted.taskId
+          if (submitted.jimengDraft) {
+            task.jimengDraftOnly = true
+            task.jimengCanvasUrl = submitted.jimengDraft.canvasUrl
+            task.jimengNodeId = submitted.jimengDraft.nodeId
+          }
           if (submitted.continuation) task.continuation = submitted.continuation
           if (submitted.lightingRanges?.length) {
             task.lightingRanges = submitted.lightingRanges.map((range: any) => {

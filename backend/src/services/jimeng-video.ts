@@ -152,8 +152,14 @@ async function prepareScopedJimengVideo(params: GenerateVideoParams, config: AIC
         const createDraftWith = (uploaded: readonly { kind: Reference['kind']; resourceId: string }[]) => {
           signal?.throwIfAborted()
           const references = uploaded.map(({ kind, resourceId }) => ({ kind, resourceId }))
-          return createJimengVideoDraft({ ...input, projectId, prompt: bindJimengPrompt(input.prompt, references), references }, accountId,
-            () => { signal?.throwIfAborted(); markUsed() })
+          return createJimengVideoDraft({
+            ...input,
+            projectId,
+            prompt: bindJimengPrompt(input.prompt, references),
+            references,
+            ...(params.jimengDraftOnly && { draftOnly: true }),
+            ...(params.jimengDraftTitle && { title: params.jimengDraftTitle }),
+          }, accountId, () => { signal?.throwIfAborted(); markUsed() })
         }
         const uploaded = await uploadAll(false)
         try {

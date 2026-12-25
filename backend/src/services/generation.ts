@@ -35,10 +35,10 @@ import { mkdir } from 'node:fs/promises'
 import path from 'node:path'
 import sharp from 'sharp'
 import { STORAGE_ROOT } from '../utils/paths.js'
-import { downloadJimengVideo, inspectJimengVideo, JimengCliError, runJimengVideo, withJimengAccount, type JimengVideoRunInput } from './jimeng-cli.js'
+import { downloadJimengVideo, inspectJimengDraftNode, inspectJimengVideo, JimengCliError, runJimengVideo, withJimengAccount, type JimengVideoRunInput } from './jimeng-cli.js'
 import { deliverJimengVideoToStorage } from './jimeng-video-delivery.js'
 import { emitVideoTaskSettled } from './video-task-events.js'
-import { JIMENG_VIDEO_WAIT_MS, waitForJimengVideo } from './jimeng-operation-poll.js'
+import { JIMENG_DRAFT_WAIT_MS, JIMENG_VIDEO_WAIT_MS, waitForJimengVideo } from './jimeng-operation-poll.js'
 import { prepareJimengVideo, validateJimengVideo } from './jimeng-video.js'
 import { createLibTVVideoNode, inspectLibTVVideoStatus, LIBTV_GENERATION_TIMEOUT_MS, LIBTV_MAX_CONCURRENCY, LIBTV_QUEUE_TIMEOUT_MS, LibTVCliError, libtvProjectId, runLibTVVideo, validateLibTVVideo, withLibTVAccount, withLibTVCanvas, withLibTVGenerationCanvas, withLibTVRunSlot, type LibTVNode } from './libtv-cli.js'
 import { assertVideoCliNotDisconnecting, holdVideoCliSubmission, preparingVideoCount, taskAccount } from './video-cli-tasks.js'
@@ -128,6 +128,8 @@ export interface GenerateVideoParams {
   configId?: number
   forceNew?: boolean
   allowJimeng?: boolean
+  jimengDraftOnly?: boolean
+  jimengDraftTitle?: string
   allowLibTV?: boolean
   allowUpdream?: boolean
   /** 提交时固定的本地账号，切换默认账号不改变已有任务。 */
@@ -516,6 +518,11 @@ async function processTask(id: number, config: AIConfig) {
       const stored = db.update(schema.sysTask).set({ taskId: input.submitId, updatedAt: now() })
         .where(and(eq(schema.sysTask.id, id), eq(schema.sysTask.status, 'processing'))).run()
       if (!stored.changes) return
+      if (input.draftOnly) {
+        if (!await markPolling(id, input.submitId, 'awaiting_web_run')) return
+        await pollJimengTask(record, input)
+        return
+      }
       try {
         await runJimengVideo(input, () => beginSubmission(), !!params.scriptVideoVoice?.batchMissingOnly)
       } catch (error) {
@@ -758,11 +765,11 @@ async function processTask(id: number, config: AIConfig) {
   }
 }
 
-async function markPolling(id: number, taskId: string | undefined) {
+async function markPolling(id: number, taskId: string | undefined, stage = 'polling') {
   const updated = db.update(schema.sysTask)
-    .set({ taskId, stage: 'polling', status: 'processing', updatedAt: now() })
+    .set({ taskId, stage, status: 'processing', updatedAt: now() })
     .where(and(eq(schema.sysTask.id, id), ne(schema.sysTask.status, 'canceled'), ne(schema.sysTask.status, 'completed'))).run().changes > 0
-  if (updated) logTaskProgress('SysTask', 'poll-start', { id, taskId })
+  if (updated) logTaskProgress('SysTask', 'poll-start', { id, taskId, stage })
   return updated
 }
 
@@ -805,7 +812,7 @@ export async function cancelVoiceGenerationTask(id: number) {
 export function cancelUnsubmittedVideoTask(id: number) {
   const canceled = db.update(schema.sysTask).set({ status: 'canceled', stage: 'canceled', updatedAt: now() })
     .where(and(eq(schema.sysTask.id, id), eq(schema.sysTask.type, 'video'),
-      eq(schema.sysTask.status, 'processing'), eq(schema.sysTask.stage, 'preparing'))).run().changes > 0
+      eq(schema.sysTask.status, 'processing'), inArray(schema.sysTask.stage, ['preparing', 'awaiting_web_run']))).run().changes > 0
   if (canceled) {
     emitVideoTaskSettled(id)
     scheduleRetiredUploadCleanup()
@@ -848,7 +855,7 @@ async function pollTaskResponse(record: SysTaskRecord, config: AIConfig, taskId:
   if (config.provider === 'jimeng') {
     const input = parseTaskParams(record.params).jimeng as JimengVideoRunInput | undefined
     if (!input || input.submitId !== taskId) throw new Error('未找到原即梦提交信息')
-    return pollJimengTask(record, input)
+    return pollJimengTask(record, input, recover)
   }
   if (config.provider === 'libtv') {
     const node = parseTaskParams(record.params).libtv as LibTVNode | undefined
@@ -994,13 +1001,24 @@ async function recoverLibTVNode(record: SysTaskRecord, node: LibTVNode, submissi
   await failTask(record.id, [submissionFailure, result.message, pending].filter(Boolean).join('；'), 'submission_unknown')
 }
 
-async function pollJimengTask(record: SysTaskRecord, input: JimengVideoRunInput) {
+async function pollJimengTask(record: SysTaskRecord, input: JimengVideoRunInput, recover = false) {
   const createdAt = Date.parse(record.createdAt)
   const elapsed = Number.isFinite(createdAt) ? Math.max(0, Date.now() - createdAt) : 0
+  const draftOnly = input.draftOnly === true
+  const waitMs = draftOnly
+    ? (recover ? JIMENG_DRAFT_WAIT_MS : Math.max(0, JIMENG_DRAFT_WAIT_MS - elapsed))
+    : Math.max(0, JIMENG_VIDEO_WAIT_MS - elapsed)
   const operation = await waitForJimengVideo(
-    signal => inspectJimengVideo(input.projectId, input.submitId, input.profileId, { nodeId: input.nodeId, signal }),
+    signal => draftOnly
+      ? inspectJimengDraftNode(input.projectId, input.nodeId, input.profileId, { signal })
+      : inspectJimengVideo(input.projectId, input.submitId, input.profileId, { nodeId: input.nodeId, signal }),
     () => db.select({ status: schema.sysTask.status }).from(schema.sysTask).where(eq(schema.sysTask.id, record.id)).get()?.status === 'processing',
-    { waitMs: Math.max(0, JIMENG_VIDEO_WAIT_MS - elapsed) },
+    {
+      waitMs,
+      ...(draftOnly && {
+        timeoutMessage: '等待即梦网页端生成超时，在即梦画布生成完成后可点击「查询原任务」继续同步成片。',
+      }),
+    },
   )
   if (operation.state === 'stopped') return
   if (operation.state !== 'completed') {
@@ -1412,11 +1430,12 @@ async function recoverStoredVideoTask(record: SysTaskRecord): Promise<void> {
     }
     const config = record.taskId && !record.resultUrl ? await recoveryConfig(record) : null
     const originalParams = parseTaskParams(record.params)
+    const isJimengDraftOnly = record.provider === 'jimeng' && originalParams.jimeng?.draftOnly === true
     assertVideoCliNotDisconnecting(record.provider, originalParams.videoCliAccountId ?? originalParams[record.provider || '']?.profileId ?? 'default')
     const claim = (database: Pick<typeof db, 'select' | 'update'>) => {
       if (voice) assertCurrentVoiceTask(database, voice, id)
       return database.update(schema.sysTask).set({ status: 'processing', errorMsg: null, errorCode: null,
-        stage: record.resultUrl ? 'downloading' : record.stage === 'transferring' || record.errorCode === 'delivery_failed' ? 'transferring' : 'polling', updatedAt: now() })
+        stage: record.resultUrl ? 'downloading' : record.stage === 'transferring' || record.errorCode === 'delivery_failed' ? 'transferring' : isJimengDraftOnly ? 'awaiting_web_run' : 'polling', updatedAt: now() })
         .where(and(eq(schema.sysTask.id, id), ne(schema.sysTask.status, 'canceled'), ne(schema.sysTask.status, 'completed'),
           voice ? eq(schema.sysTask.updatedAt, record.updatedAt) : undefined,
           voice && record.status ? eq(schema.sysTask.status, record.status) : undefined)).run()
@@ -1453,7 +1472,7 @@ async function recoverStoredVideoTask(record: SysTaskRecord): Promise<void> {
         const resp = await fetch(`${req.url}/recover`, { method: 'POST', headers: req.headers, signal: AbortSignal.timeout(30_000) })
         if (!resp.ok) throw new Error(`Video delivery recovery HTTP ${resp.status}`)
       }
-      if (!await markPolling(id, record.taskId!)) return
+      if (!await markPolling(id, record.taskId!, isJimengDraftOnly ? 'awaiting_web_run' : 'polling')) return
       await pollTask(record, originalConfig, record.taskId!, true)
     })().catch(error => failTask(id, safeTaskError(error), 'recovery_failed')).finally(() => activeTasks.delete(id))
   } catch (error) {

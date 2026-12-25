@@ -367,6 +367,7 @@ function storyboardDigestSettings(settings: Record<string, any> | undefined) {
     defaultVideoResolution: _defaultVideoResolution,
     defaultVideoAspectRatio: _defaultVideoAspectRatio,
     videoPromptMode: _videoPromptMode,
+    jimengDraftOnly: _jimengDraftOnly,
     customStylePresets: _customStylePresets,
     combatEnabled: _combatEnabled,
     combatMode: _combatMode,
@@ -2629,7 +2630,7 @@ export function createScriptVideoRoutes(
         const rejected = await Promise.all(snapshot.jobs.filter(job =>
           job.episodeId === episodeId && job.cardId === cardId && job.status === 'failed' && job.code === 'SUBMISSION_UNKNOWN' && job.taskId,
         ).map(async job => ({ job, state: await dependencies.getScriptVideoGeneration(job.taskId!).catch(() => null) })))
-        const prepared = await store.mutateEpisode<Pick<ScriptVideoGenerationInput, 'card' | 'assets' | 'episodeAssetIds' | 'cast' | 'stylePreset' | 'continuationSource' | 'resolution' | 'promptMode'> & {
+        const prepared = await store.mutateEpisode<Pick<ScriptVideoGenerationInput, 'card' | 'assets' | 'episodeAssetIds' | 'episodeNumber' | 'cast' | 'stylePreset' | 'continuationSource' | 'resolution' | 'promptMode' | 'jimengDraftOnly'> & {
           job: ScriptVideoJob
           lightingPlan: ReturnType<typeof planScriptVideoLighting>[string]
         }>(id, episodeId, (record) => {
@@ -2709,9 +2710,12 @@ export function createScriptVideoRoutes(
               uncertain.code,
             )
           const lightingPlan = planScriptVideoLighting(record.project, episodeId)[cardId] || []
+          const jimengDraftOnly = config?.provider === 'jimeng' && record.project.settings?.jimengDraftOnly === true
           const generation = {
             card: structuredClone(card), assets: structuredClone(record.project.assets),
             episodeAssetIds: deliveryEpisodeAssetIds(record.project, episode),
+            episodeNumber: episode.number,
+            ...(jimengDraftOnly && { jimengDraftOnly: true }),
             cast: structuredClone(cast),
             stylePreset: structuredClone(stylePreset), continuationSource: source, lightingPlan,
             resolution: body.resolution ?? episodeVideoResolution(record.project, episode, {
@@ -2769,6 +2773,7 @@ export function createScriptVideoRoutes(
             modelLabel: body.model,
             configId: body.configId,
             duration: videoJob.videoDuration,
+            ...(jimengDraftOnly && { jimengDraftOnly: true }),
             createdAt: time,
           })
           return {
@@ -2783,6 +2788,7 @@ export function createScriptVideoRoutes(
         const generationInput = {
           projectId: id,
           episodeId,
+          episodeNumber: prepared.episodeNumber,
           card: prepared.card,
           assets: prepared.assets,
           episodeAssetIds: prepared.episodeAssetIds,
@@ -2796,6 +2802,7 @@ export function createScriptVideoRoutes(
           promptMode: prepared.promptMode,
           allowMissingReferences,
           allowJimeng: config?.provider === 'jimeng',
+          ...(prepared.jimengDraftOnly && { jimengDraftOnly: true }),
           allowLibTV: hasLoopbackAccess(c) || hasPrivateGatewayAccess(c),
           allowUpdream: config?.provider === 'updream',
           videoCliAccountId,
@@ -2822,6 +2829,11 @@ export function createScriptVideoRoutes(
             ?.tasks?.find((item: any) => item.id === job!.id)
           if (task) {
             task.taskId = submitted.taskId
+            if (submitted.jimengDraft) {
+              task.jimengDraftOnly = true
+              task.jimengCanvasUrl = submitted.jimengDraft.canvasUrl
+              task.jimengNodeId = submitted.jimengDraft.nodeId
+            }
             if (submitted.continuation) task.continuation = submitted.continuation
             if (submitted.lightingRanges?.length) {
               task.lightingRanges = submitted.lightingRanges.map(range => {
@@ -2839,6 +2851,7 @@ export function createScriptVideoRoutes(
           status: submitted.status,
           duration: job.videoDuration,
           continuation: submitted.continuation,
+          ...(submitted.jimengDraft && { jimengDraft: submitted.jimengDraft }),
         })
       } catch (error) {
         if (job) {

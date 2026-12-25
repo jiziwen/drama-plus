@@ -43,6 +43,9 @@ test('resolveBatchVideoButtonLabel reflects remaining ungenerated count, active-
   assert.equal(resolveBatchVideoButtonLabel({ totalCards: 5, pendingCount: 3, completedCount: 0, activeCount: 2 }), '批量生成未出片（3 段）')
   assert.equal(resolveBatchVideoButtonLabel({ totalCards: 5, pendingCount: 0, completedCount: 2, activeCount: 3 }), '本集片段生成中…')
   assert.equal(resolveBatchVideoButtonLabel({ totalCards: 5, pendingCount: 0, completedCount: 5 }), '本集全部已出片')
+  assert.equal(resolveBatchVideoButtonLabel({ totalCards: 5, pendingCount: 5, completedCount: 0, jimengDraftOnly: true }), '批量推送草稿')
+  assert.equal(resolveBatchVideoButtonLabel({ totalCards: 5, pendingCount: 3, completedCount: 2, jimengDraftOnly: true }), '批量推草稿（3 段）')
+  assert.equal(resolveBatchVideoButtonLabel({ totalCards: 5, pendingCount: 0, completedCount: 2, activeCount: 3, jimengDraftOnly: true }), '本集草稿等待网页生成…')
 })
 
 test('resolveSegmentVideoDisplayStatus prioritizes queued over generating and preserves optimistic queued status', () => {
@@ -121,5 +124,7 @@ test('script-to-video.vue and ScriptVideoPreviewEditor.vue wire skipCompleted ba
   assert.match(pageSrc, /run\.cardStatuses\.set\(item\.cardId, 'queued'\)/u)
   assert.match(pageSrc, /status === 'generating' \|\| status === 'queued'/u)
   assert.match(pageSrc, /\.vp-segment-card\[data-status='queued'\]/u)
-  assert.match(editorSrc, /queued \? '取消排队' : '取消生成'/u)
+  assert.match(editorSrc, /queued \? '取消排队' : jimengDraftWaiting \? '取消等待' : '取消生成'/u)
+  assert.match(pageSrc, /:jimeng-draft-only="projectJimengDraftOnly"/u)
+  assert.match(editorSrc, /sv-video-draft-banner/u)
 })

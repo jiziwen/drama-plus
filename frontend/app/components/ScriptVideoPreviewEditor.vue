@@ -513,6 +513,21 @@
     </Teleport>
 
     <footer v-if="tab !== 'revise'" class="sv-footer">
+      <div v-if="jimengDraftWaiting && isGenerating" class="sv-video-draft-banner" role="status">
+        <div class="sv-video-draft-copy">
+          <strong>草稿已推送至即梦画布，等待网页端生成</strong>
+          <span>在即梦网页端点击生成后，本页会自动同步成片并回填（约每 10 秒检查一次）。</span>
+        </div>
+        <a
+          v-if="jimengDraftWaiting.canvasUrl"
+          :href="jimengDraftWaiting.canvasUrl"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="sv-button sv-quiet sv-draft-open-link"
+        >
+          打开即梦画布 ↗
+        </a>
+      </div>
       <div v-if="videoFailure && !isGenerating" class="sv-video-failure" role="status">
         <strong>{{ videoFailure.canRecover ? '原任务待查询' : '视频生成失败' }}</strong>
         <span>{{ videoFailure.message }}</span>
@@ -571,7 +586,7 @@
             class="sv-button sv-quiet"
             :disabled="cancelingVideo"
             @click="$emit('cancel-video')"
-          >{{ cancelingVideo ? '正在取消…' : queued ? '取消排队' : '取消生成' }}</button>
+          >{{ cancelingVideo ? '正在取消…' : queued ? '取消排队' : jimengDraftWaiting ? '取消等待' : '取消生成' }}</button>
           <template v-else>
             <button
               v-if="videoFailure?.canRecover"
@@ -590,7 +605,7 @@
               :aria-describedby="actionWarnings.length ? actionWarningId : undefined"
               @click="$emit('generate')"
             >
-              {{ queued ? '排队中…' : isGenerating ? '正在生成视频…' : videoFailure?.canRecover ? '查询原任务' : '生成视频' }}
+              {{ queued ? '排队中…' : isGenerating ? (jimengDraftWaiting ? '等待网页生成…' : jimengDraftOnly ? '正在推送草稿…' : '正在生成视频…') : videoFailure?.canRecover ? '查询原任务' : jimengDraftOnly ? '推送草稿' : '生成视频' }}
               <span>↗</span>
             </button>
           </template>
@@ -839,6 +854,8 @@ const props = withDefaults(
     queued?: boolean
     canCancelVideo?: boolean
     cancelingVideo?: boolean
+    jimengDraftOnly?: boolean
+    jimengDraftWaiting?: { canvasUrl?: string; nodeId?: string }
     recoveringVideoDelivery?: boolean
     videoFailure?: { message: string; canRecover: boolean }
     videoVoiceWarning?: string
@@ -3477,6 +3494,32 @@ p {
 .sv-footer {
   padding: 4px 28px;
   border-top: 1px solid var(--border);
+}
+.sv-video-draft-banner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 12px;
+  margin: 4px 0 8px;
+  padding: 8px 10px;
+  border: 1px solid color-mix(in srgb, var(--accent, #60a5fa) 42%, var(--border));
+  border-radius: var(--vp-corner-radius, 7px);
+  background: color-mix(in srgb, var(--accent, #60a5fa) 10%, transparent);
+  color: var(--text);
+  font-size: 12px;
+  line-height: 1.5;
+}
+.sv-video-draft-copy {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 8px;
+  min-width: 0;
+}
+.sv-video-draft-copy strong { color: var(--accent, #60a5fa); }
+.sv-draft-open-link {
+  flex-shrink: 0;
+  text-decoration: none;
 }
 .sv-video-failure {
   display: flex;

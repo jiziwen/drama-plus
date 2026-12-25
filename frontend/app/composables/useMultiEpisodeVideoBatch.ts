@@ -172,6 +172,7 @@ export function useMultiEpisodeVideoBatch(
         startedCount: number
         queuedCount: number
         skippedIssues: Array<{ episodeNumber: number; cardNumber: number; reason: string }>
+        jimengDraftOnly?: boolean
       }>(`/projects/${encodeURIComponent(props.projectId)}/video-batch`, 'POST', {
         episodeIds: selectedIds.value,
         mode: batchMode.value,
@@ -184,9 +185,14 @@ export function useMultiEpisodeVideoBatch(
       })
       const totalScheduled = res.startedCount + res.queuedCount
       if (totalScheduled > 0) {
-        const queueNote = res.queuedCount > 0 ? `（${res.startedCount} 段新场景立即并发，${res.queuedCount} 段同场景排队等前段尾帧）` : ''
         const skipNote = res.skippedIssues.length > 0 ? `；另有 ${res.skippedIssues.length} 段因缺素材已自动跳过` : ''
-        toast.success(`已提交 ${res.scheduledEpisodeCount} 集共 ${totalScheduled} 段视频任务${queueNote}${skipNote}`)
+        if (res.jimengDraftOnly) {
+          const queueNote = res.queuedCount > 0 ? `（先推 ${res.startedCount} 段新场景草稿，${res.queuedCount} 段同场景等前段回填成片后自动推）` : ''
+          toast.success(`已推送 ${res.scheduledEpisodeCount} 集共 ${totalScheduled} 段即梦草稿${queueNote}，请在即梦网页端点击生成，完成后自动同步回成片${skipNote}`)
+        } else {
+          const queueNote = res.queuedCount > 0 ? `（${res.startedCount} 段新场景立即并发，${res.queuedCount} 段同场景排队等前段尾帧）` : ''
+          toast.success(`已提交 ${res.scheduledEpisodeCount} 集共 ${totalScheduled} 段视频任务${queueNote}${skipNote}`)
+        }
       } else {
         toast.info('所选分集片段均已完成或已在生成中，无需重复提交')
       }

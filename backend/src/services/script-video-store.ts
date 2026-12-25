@@ -136,6 +136,7 @@ export type ScriptVideoProject = {
     defaultVideoResolution?: string
     defaultVideoAspectRatio?: ScriptVideoAspectRatio
     videoPromptMode?: ScriptVideoPromptMode
+    jimengDraftOnly?: boolean
     [key: string]: any
   }
   [key: string]: any
@@ -792,6 +793,9 @@ function* sanitizeProjectSteps(
   }
   if (settings.videoPromptMode !== undefined && !isVideoPromptMode(settings.videoPromptMode)) {
     throw new ScriptVideoStoreError('请选择有效的视频提示词入参模式')
+  }
+  if (settings.jimengDraftOnly !== undefined && typeof settings.jimengDraftOnly !== 'boolean') {
+    throw new ScriptVideoStoreError('即梦仅推草稿设置无效')
   }
   input = syncBuiltinStyleSnapshots({ ...input, settings })
   settings = input.settings

@@ -35,6 +35,8 @@ export interface QueuedSceneBatchEntry {
   promptMode: ScriptVideoPromptMode
   allowMissingReferences: boolean
   allowJimeng: boolean
+  jimengDraftOnly?: boolean
+  episodeNumber?: number
   allowLibTV: boolean
   allowUpdream: boolean
   videoCliAccountId?: string

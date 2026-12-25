@@ -261,11 +261,13 @@ export async function handleSubmitMultiEpisodeVideoBatch(
     const epPlanned = await wiring.store.mutateEpisode<{
       immediate: QueuedSceneBatchEntry[]
       queued: QueuedSceneBatchEntry[]
+      jimengDraftOnly: boolean
     }>(projectId, targetEp.id, (record) => {
       const episode = wiring.episodeOf(record.project, targetEp.id)
+      const jimengDraftOnly = config.provider === 'jimeng' && record.project.settings?.jimengDraftOnly === true
       const cards: any[] = episode.cards || []
       if (!cards.length) {
-        return { result: { immediate: [], queued: [] }, recordChanged: false }
+        return { result: { immediate: [], queued: [], jimengDraftOnly }, recordChanged: false }
       }
       const promptMode = wiring.projectVideoPromptMode(record.project, requestedPromptMode) ?? getVideoPromptMode()
       const eligibleIds: string[] = []
@@ -311,7 +313,7 @@ export async function handleSubmitMultiEpisodeVideoBatch(
       })
 
       if (!eligibleIds.length) {
-        return { result: { immediate: [], queued: [] }, recordChanged: false }
+        return { result: { immediate: [], queued: [], jimengDraftOnly }, recordChanged: false }
       }
 
       const chains = planEpisodeSameSceneChains(record.project, targetEp.id, eligibleIds, record.jobs, nextEpHint)
@@ -357,6 +359,7 @@ export async function handleSubmitMultiEpisodeVideoBatch(
           modelLabel: model,
           configId: body.configId,
           duration: videoJob.videoDuration,
+          ...(jimengDraftOnly && { jimengDraftOnly: true }),
           createdAt: videoJob.createdAt,
         })
 
@@ -364,6 +367,7 @@ export async function handleSubmitMultiEpisodeVideoBatch(
           jobId: videoJob.id,
           projectId,
           episodeId: targetEp.id,
+          episodeNumber: episode.number,
           cardId: card.id,
           waitForCardId: step.waitForCardId,
           ...(step.waitForEpisodeId ? { waitForEpisodeId: step.waitForEpisodeId } : {}),
@@ -382,6 +386,7 @@ export async function handleSubmitMultiEpisodeVideoBatch(
           promptMode,
           allowMissingReferences,
           allowJimeng: config.provider === 'jimeng',
+          ...(jimengDraftOnly && { jimengDraftOnly: true }),
           allowLibTV,
           allowUpdream: config.provider === 'updream',
           videoCliAccountId,
@@ -392,7 +397,7 @@ export async function handleSubmitMultiEpisodeVideoBatch(
       }
 
       return {
-        result: { immediate, queued },
+        result: { immediate, queued, jimengDraftOnly },
         recordChanged: true,
         documentChanged: true,
       }
@@ -425,5 +430,6 @@ export async function handleSubmitMultiEpisodeVideoBatch(
     skippedCompleted,
     skippedRunning,
     skippedIssues,
+    ...(config.provider === 'jimeng' && fullProject.settings?.jimengDraftOnly === true && { jimengDraftOnly: true }),
   })
 }

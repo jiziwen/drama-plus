@@ -7,7 +7,7 @@ import path from 'node:path'
 import { jimengVideoModelSpecs } from './jimeng-video-models.js'
 import { whileVideoCliDisconnecting } from './video-cli-tasks.js'
 import { videoCliFailure } from './video-cli-errors.js'
-import { inspectJimengNodeOutput, inspectJimengOperation, type JimengVideoStatus } from './jimeng-operation-status.js'
+import { inspectJimengDraftNodeOutput, inspectJimengNodeOutput, inspectJimengOperation, type JimengVideoStatus } from './jimeng-operation-status.js'
 import { retryTransientVideoCli } from './video-cli-resilience.js'
 import { getActiveVideoCliAccountId, resolveVideoCliAccountId, updateVideoCliAccountNameFromPlatform, videoCliAccountDirectory } from './video-cli-accounts.js'
 
@@ -48,6 +48,8 @@ export interface JimengVideoDraftInput {
   duration: number
   aspectRatio: string
   resolution: string
+  title?: string
+  draftOnly?: boolean
   references?: readonly { kind: JimengReferenceKind; resourceId: string }[]
 }
 
@@ -62,6 +64,10 @@ export interface JimengVideoRunInput {
   profileId?: string
   /** Ceiling a user confirmed before direct submission was introduced. */
   credits?: number
+  /** Push draft node to Jimeng Canvas only; skip CLI quote/confirm/run and wait for Web UI generation. */
+  draftOnly?: boolean
+  /** Official Jimeng Canvas URL for opening this draft directly in browser. */
+  canvasUrl?: string
 }
 
 export type { JimengVideoStatus } from './jimeng-operation-status.js'
@@ -541,8 +547,11 @@ async function createScopedJimengVideoDraft(input: JimengVideoDraftInput, accoun
   if (models.length !== 1) throw new JimengCliError('当前即梦账号未返回唯一可用的所选 Seedance 模型')
   const frozenNodeId = randomJimengNodeId()
   const frozenUpdateId = randomUUID()
+  const title = input.title?.replace(/[\r\n\t\u0000-\u001f\u007f]+/gu, ' ').trim().slice(0, 120)
   const createArgs = [
-    'node', 'create', 'video', `--project-id=${input.projectId}`, `--node-id=${frozenNodeId}`, `--update-id=${frozenUpdateId}`, `--mode=${input.mode}`, `--model=${models[0].canonicalModel}`,
+    'node', 'create', 'video', `--project-id=${input.projectId}`, `--node-id=${frozenNodeId}`, `--update-id=${frozenUpdateId}`,
+    ...(title ? [`--title=${title}`] : []),
+    `--mode=${input.mode}`, `--model=${models[0].canonicalModel}`,
     `--prompt=${input.prompt}`, `--duration=${input.duration}`, `--ratio=${input.aspectRatio}`,
     `--resolution=${input.resolution.toUpperCase()}`, '--count=1',
     ...(input.references || []).map(ref => `--ref=res:${ref.resourceId}`),
@@ -569,7 +578,12 @@ async function createScopedJimengVideoDraft(input: JimengVideoDraftInput, accoun
     { maxAttempts: 2, shouldRetry: isTransientJimengPreRunError },
   )
   verifyVideoDraft(input, models[0].canonicalModel, node)
-  return { projectId: input.projectId, nodeId, accountId, profileId: getCurrentJimengAccountId(), draftFingerprint: draftFingerprint(node), submitId: randomUUID() }
+  const canvasUrl = `https://jimeng.jianying.com/ai-tool/ai-canvas/${input.projectId}`
+  return {
+    projectId: input.projectId, nodeId, accountId, profileId: getCurrentJimengAccountId(),
+    draftFingerprint: draftFingerprint(node), submitId: randomUUID(),
+    ...(input.draftOnly && { draftOnly: true, canvasUrl }),
+  }
 }
 
 export async function createJimengImageDraft(input: {
@@ -687,6 +701,23 @@ async function inspectScopedJimengVideo(projectId: string, submitId: string, { n
     }
   }
   return status
+}
+
+export function inspectJimengDraftNode(projectId: string, nodeId: string, profileId = 'default',
+  options: { signal?: AbortSignal } = {}): Promise<JimengVideoStatus> {
+  return withJimengAccount(profileId, () => inspectScopedJimengDraftNode(projectId, nodeId, options))
+}
+async function inspectScopedJimengDraftNode(projectId: string, nodeId: string, { signal }: {
+  signal?: AbortSignal
+}): Promise<JimengVideoStatus> {
+  try {
+    const node = await showVideoNode(projectId, nodeId, signal)
+    return inspectJimengDraftNodeOutput(node)
+  } catch (error) {
+    if (!(error instanceof JimengCliError) || ![40012, 20089, 502, 503, 504].includes(error.code ?? 0) &&
+        error.reason !== 'timeout' && error.reason !== 'network_timeout') throw error
+    return { state: 'unknown', message: error.message }
+  }
 }
 
 export function downloadJimengVideo(projectId: string, resourceId: string, destinationPath: string, profileId = 'default'): Promise<void> {

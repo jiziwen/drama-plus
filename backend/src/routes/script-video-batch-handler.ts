@@ -170,9 +170,11 @@ export function registerScriptVideoSceneBatchRoutes(app: Hono, wiring: SceneBatc
         immediateEntries: QueuedSceneBatchEntry[]
         queuedFollowers: QueuedSceneBatchEntry[]
         skippedCompleted: number
+        jimengDraftOnly: boolean
       }>(projectId, episodeId, (record) => {
         const episode = wiring.episodeOf(record.project, episodeId)
         const promptMode = wiring.projectVideoPromptMode(record.project, requestedPromptMode) ?? getVideoPromptMode()
+        const jimengDraftOnly = config?.provider === 'jimeng' && record.project.settings?.jimengDraftOnly === true
         const cast = episode.production?.characters
         const stylePreset = episode.production?.stylePreset || record.project.settings?.stylePreset
         const epAssetIds = wiring.deliveryEpisodeAssetIds(record.project, episode)
@@ -253,7 +255,7 @@ export function registerScriptVideoSceneBatchRoutes(app: Hono, wiring: SceneBatc
 
         if (!eligibleIds.length) {
           return {
-            result: { immediateEntries: [], queuedFollowers: [], skippedCompleted },
+            result: { immediateEntries: [], queuedFollowers: [], skippedCompleted, jimengDraftOnly },
             recordChanged: false,
             documentChanged: false,
           }
@@ -303,6 +305,7 @@ export function registerScriptVideoSceneBatchRoutes(app: Hono, wiring: SceneBatc
             modelLabel: body.model,
             configId: body.configId,
             duration: videoJob.videoDuration,
+            ...(jimengDraftOnly && { jimengDraftOnly: true }),
             createdAt: videoJob.createdAt,
           })
 
@@ -310,6 +313,7 @@ export function registerScriptVideoSceneBatchRoutes(app: Hono, wiring: SceneBatc
             jobId: videoJob.id,
             projectId,
             episodeId,
+            episodeNumber: episode.number,
             cardId: card.id,
             waitForCardId: step.waitForCardId,
             ...(step.waitForEpisodeId ? { waitForEpisodeId: step.waitForEpisodeId } : {}),
@@ -326,6 +330,7 @@ export function registerScriptVideoSceneBatchRoutes(app: Hono, wiring: SceneBatc
             promptMode,
             allowMissingReferences,
             allowJimeng: config?.provider === 'jimeng',
+            ...(jimengDraftOnly && { jimengDraftOnly: true }),
             allowLibTV,
             allowUpdream: config?.provider === 'updream',
             videoCliAccountId,
@@ -336,7 +341,7 @@ export function registerScriptVideoSceneBatchRoutes(app: Hono, wiring: SceneBatc
         }
 
         return {
-          result: { immediateEntries, queuedFollowers, skippedCompleted },
+          result: { immediateEntries, queuedFollowers, skippedCompleted, jimengDraftOnly },
           recordChanged: true,
           documentChanged: true,
         }
@@ -356,6 +361,7 @@ export function registerScriptVideoSceneBatchRoutes(app: Hono, wiring: SceneBatc
         skippedCompleted: planned.skippedCompleted,
         startedCardIds: planned.immediateEntries.map(e => e.cardId),
         queuedCardIds: planned.queuedFollowers.map(e => e.cardId),
+        ...(planned.jimengDraftOnly && { jimengDraftOnly: true }),
       })
     } catch (error) {
       return wiring.respondError(c, error)

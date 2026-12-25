@@ -59,7 +59,8 @@ export type ScriptVideoContinuationSource = {
 export interface ScriptVideoGenerationInput {
   projectId: string
   episodeId: string
-  card: ScriptVideoDeliveryCard & { id: string }
+  episodeNumber?: number
+  card: ScriptVideoDeliveryCard & { id: string; title?: string }
   cast?: { name: string }[]
   assets: Asset[]
   episodeAssetIds?: readonly string[]
@@ -74,6 +75,7 @@ export interface ScriptVideoGenerationInput {
   lightingRanges?: readonly ScriptVideoLightingRange[]
   allowMissingReferences?: boolean
   allowJimeng?: boolean
+  jimengDraftOnly?: boolean
   allowLibTV?: boolean
   allowUpdream?: boolean
   videoCliAccountId?: string
@@ -606,12 +608,20 @@ async function prepareSubmission(input: ScriptVideoGenerationInput) {
   const prompt = updream ? formatUpdreamReferenceTags(delivery.prompt) : delivery.prompt
   if (config.provider === 'minimax' && prompt.length > 7000) throw new Error('MiniMax H3 单次提示词最多 7000 字符，请缩短本段提示词')
   if (config.provider === 'aliyun' && aliyunWanVideoPrompt(prompt).length > 20000) throw new Error('Wan 3.0 单次提示词最多 20000 字符')
+  const jimengDraftOnly = usesJimeng && input.jimengDraftOnly === true
+  const draftTitleParts = [
+    typeof input.episodeNumber === 'number' && Number.isFinite(input.episodeNumber) ? `第${input.episodeNumber}集` : '',
+    typeof input.card.title === 'string' ? input.card.title.trim() : '',
+  ].filter(Boolean)
+  const jimengDraftTitle = jimengDraftOnly && draftTitleParts.length ? draftTitleParts.join(' · ') : undefined
   const params = {
     configId, model: config.model, prompt, duration, aspectRatio, resolution: size,
     referenceMode: firstFrameUrl ? 'first_frame' : 'reference', firstFrameUrl, referenceImageUrls: urls, referenceAudioUrls,
     ...(videoUrls.length && { referenceVideoUrls: videoUrls }),
     ...(sourceUploadUrls.length && { sourceUploadUrls }),
     ...(usesJimeng && { allowJimeng: input.allowJimeng }),
+    ...(jimengDraftOnly && { jimengDraftOnly: true }),
+    ...(jimengDraftTitle && { jimengDraftTitle }),
     ...(libtv && { allowLibTV: input.allowLibTV }),
     ...(config.provider === 'updream' && { allowUpdream: input.allowUpdream }),
     ...((usesJimeng || libtv) && { videoCliAccountId: input.videoCliAccountId }),
@@ -628,6 +638,7 @@ async function prepareSubmission(input: ScriptVideoGenerationInput) {
 export async function startScriptVideoGeneration(input: ScriptVideoGenerationInput, control?: VideoSubmissionControl): Promise<{
   taskId: number; status: 'processing'; continuation?: ScriptVideoContinuation; lightingRanges?: ScriptVideoLightingRange[]
   referenceNames?: ScriptVideoReferenceNames
+  jimengDraft?: { projectId: string; nodeId: string; canvasUrl: string }
 }> {
   let prepared: Awaited<ReturnType<typeof prepareSubmission>>
   try { prepared = await prepareSubmission(input) }
@@ -640,7 +651,25 @@ export async function startScriptVideoGeneration(input: ScriptVideoGenerationInp
       throw new ScriptVideoGenerationValidationError(safeTaskError(error))
     throw error
   }
+  let jimengDraft: { projectId: string; nodeId: string; canvasUrl: string } | undefined
+  if (prepared.params.jimengDraftOnly) {
+    const row = db.select({ params: schema.sysTask.params }).from(schema.sysTask).where(eq(schema.sysTask.id, taskId)).get()
+    try {
+      const parsed = row?.params ? JSON.parse(row.params) : null
+      const draft = parsed?.jimeng
+      if (draft?.draftOnly && typeof draft.projectId === 'string' && typeof draft.nodeId === 'string') {
+        jimengDraft = {
+          projectId: draft.projectId,
+          nodeId: draft.nodeId,
+          canvasUrl: typeof draft.canvasUrl === 'string' && draft.canvasUrl
+            ? draft.canvasUrl
+            : `https://jimeng.jianying.com/ai-tool/ai-canvas/${draft.projectId}`,
+        }
+      }
+    } catch {}
+  }
   return { taskId, status: 'processing' as const, continuation: prepared.continuation,
+    ...(jimengDraft && { jimengDraft }),
     referenceNames: {
       images: prepared.references.images.map(item => item.name),
       audios: prepared.references.audios.map(item => item.name),

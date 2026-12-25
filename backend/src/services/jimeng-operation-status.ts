@@ -83,3 +83,17 @@ export function inspectJimengNodeOutput(node: Data, submitId: string): JimengVid
     return failedVideo({ resources: outputs })
   }
 }
+
+/** Watch a draft-only canvas node created via CLI for any video generated on Jimeng Web UI. */
+export function inspectJimengDraftNodeOutput(node: Data): JimengVideoStatus {
+  const generated = resources(node.resources).filter(item =>
+    state(item.type) === 'video' && (!state(item.source) || state(item.source) === 'generated'))
+  const completed = generated
+    .filter(item => ready.has(state(item.status)) && typeof item.resourceId === 'string' && item.resourceId)
+    .sort((a, b) => (typeof b.createdAt === 'number' ? b.createdAt : 0) - (typeof a.createdAt === 'number' ? a.createdAt : 0))
+  const latest = completed[0]
+  if (latest && typeof latest.resourceId === 'string') {
+    return completedVideo(latest, latest.resourceId)
+  }
+  return { state: 'pending' }
+}

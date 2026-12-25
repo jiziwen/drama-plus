@@ -3,6 +3,7 @@ import { JimengCliError, type JimengVideoStatus } from './jimeng-cli.js'
 import { safeTaskError } from './video-download.js'
 
 export const JIMENG_VIDEO_WAIT_MS = 50 * 60_000
+export const JIMENG_DRAFT_WAIT_MS = 4 * 60 * 60_000
 
 type PollResult = Extract<JimengVideoStatus, { state: 'failed' | 'completed' }>
   | { state: 'stopped' }
@@ -11,7 +12,13 @@ type PollResult = Extract<JimengVideoStatus, { state: 'failed' | 'completed' }>
 export async function waitForJimengVideo(
   inspect: (signal: AbortSignal) => Promise<JimengVideoStatus>,
   isActive: () => boolean,
-  { waitMs = JIMENG_VIDEO_WAIT_MS, intervalMs = 10_000, queryMs = 30_000, maxUnknown = 3 } = {},
+  { waitMs = JIMENG_VIDEO_WAIT_MS, intervalMs = 10_000, queryMs = 30_000, maxUnknown = 3, timeoutMessage }: {
+    waitMs?: number
+    intervalMs?: number
+    queryMs?: number
+    maxUnknown?: number
+    timeoutMessage?: string
+  } = {},
 ): Promise<PollResult> {
   const deadline = performance.now() + waitMs
   let first = true
@@ -21,7 +28,7 @@ export async function waitForJimengVideo(
     state: 'unconfirmed',
     message: detail
       ? `${detail.slice(0, 540).replace(/[。；]+$/u, '')}。结果待确认，可稍后点击「查询原任务」。`
-      : '等待即梦原任务结果超时，可稍后点击「查询原任务」。',
+      : timeoutMessage || '等待即梦原任务结果超时，可稍后点击「查询原任务」。',
   })
   while (isActive()) {
     const remaining = deadline - performance.now()

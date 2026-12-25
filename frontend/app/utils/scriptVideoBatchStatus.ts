@@ -186,20 +186,23 @@ export function resolveBatchVideoButtonLabel(params: {
   pendingCount: number
   completedCount: number
   activeCount?: number
+  jimengDraftOnly?: boolean
 }): string {
   const activeCount = params.activeCount ?? 0
   if (params.totalCards > 0 && params.pendingCount === 0) {
     if (activeCount > 0 && params.completedCount < params.totalCards) {
-      return '本集片段生成中…'
+      return params.jimengDraftOnly ? '本集草稿等待网页生成…' : '本集片段生成中…'
     }
     if (params.completedCount > 0) {
       return '本集全部已出片'
     }
   }
   if (params.pendingCount > 0 && (params.completedCount > 0 || activeCount > 0)) {
-    return `批量生成未出片（${params.pendingCount} 段）`
+    return params.jimengDraftOnly
+      ? `批量推草稿（${params.pendingCount} 段）`
+      : `批量生成未出片（${params.pendingCount} 段）`
   }
-  return '批量生成视频'
+  return params.jimengDraftOnly ? '批量推送草稿' : '批量生成视频'
 }
 
 export function resolveSegmentVideoDisplayStatus(params: {

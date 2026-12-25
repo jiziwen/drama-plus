@@ -465,6 +465,8 @@
             :queued="selectedCardQueued"
             :can-cancel-video="canCancelSelectedVideo"
             :canceling-video="selectedVideoCanceling"
+            :jimeng-draft-only="isJimengDraftOnlyActive"
+            :jimeng-draft-waiting="selectedJimengDraftWaiting"
             @update="updateCard"
             @generate="requestVideoGeneration([selectedCard!.id], { allowMissingReferences: true })"
             @regenerate="requestVideoGeneration([selectedCard!.id], { allowMissingReferences: true, forceRegenerate: true })"
@@ -934,6 +936,7 @@
             :project-resolution-options="projectResolutionOptions"
             :project-aspect-ratio="projectAspectRatio"
             :project-aspect-ratio-options="projectAspectRatioOptions"
+            :jimeng-draft-only="projectJimengDraftOnly"
             :video-prompt-mode="videoPromptMode"
             :asset-extraction-mode="projectAssetExtractionMode"
             :asset-extraction-templates="assetExtractionTemplates"
@@ -955,6 +958,7 @@
             :delete-combat-template="deleteCombatTemplate"
             @update:project-resolution="projectResolution = $event"
             @update:project-aspect-ratio="projectAspectRatio = $event"
+            @update:jimeng-draft-only="projectJimengDraftOnly = $event"
             @update:video-prompt-mode="videoPromptMode = $event"
             @update:asset-extraction-mode="projectAssetExtractionMode = $event"
             @update:storyboard-mode="projectStoryboardMode = $event"
@@ -2422,6 +2426,9 @@ type Task = {
   continuation?: ScriptVideoContinuation
   lightingRanges?: ScriptVideoLightingRange[]
   lightingReviewShots?: number[]
+  jimengDraftOnly?: boolean
+  jimengCanvasUrl?: string
+  jimengNodeId?: string
 }
 type PreviewEpisode = {
   id: string
@@ -2479,6 +2486,7 @@ type PreviewProject = {
   settings?: {
     defaultVideoResolution?: string
     defaultVideoAspectRatio?: string
+    jimengDraftOnly?: boolean
     videoPromptMode?: ScriptVideoPromptMode
     stylePreset?: ScriptVideoStylePreset
     customStylePresets?: Record<string, ScriptVideoStylePreset>
@@ -2725,6 +2733,20 @@ const projectAspectRatio = computed({
     }
   },
 })
+const projectJimengDraftOnly = computed<boolean>({
+  get: () => currentProject.value.settings?.jimengDraftOnly === true,
+  set: (value: boolean) => {
+    if (!canEditSharedProject.value) return
+    const next = Boolean(value)
+    const project = currentProject.value
+    if ((project.settings?.jimengDraftOnly === true) !== next) {
+      project.settings = { ...project.settings, jimengDraftOnly: next }
+    }
+  },
+})
+const isJimengDraftOnlyActive = computed(() =>
+  projectJimengDraftOnly.value && currentEpisode.value.modelProvider === 'jimeng',
+)
 const textOptions = ref<TextModelChoice[]>([])
 let textOptionsVersion = 0
 let textOptionsLoadPromise: Promise<void> | undefined
@@ -4791,6 +4813,7 @@ function sameProjectSnapshotQuick(previous: PreviewProject, remote: PreviewProje
   }
   if (previous.settings?.defaultVideoResolution !== remote.settings?.defaultVideoResolution ||
       previous.settings?.defaultVideoAspectRatio !== remote.settings?.defaultVideoAspectRatio ||
+      Boolean(previous.settings?.jimengDraftOnly) !== Boolean(remote.settings?.jimengDraftOnly) ||
       previous.settings?.videoPromptMode !== remote.settings?.videoPromptMode ||
       previous.settings?.stylePreset?.id !== remote.settings?.stylePreset?.id ||
       previous.settings?.stylePreset?.promptPrefix !== remote.settings?.stylePreset?.promptPrefix) return false
@@ -7153,6 +7176,11 @@ const selectedVideoTask = computed(() => {
   const task = latestTaskByCard.value.get(selectedCardId.value)
   return task?.status === 'processing' ? task : undefined
 })
+const selectedJimengDraftWaiting = computed(() => {
+  const task = selectedVideoTask.value
+  if (!task?.jimengDraftOnly) return undefined
+  return { canvasUrl: task.jimengCanvasUrl, nodeId: task.jimengNodeId }
+})
 const selectedVideoRun = computed(() => videoRunForCard(episodeKey.value, selectedCardId.value))
 const selectedVideoCanceling = computed(() => videoCanceling.value || cancelingVideo.value.has(`${episodeKey.value}/${selectedCardId.value}`))
 const selectedCardQueued = computed(() => selectedCard.value ? segmentDisplayStatus(selectedCard.value) === 'queued' : false)
@@ -7284,6 +7312,7 @@ const batchVideoButtonLabel = computed(() => resolveBatchVideoButtonLabel({
   pendingCount: pendingBatchVideoCards.value.length,
   completedCount: officialVideoCount.value,
   activeCount: pendingBatchVideoInfo.value.activeCount,
+  jimengDraftOnly: isJimengDraftOnlyActive.value,
 }))
 const batchVideoBlocked = computed(() => {
   const blocked = new Set([...batchVideoVoicesByCard.value.keys(), ...batchVideoAssetBindingCheck.value.cardIds])
@@ -7621,6 +7650,7 @@ async function runVideoRequests(request: VideoGenerationRequest, approvedJobs?: 
               skippedCompleted?: number
               startedCardIds?: string[]
               queuedCardIds?: string[]
+              jimengDraftOnly?: boolean
             }>(`/projects/${projectId}/episodes/${episodeId}/video-batch`, 'POST', {
               requestId: run.id,
               configId: current.modelConfigId,
@@ -7635,6 +7665,10 @@ async function runVideoRequests(request: VideoGenerationRequest, approvedJobs?: 
             sharedActivity.value = mergeBatchResponseIntoActivity(sharedActivity.value, scope, batchRes)
             if (batchRes.startedCount === 0 && batchRes.queuedCount === 0 && (batchRes.skippedCompleted ?? 0) > 0) {
               toast.info('所选片段均已生成成片，已自动跳过。')
+            } else if (batchRes.jimengDraftOnly) {
+              const skippedText = (batchRes.skippedCompleted ?? 0) > 0 ? `，已跳过 ${batchRes.skippedCompleted} 段已出片` : ''
+              const queueText = batchRes.queuedCount > 0 ? `；另有 ${batchRes.queuedCount} 段同场景后续将在前段回填成片后自动推草稿` : ''
+              toast.info(`已推送 ${batchRes.startedCount} 段草稿到即梦画布，请在即梦网页端点击生成（完成后将自动同步回成片）${queueText}${skippedText}`)
             } else if (batchRes.queuedCount > 0) {
               const skippedText = (batchRes.skippedCompleted ?? 0) > 0 ? `，已自动跳过 ${batchRes.skippedCompleted} 段已出片` : ''
               toast.info(`已按场景智能排队：${batchRes.startedCount} 个场景首段并发生成中，${batchRes.queuedCount} 个同场景后续片段将在前段出片截尾帧后自动续抽${skippedText}`)
@@ -7874,9 +7908,12 @@ async function generateCard(
         ...(confirmedRetry ? { confirmRetryAfterUnknown: true } : {}),
       }
       run.waitingToSubmit.delete(card.id)
-      return scriptVideoRequest<{ taskId: number }>(path, 'POST', payload)
+      return scriptVideoRequest<{ taskId: number; jimengDraft?: { projectId: string; nodeId: string; canvasUrl: string } }>(path, 'POST', payload)
     })
     if (!result || run.controller.signal.aborted) return
+    if (result.jimengDraft && isSelectedEpisode(projectId, episodeId)) {
+      toast.info('草稿已推送至即梦画布，请在即梦网页端点击生成，完成后本页将自动同步成片。')
+    }
     await refreshVideoEpisodeAfterTaskUpdate(project.id, episodeId)
   } catch (error: any) {
     if (run.controller.signal.aborted || error instanceof ScriptVideoRequestError && error.code === 'CANCELED') return

@@ -105,6 +105,28 @@
 
         <div class="sv-ps-row">
           <div class="sv-ps-row-label">
+            <strong>即梦仅推草稿</strong>
+            <small>{{ jimengDraftOnly ? '已开启：仅推送草稿节点到即梦画布，不经 CLI 扣分；在即梦网页端点击生成后将自动同步回成片。' : '使用即梦官方 CLI 时直接提交生成并扣分；开启后仅推草稿到即梦画布，由网页端手动点生成并自动同步。' }}</small>
+          </div>
+          <div class="sv-ps-pills" role="radiogroup" aria-label="即梦仅推草稿">
+            <button
+              v-for="option in jimengDraftOnlyOptions"
+              :key="String(option.value)"
+              type="button"
+              role="radio"
+              class="sv-ps-pill"
+              :class="{ active: option.value === jimengDraftOnly }"
+              :aria-checked="option.value === jimengDraftOnly"
+              :disabled="!canEditSharedProject"
+              @click="emit('update:jimengDraftOnly', option.value)"
+            >
+              {{ option.label }}
+            </button>
+          </div>
+        </div>
+
+        <div class="sv-ps-row">
+          <div class="sv-ps-row-label">
             <strong>提示词入参模式</strong>
             <small>{{ videoPromptMode === 'inline' ? '在分镜各处插入图片及音频素材引用。' : '在最终提示词开头列出图片和音频的编号及对应素材。分镜正文用素材名称引用，保留原有对白。' }}</small>
           </div>
@@ -503,6 +525,7 @@ const props = defineProps<{
   projectResolutionOptions: ReadonlyArray<{ value: string; label: string }>
   projectAspectRatio: string
   projectAspectRatioOptions: ReadonlyArray<{ value: string; label: string }>
+  jimengDraftOnly: boolean
   videoPromptMode: ScriptVideoPromptMode
   assetExtractionMode: ScriptVideoAssetExtractionMode
   assetExtractionTemplates: readonly ScriptVideoAssetExtractionTemplate[]
@@ -527,6 +550,7 @@ const props = defineProps<{
 const emit = defineEmits<{
   'update:projectResolution': [value: string]
   'update:projectAspectRatio': [value: string]
+  'update:jimengDraftOnly': [value: boolean]
   'update:videoPromptMode': [value: ScriptVideoPromptMode]
   'update:assetExtractionMode': [value: ScriptVideoAssetExtractionMode]
   'update:storyboardMode': [value: ScriptVideoStoryboardMode]
@@ -553,6 +577,11 @@ const assetExtractionSelectId = useId()
 const storyboardSelectId = useId()
 const combatSelectId = useId()
 const activeTab = ref<ProjectSettingsTab>(props.initialTab ?? 'general')
+
+const jimengDraftOnlyOptions: ReadonlyArray<{ value: boolean; label: string }> = [
+  { value: false, label: '直接生成' },
+  { value: true, label: '仅推草稿' },
+]
 
 const videoPromptModeOptions: ReadonlyArray<{ value: ScriptVideoPromptMode; label: string }> = [
   { value: DEFAULT_VIDEO_PROMPT_MODE, label: '素材说明置前' },

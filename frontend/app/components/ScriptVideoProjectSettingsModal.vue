@@ -83,6 +83,28 @@
 
         <div class="sv-ps-row">
           <div class="sv-ps-row-label">
+            <strong>项目默认视频比例</strong>
+            <small>视频生成未单独指定画幅时使用此比例</small>
+          </div>
+          <div class="sv-ps-pills" role="radiogroup" aria-label="项目默认视频比例">
+            <button
+              v-for="option in projectAspectRatioOptions"
+              :key="option.value"
+              type="button"
+              role="radio"
+              class="sv-ps-pill"
+              :class="{ active: option.value === projectAspectRatio }"
+              :aria-checked="option.value === projectAspectRatio"
+              :disabled="!canEditSharedProject"
+              @click="emit('update:projectAspectRatio', option.value)"
+            >
+              {{ option.label }}
+            </button>
+          </div>
+        </div>
+
+        <div class="sv-ps-row">
+          <div class="sv-ps-row-label">
             <strong>提示词入参模式</strong>
             <small>{{ videoPromptMode === 'inline' ? '在分镜各处插入图片及音频素材引用。' : '在最终提示词开头列出图片和音频的编号及对应素材。分镜正文用素材名称引用，保留原有对白。' }}</small>
           </div>
@@ -479,6 +501,8 @@ const props = defineProps<{
   stylePrefix?: string
   projectResolution: string
   projectResolutionOptions: ReadonlyArray<{ value: string; label: string }>
+  projectAspectRatio: string
+  projectAspectRatioOptions: ReadonlyArray<{ value: string; label: string }>
   videoPromptMode: ScriptVideoPromptMode
   assetExtractionMode: ScriptVideoAssetExtractionMode
   assetExtractionTemplates: readonly ScriptVideoAssetExtractionTemplate[]
@@ -502,6 +526,7 @@ const props = defineProps<{
 
 const emit = defineEmits<{
   'update:projectResolution': [value: string]
+  'update:projectAspectRatio': [value: string]
   'update:videoPromptMode': [value: ScriptVideoPromptMode]
   'update:assetExtractionMode': [value: ScriptVideoAssetExtractionMode]
   'update:storyboardMode': [value: ScriptVideoStoryboardMode]

@@ -543,8 +543,18 @@
               <ScriptVideoPreviewModelSelect :key="episodeKey" v-model="videoModel" @change="setVideoModel" @loading="videoModelLoading = $event" />
               <div class="vp-two-fields">
                 <div class="vp-field">
-                  <span>画幅</span>
-                  <BaseSelect v-model="aspectRatio" :options="aspectRatioOptions" :searchable="false" variant="inspector" aria-label="画幅" menu-class="vp-workspace-menu" />
+                  <label for="vp-generation-aspect-ratio">画幅</label>
+                  <BaseSelect
+                    v-model="aspectRatioSelection"
+                    input-id="vp-generation-aspect-ratio"
+                    :options="aspectRatioOptions"
+                    :searchable="false"
+                    variant="inspector"
+                    aria-label="画幅"
+                    menu-class="vp-workspace-menu"
+                    :disabled="videoModelLoading || videoSelectionPending || !!selectedVideoRun"
+                  />
+                  <p v-if="aspectRatioHint" class="vp-field-hint">{{ aspectRatioHint }}</p>
                 </div>
                 <div class="vp-field">
                   <label for="vp-generation-resolution">分辨率</label>
@@ -696,6 +706,11 @@
                 <LoaderCircle v-if="uploadingCardVideoId === card.id" :size="12" class="animate-spin" aria-hidden="true" />
                 <Upload v-else :size="12" aria-hidden="true" />
               </button>
+              <ScriptVideoSegmentInsertButton
+                :number="number"
+                :disabled="!canEditSharedProject"
+                @insert="insertCard({ mode: $event, cardId: card.id })"
+              />
               <button
                 type="button"
                 class="vp-segment-delete"
@@ -909,6 +924,8 @@
             :style-prefix="currentProject.settings?.stylePreset?.prefix"
             :project-resolution="projectResolution"
             :project-resolution-options="projectResolutionOptions"
+            :project-aspect-ratio="projectAspectRatio"
+            :project-aspect-ratio-options="projectAspectRatioOptions"
             :video-prompt-mode="videoPromptMode"
             :asset-extraction-mode="projectAssetExtractionMode"
             :asset-extraction-templates="assetExtractionTemplates"
@@ -929,6 +946,7 @@
             :update-combat-template="updateCombatTemplate"
             :delete-combat-template="deleteCombatTemplate"
             @update:project-resolution="projectResolution = $event"
+            @update:project-aspect-ratio="projectAspectRatio = $event"
             @update:video-prompt-mode="videoPromptMode = $event"
             @update:asset-extraction-mode="projectAssetExtractionMode = $event"
             @update:storyboard-mode="projectStoryboardMode = $event"
@@ -2149,7 +2167,7 @@
         :model-config-id="currentEpisode.modelConfigId"
         :model-name="currentEpisode.modelName"
         :model-label="currentEpisode.modelLabel || currentEpisode.modelName"
-        :aspect-ratio="aspectRatio"
+        :aspect-ratio="effectiveAspectRatio"
         :resolution="videoResolution"
         :prompt-mode="videoPromptMode"
         :request="scriptVideoRequest"
@@ -2199,6 +2217,7 @@ import ScriptVideoAssetBasePicker from '~/components/ScriptVideoAssetBasePicker.
 import ScriptVideoAssetTransferModal from '~/components/ScriptVideoAssetTransferModal.vue'
 import ScriptVideoMultiEpisodeBatchModal from '~/components/ScriptVideoMultiEpisodeBatchModal.vue'
 import ScriptVideoPackExportModal from '~/components/ScriptVideoPackExportModal.vue'
+import ScriptVideoSegmentInsertButton from '~/components/ScriptVideoSegmentInsertButton.vue'
 import { uploadScriptVideoCardFile } from '~/utils/scriptVideoCardUpload'
 import ScriptVideoAssetReferenceDialog, { type ReferenceImageSubmitPayload } from '~/components/ScriptVideoAssetReferenceDialog.vue'
 import ScriptVideoAssetPrimaryReferenceDialog, { type PrimaryReferenceImageSubmitPayload } from '~/components/ScriptVideoAssetPrimaryReferenceDialog.vue'
@@ -2299,6 +2318,11 @@ import {
   orderManagedAssetMergeCandidates,
 } from '~/utils/scriptVideoManagedAssetMerge'
 import {
+  buildInsertedSegmentCard,
+  insertSegmentCardAt,
+  type SegmentInsertPosition,
+} from '~/utils/scriptVideoCardInsert'
+import {
   validatePreviewCards,
   type PreviewValidation,
 } from '~/utils/scriptVideoPreviewValidation'
@@ -2331,6 +2355,13 @@ import {
 import { syncRenamedAssetInProjectPrompts } from '../../../../backend/src/services/script-video-asset-lookup'
 import { applyScriptVideoChanges, diffScriptVideoChanges } from '../../../../backend/src/services/script-video-sync'
 import { normalizeScriptVideoResolution, resolveScriptVideoResolution, SCRIPT_VIDEO_DEFAULT_RESOLUTIONS, scriptVideoModelResolutions } from '../../../../backend/src/services/script-video-resolution'
+import {
+  normalizeScriptVideoAspectRatio,
+  normalizeScriptVideoEpisodeAspectRatio,
+  resolveScriptVideoAspectRatio,
+  SCRIPT_VIDEO_DEFAULT_ASPECT_RATIOS,
+  scriptVideoModelAspectRatios,
+} from '../../../../backend/src/services/script-video-aspect-ratio'
 import { openScriptVideoTextDrafts, readScriptVideoDrafts, writeScriptVideoDraft, type ScriptVideoDraft } from '~/utils/scriptVideoDrafts'
 import { readSiteAccount } from '~/utils/siteSession'
 import { useActiveGroup } from '~/composables/useActiveGroup'
@@ -2417,6 +2448,7 @@ type PreviewEpisode = {
   modelMaxAudioReferences?: number | null
   modelMaxAudioDuration?: number
   aspectRatio: string
+  aspectRatioOverride?: string
   resolution: string
   videoDurations?: Record<string, number>
   videoResolutions?: Record<string, string>
@@ -2426,6 +2458,7 @@ type PreviewProject = {
   revision: number
   settings?: {
     defaultVideoResolution?: string
+    defaultVideoAspectRatio?: string
     videoPromptMode?: ScriptVideoPromptMode
     stylePreset?: ScriptVideoStylePreset
     customStylePresets?: Record<string, ScriptVideoStylePreset>
@@ -2654,6 +2687,22 @@ const episodeProgressSelection = computed({
     if (!episodeOpen.value) return
     if (value === 'auto') currentEpisode.value.progressOverride = null
     else if (isScriptVideoEpisodeProgress(value)) currentEpisode.value.progressOverride = value
+  },
+})
+const projectAspectRatioOptions = [
+  { value: '', label: '模型默认' },
+  ...SCRIPT_VIDEO_DEFAULT_ASPECT_RATIOS.map(value => ({ value, label: value })),
+]
+const projectAspectRatio = computed({
+  get: () => normalizeScriptVideoAspectRatio(currentProject.value.settings?.defaultVideoAspectRatio) ?? '',
+  set: (value: string) => {
+    if (!canEditSharedProject.value) return
+    const defaultVideoAspectRatio = normalizeScriptVideoAspectRatio(value)
+    if (value && !defaultVideoAspectRatio) return
+    const project = currentProject.value
+    if (project.settings?.defaultVideoAspectRatio !== defaultVideoAspectRatio) {
+      project.settings = { ...project.settings, defaultVideoAspectRatio }
+    }
   },
 })
 const textOptions = ref<TextModelChoice[]>([])
@@ -4389,19 +4438,63 @@ function effectiveVideoResolution(episode: PreviewEpisode, project: PreviewProje
     supported: scriptVideoModelResolutions(episode.modelProvider, episode.modelName),
   })
 }
+function effectiveVideoAspectRatio(episode: PreviewEpisode, project: PreviewProject) {
+  return resolveScriptVideoAspectRatio({
+    override: episode.aspectRatioOverride,
+    projectDefault: project.settings?.defaultVideoAspectRatio,
+    legacy: episode.aspectRatio,
+    supported: scriptVideoModelAspectRatios(episode.modelProvider, episode.modelName),
+  })
+}
 const modelAspectRatios = computed<readonly string[]>(() =>
-  selectedUpdream.value ? selectedUpdream.value.ratios
-    : usesAicost.value ? selectedAicost.value?.ratios ?? AICOST_VIDEO_RATIOS
-    : selectedLibTV.value ? LIBTV_VIDEO_RATIOS
-    : usesJimeng.value ? ['16:9', '9:16', '1:1', '4:3', '3:4', '21:9']
-    : selectedSeedance.value?.version === '2.5' ? ['16:9', '9:16', '1:1', '4:3', '3:4', '21:9', 'adaptive'] : ['16:9', '9:16', '1:1', '4:3', '3:4'],
+  scriptVideoModelAspectRatios(currentEpisode.value.modelProvider, currentEpisode.value.modelName),
 )
-const aspectRatioOptions = computed(() => modelAspectRatios.value.map(ratio => ({
-  value: ratio,
-  label: ratio === 'adaptive' ? '自动适配' : ratio,
-})))
+const inheritedAspectRatio = computed(() => resolveScriptVideoAspectRatio({
+  projectDefault: currentProject.value.settings?.defaultVideoAspectRatio,
+  legacy: currentEpisode.value.aspectRatio,
+  supported: modelAspectRatios.value,
+}))
+const savedAspectRatioOverride = computed(() =>
+  normalizeScriptVideoEpisodeAspectRatio(currentEpisode.value.aspectRatioOverride),
+)
+const effectiveAspectRatio = computed(() => effectiveVideoAspectRatio(currentEpisode.value, currentProject.value))
+const aspectRatioSelection = computed({
+  get: () => savedAspectRatioOverride.value && modelAspectRatios.value.includes(savedAspectRatioOverride.value)
+    ? savedAspectRatioOverride.value : '',
+  set: (value: string) => {
+    if (!episodeOpen.value || videoSelectionPending.value || selectedVideoRun.value) return
+    const selected = normalizeScriptVideoEpisodeAspectRatio(value)
+    if (value !== '' && (!selected || !modelAspectRatios.value.includes(selected))) return
+    const episode = currentEpisode.value
+    if (selected) {
+      episode.aspectRatioOverride = selected
+      episode.aspectRatio = selected
+    } else {
+      delete episode.aspectRatioOverride
+      episode.aspectRatio = inheritedAspectRatio.value
+    }
+  },
+})
+const aspectRatioOptions = computed(() => [
+  {
+    value: '',
+    label: `跟随项目（${inheritedAspectRatio.value === 'adaptive' ? '自动适配' : inheritedAspectRatio.value}）`,
+  },
+  ...modelAspectRatios.value.map(ratio => ({
+    value: ratio,
+    label: ratio === 'adaptive' ? '自动适配' : ratio,
+  })),
+])
+const aspectRatioHint = computed(() => {
+  if (aspectRatioSelection.value) return ''
+  const requested = savedAspectRatioOverride.value || normalizeScriptVideoAspectRatio(currentProject.value.settings?.defaultVideoAspectRatio)
+  if (requested && !modelAspectRatios.value.includes(requested)) {
+    return `当前模型不支持 ${requested}，出片使用 ${inheritedAspectRatio.value}。`
+  }
+  return ''
+})
 const aspectRatio = computed({
-  get: () => currentEpisode.value.aspectRatio,
+  get: () => effectiveAspectRatio.value,
   set: (value: string) => {
     currentEpisode.value.aspectRatio = value
   },
@@ -4441,6 +4534,7 @@ const videoResolutionHint = computed(() => {
 })
 const videoSettingsSummary = computed(() => [
   currentEpisode.value.modelLabel || currentEpisode.value.modelName || '选择视频模型',
+  effectiveAspectRatio.value === 'adaptive' ? '自动适配' : effectiveAspectRatio.value,
   videoResolution.value || inheritedVideoResolution.value,
 ].filter(Boolean).join(' · '))
 const videoDuration = computed<number | string>({
@@ -4676,6 +4770,7 @@ function sameProjectSnapshotQuick(previous: PreviewProject, remote: PreviewProje
         (a.sourceEpisodes?.length ?? 0) !== (b.sourceEpisodes?.length ?? 0)) return false
   }
   if (previous.settings?.defaultVideoResolution !== remote.settings?.defaultVideoResolution ||
+      previous.settings?.defaultVideoAspectRatio !== remote.settings?.defaultVideoAspectRatio ||
       previous.settings?.videoPromptMode !== remote.settings?.videoPromptMode ||
       previous.settings?.stylePreset?.id !== remote.settings?.stylePreset?.id ||
       previous.settings?.stylePreset?.promptPrefix !== remote.settings?.stylePreset?.promptPrefix) return false
@@ -6216,8 +6311,11 @@ function setVideoModel(selection: {
     const nextResolution = resolveScriptVideoResolution({ supported: modelResolutions.value })
     if (episode.resolution !== nextResolution) episode.resolution = nextResolution
   }
-  if (selection.model && !modelAspectRatios.value.includes(aspectRatio.value)) {
-    aspectRatio.value = modelAspectRatios.value.includes('16:9') ? '16:9' : modelAspectRatios.value[0] || '16:9'
+  const legacyAspectRatio = normalizeScriptVideoEpisodeAspectRatio(episode.aspectRatio)
+  if (selection.model && !normalizeScriptVideoAspectRatio(currentProject.value.settings?.defaultVideoAspectRatio) &&
+      !episode.aspectRatioOverride && (!legacyAspectRatio || !modelAspectRatios.value.includes(legacyAspectRatio))) {
+    const nextRatio = modelAspectRatios.value.includes('16:9') ? '16:9' : modelAspectRatios.value[0] || '16:9'
+    if (episode.aspectRatio !== nextRatio) episode.aspectRatio = nextRatio
   }
   videoSelectionPending.value = false
 }
@@ -6741,35 +6839,32 @@ function removeCard(id: string) {
   cards.value = cards.value.filter(card => card.id !== id)
   if (selectedCardId.value === id) selectedCardId.value = cards.value[0]?.id || ''
 }
-function addCard() {
+function insertCard(position: SegmentInsertPosition = { mode: 'end' }) {
+  if (!requireSharedProjectEdit()) return
   const id = previewId('card')
-  const card: PreviewCard = {
-    id,
-    title: '新的片段',
-    duration: 5,
-    summary: '',
-    assetIds: assets.value
-      .filter((a) => a.kind === 'scene')
-      .slice(0, 1)
-      .map((a) => a.id),
-    shots: [
-      {
-        id: `${id}-shot`,
-        duration: 5,
-        camera: '',
-        action: '',
-        dialogue: '',
-      },
-    ],
-    prompt: '',
-    combat: false,
-    status: 'draft',
-    version: 1,
-    manuallyAdded: true,
-  }
-  cards.value.push(card)
+  const referenceCard = position.mode === 'end'
+    ? cards.value.at(-1)
+    : cards.value.find(item => item.id === position.cardId)
+  const card = buildInsertedSegmentCard({ id, assets: assets.value, referenceCard })
+  const { nextCards, insertIndex } = insertSegmentCardAt(cards.value, card, position)
+  cards.value = nextCards
   selectedCardId.value = id
   editorTab.value = 'prompt'
+  const newNum = String(insertIndex + 1).padStart(2, '0')
+  if (position.mode === 'before') {
+    toast.success(`已在前面插入新片段（当前第 ${newNum} 段）`)
+  } else if (position.mode === 'after') {
+    toast.success(`已在后面插入新片段（当前第 ${newNum} 段）`)
+  }
+  void nextTick(() => {
+    const track = segmentTrack.value
+    const selectedEl = track?.querySelector('.vp-segment-card.selected')
+    selectedEl?.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'nearest' })
+    updateSegmentRailEdges()
+  })
+}
+function addCard() {
+  insertCard({ mode: 'end' })
 }
 const processingSegmentIds = computed(() => new Set(tasks.value.filter(task => task.status === 'processing').map(task => task.cardId)))
 function segmentDisplayStatus(card: PreviewCard) {
@@ -7418,7 +7513,7 @@ async function runVideoRequests(request: VideoGenerationRequest, approvedJobs?: 
               requestId: run.id,
               configId: current.modelConfigId,
               model: current.modelName,
-              aspectRatio: current.aspectRatio,
+              aspectRatio: effectiveVideoAspectRatio(current, saved),
               promptMode: request.promptMode,
               ...(request.allowMissingReferences && { allowMissingReferences: true }),
               items: batchItems,
@@ -7645,7 +7740,7 @@ async function generateCard(
         expectedCardVersion: latest.version,
         configId: current.modelConfigId,
         model: current.modelName,
-        aspectRatio: current.aspectRatio,
+        aspectRatio: effectiveVideoAspectRatio(current, saved),
         resolution: effectiveVideoResolution(current, saved, latest.id),
         requestId: run.id,
         promptMode,
@@ -7775,7 +7870,7 @@ async function loadFinalPrompt(
   const delivery = await scriptVideoRequest<FinalPromptDelivery>(path, 'POST', {
     cardId, cardVersion: card.version,
     ...(hasModel && { configId: episode.modelConfigId, model: episode.modelName,
-      aspectRatio: episode.aspectRatio, resolution: effectiveVideoResolution(episode, project, cardId) }),
+      aspectRatio: effectiveVideoAspectRatio(episode, project), resolution: effectiveVideoResolution(episode, project, cardId) }),
     ...(duration !== undefined && { duration }),
     promptMode,
   }, signal)
@@ -9028,7 +9123,7 @@ const finalPromptState = computed(() => {
     project.id, episode.id, card.id, card.version, card.prompt, card.finalPromptEdit, card.referenceFrameSettings,
     card.assetIds, card.manualAssetIds, card.excludedAssetIds, card.excludeBlackVideoReference, card.referenceVideos, card.assetOverrides,
     style, episode.production?.characters, episode.modelConfigId, episode.modelName, episode.modelProvider,
-    episode.aspectRatio, effectiveVideoResolution(episode, project, card.id), episode.videoDurations?.[card.id],
+    effectiveVideoAspectRatio(episode, project), effectiveVideoResolution(episode, project, card.id), episode.videoDurations?.[card.id],
     videoPromptMode.value, voiceSettingsRevision.value, finalPromptAssets.value, finalPromptRefresh.value,
   ])
   return { key: JSON.stringify([coreKey, activeFrames]), coreKey, activeFrames }
@@ -10094,14 +10189,14 @@ onBeforeUnmount(() => {
 .vp-card-track::-webkit-scrollbar-thumb { background: var(--scrollbar-thumb-hover); }
 .vp-card-track::-webkit-scrollbar-thumb:hover { background: var(--accent); }
 .vp-segment-item {
-  --vp-segment-action-size: 24px;
-  --vp-segment-actions-width: calc(2 * var(--vp-segment-action-size) + 4px);
+  --vp-segment-action-size: 22px;
+  --vp-segment-actions-width: calc(3 * var(--vp-segment-action-size) + 6px);
   position: relative;
   min-width: 0;
-  flex: 0 0 clamp(140px, 11vw, 155px);
+  flex: 0 0 clamp(156px, 12vw, 174px);
 }
 .vp-segment-item--playable {
-  --vp-segment-actions-width: calc(3 * var(--vp-segment-action-size) + 8px);
+  --vp-segment-actions-width: calc(4 * var(--vp-segment-action-size) + 9px);
 }
 .vp-segment-card {
   position: relative;
@@ -10153,9 +10248,13 @@ onBeforeUnmount(() => {
   z-index: 2;
   inset: 4px 4px auto auto;
   display: flex;
-  gap: 4px;
+  gap: 3px;
 }
-.vp-segment-actions > button {
+.vp-segment-actions :deep(.app-menu-anchor) {
+  display: inline-flex;
+}
+.vp-segment-actions > button,
+.vp-segment-actions :deep(.vp-segment-insert) {
   display: grid;
   place-items: center;
   width: var(--vp-segment-action-size);
@@ -10168,9 +10267,11 @@ onBeforeUnmount(() => {
   cursor: pointer;
 }
 .vp-segment-play:hover,
-.vp-segment-upload:hover:not(:disabled) { background: #274754; }
+.vp-segment-upload:hover:not(:disabled),
+.vp-segment-actions :deep(.vp-segment-insert:hover:not(:disabled)) { background: #274754; }
 .vp-segment-upload:disabled,
-.vp-segment-delete:disabled {
+.vp-segment-delete:disabled,
+.vp-segment-actions :deep(.vp-segment-insert:disabled) {
   opacity: 0.45;
   cursor: not-allowed;
 }
@@ -10178,7 +10279,8 @@ onBeforeUnmount(() => {
   background: var(--color-danger, #b94c52);
 }
 .vp-segment-card:focus-visible,
-.vp-segment-actions > button:focus-visible {
+.vp-segment-actions > button:focus-visible,
+.vp-segment-actions :deep(.vp-segment-insert:focus-visible) {
   outline: 2px solid var(--accent);
   outline-offset: -2px;
 }

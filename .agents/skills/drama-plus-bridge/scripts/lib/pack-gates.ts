@@ -5,6 +5,11 @@ import {
   normalizePackKey,
 } from '../../../../../backend/src/services/script-video-pack-parser.js'
 import { deriveStoryboardStyleProfile, resolveStylePresetByQuery, type StoryboardStyleProfile } from './packs.js'
+import {
+  validateStage1AntiLaziness,
+  validateStage2AntiLaziness,
+  validateStage3AntiLazinessAndTailContinuity,
+} from './pack-quality-gates.js'
 
 const PLACEHOLDER_JUNK_RE = /(?:\bTODO\b|待补充|此处省略|【略】|\{\{[^{}]{1,60}\}\})/iu
 const EXTERNAL_TEMPLATE_LEAK_RE = /(?:@(?:CHR|SCN|PRP|AUD)-[A-Za-z0-9_\u4e00-\u9fa5-]+|<node\b|&lt;node&gt;|\{\{[^{}]{1,60}\}\})/gu
@@ -15,7 +20,10 @@ const DIALOGUE_COSTUME_LEAK_RE = /^△[^：\n]+_[^：\n]+[：:]\s*[“"「]?[^�
 // Universal platform HTTP-400 gore ban only (genre-agnostic; aesthetic rules live inside individual Skills)
 const UNIVERSAL_GORE_400_RE = /血肉模糊|皮肉翻卷|残肢|断肢|内脏|开膛|脑浆|割喉/u
 
-export function validateStage1EpisodesGate(episodes: readonly DramaPackEpisode[]): void {
+export function validateStage1EpisodesGate(
+  episodes: readonly DramaPackEpisode[],
+  opts?: { workDir?: string },
+): void {
   const errors: string[] = []
   if (!episodes.length) {
     errors.push('剧本包为空：未包含任何分集')
@@ -46,6 +54,9 @@ export function validateStage1EpisodesGate(episodes: readonly DramaPackEpisode[]
       errors.push(`${label} 口播台词内疑似混入「_服装」资产后缀：${leak[0].slice(0, 42)}`)
     }
   }
+  if (!errors.length) {
+    errors.push(...validateStage1AntiLaziness(episodes, opts).errors)
+  }
   if (errors.length) {
     throw new Error(`阶段 1 剧本包硬门禁拦截（共 ${errors.length} 处错误，已阻止打包/推送）：\n- ${errors.join('\n- ')}`)
   }
@@ -64,7 +75,7 @@ function findUnnegatedForbiddenTerm(prompt: string, forbiddenTerms: readonly str
 
 export function validateStage2AssetsGate(
   assets: readonly DramaPackAsset[],
-  opts?: { styleProfile?: StoryboardStyleProfile | null },
+  opts?: { styleProfile?: StoryboardStyleProfile | null; scriptText?: string },
 ): void {
   const errors: string[] = []
   if (!assets.length) {
@@ -102,6 +113,9 @@ export function validateStage2AssetsGate(
         }
       }
     }
+  }
+  if (!errors.length) {
+    errors.push(...validateStage2AntiLaziness(assets, { scriptText: opts?.scriptText }).errors)
   }
   if (errors.length) {
     throw new Error(`阶段 2 资产包硬门禁拦截（共 ${errors.length} 处错误，已阻止打包/推送）：\n- ${errors.join('\n- ')}`)
@@ -148,6 +162,8 @@ export function validateStage3StoryboardsGate(
   episodes: readonly DramaPackEpisode[],
   opts?: {
     whitelistNames?: readonly string[] | null
+    sceneAssetNames?: readonly string[] | null
+    scriptByEpisode?: ReadonlyMap<number, string>
     styleProfile?: StoryboardStyleProfile | null
   },
 ): void {
@@ -210,6 +226,13 @@ export function validateStage3StoryboardsGate(
     })
   }
 
+  if (!errors.length) {
+    errors.push(...validateStage3AntiLazinessAndTailContinuity(episodes, {
+      sceneAssetNames: opts?.sceneAssetNames ?? undefined,
+      scriptByEpisode: opts?.scriptByEpisode,
+    }).errors)
+  }
+
   if (errors.length) {
     throw new Error(`阶段 3 分镜包硬门禁拦截（共 ${errors.length} 处错误，已阻止打包/推送）：\n- ${errors.join('\n- ')}`)
   }
@@ -239,6 +262,7 @@ export function assertPackPassesAllGatesBeforePush(pack: DramaPack): void {
     validateStage1EpisodesGate(pack.episodes)
   }
   if (hasSegments) {
-    validateStage3StoryboardsGate(pack.episodes, { styleProfile })
+    const sceneAssetNames = pack.assets.filter(a => a.kind === 'scene').map(a => a.name)
+    validateStage3StoryboardsGate(pack.episodes, { styleProfile, sceneAssetNames })
   }
 }

@@ -1,8 +1,8 @@
 #!/usr/bin/env node
 
 // .agents/skills/drama-plus-bridge/scripts/standalone-cli.ts
-import fs8 from "node:fs";
-import path8 from "node:path";
+import fs14 from "node:fs";
+import path14 from "node:path";
 
 // .agents/skills/drama-plus-bridge/scripts/lib/novel.ts
 import fs from "node:fs";
@@ -289,14 +289,718 @@ function delegateToWorkspaceSkillScript(params) {
 
 // .agents/skills/drama-plus-bridge/scripts/lib/standalone-pack-builders.ts
 import { createHash as createHash2 } from "node:crypto";
+import fs6 from "node:fs";
+import path6 from "node:path";
+
+// .agents/skills/drama-plus-bridge/scripts/lib/pack-quality-gates.ts
 import fs4 from "node:fs";
 import path4 from "node:path";
 
+// .agents/skills/drama-plus-bridge/scripts/lib/pack-spatial-blocking-gate.ts
+var MENTION_RE = /@([^\s@，,。！？、；;：:（）()【】[\]「」『』“”"'《》<>｜|]+)/gu;
+var EXPLICIT_SPATIAL_HEADER_RE = /^[ \t]*(?:[-*+][ \t]+)?\*{0,2}[【\[]?(?:空间站位(?:基准)?|空间与站位(?:基准)?|站位基准|空间锚点|空间调度(?:基准)?|轴线与站位)[】\]]?\*{0,2}[ \t]*[：:][ \t]*(.+)$/mu;
+var SPATIAL_COORDINATE_CUE_RE = /(?:画左|画右|画面左|画面右|画中|左前|右前|左后|右后|左侧|右侧|左方|右方|左肩|右肩|左手|右手|正中|中央|中轴|深处|近端|远端|内侧|外侧|东侧|西侧|南侧|北侧|正北|正南|正东|正西|左后角|右后角|左前角|右前角|门口|门边|门内|门外|门侧|门缝|窗前|窗边|窗下|桌旁|桌前|桌左|桌右|案前|案旁|床前|床畔|床侧|榻边|榻前|刑架|水缸|木箱|柜旁|墙边|墙角|角落|前景|背景|180\s*[°度]|同轴|机位位于)/u;
+var RELATIVE_PAIR_CUE_RE = /(?:画左|画右|左侧|右侧|左前|右前|左后|右后|前景|背景|深处|对面|相对|对视|过肩|左后肩|右后肩|身旁|身侧|身前|身后|一左一右|近处)/u;
+var PROP_PLACEMENT_CUE_RE = /(?:左手|右手|双手|手持|提着|端着|握着|握稳|攥着|攥紧|举高|举着|抱着|佩戴|腰间|怀中|置于|轻置|放在|放下|摆在|搁在|立于|落在|插在|挂在|地面|地上|青砖|桌上|木桌|案上|箱内|木箱|架上|床头|榻上|墙角|水缸|手边|身旁)/u;
+var VAGUE_BLOCKING_CLICHE_RE = /(?:(?:两个人|两人|二人|几个人|几人|众人)站在一起|一个人站在旁边|几个人面对面|(?:人物|主角)站在房间中央|(?:两个人|两人)进行交谈)/u;
+var TAIL_INHERIT_STATE_RE = /(?:承接上镜|承接前镜|延续上镜|保持上镜|维持上镜|上镜末态|前镜末态|原位|原姿|原处|原地|保持原|维持原|仍立于|仍站在|仍立在|仍位于|仍处于|仍半跪|仍跪|仍半蹲|仍蹲|仍端坐|仍跌坐|仍坐|仍躺|仍卧|仍趴|仍倚|仍受缚|仍被铁链|仍锁在|仍持|仍提|仍端|仍握|仍攥|仍置|零走动|不移位|无位移)/u;
+var AXIS_FLIP_RE = /(?:反打|对侧机位|背面机位|越轴|180\s*[°度]\s*反转)/gu;
+var NON_STANDING_POSTURE_RE = /(?:半跪|跪地|跪在|跪于|双膝跪|半蹲|蹲在|蹲于|蹲下|蹲身|跌坐|端坐|坐在|坐于|盘坐|瘫坐|躺在|躺于|卧在|趴在|倒地|伏地|蜷缩)/u;
+var RISE_UP_ACTION_RE = /(?:起身|站起|直起身|立起|站回)/u;
+var EXPLICIT_UPRIGHT_CLAIM_RE = /(?:站立|站在|立于|立在|相对而立|并肩而立|并肩站立|挺立|伫立)/u;
+var EXIT_SCENE_ACTION_RE = /(?:步出|走出|跨出|跑出|逃出|冲出|离开|退下|退去|消失在门外)/u;
+function extractHeaderMentions(prompt, labelPattern) {
+  const re = new RegExp(`^[ \\t]*(?:[-*+][ \\t]+)?\\*{0,2}[【\\[]?(?:${labelPattern})[】\\]]?\\*{0,2}[ \\t]*[：:][ \\t]*(.+)$`, "mu");
+  const line = re.exec(prompt)?.[1]?.trim();
+  if (!line || /^(?:无|暂无|空)$/u.test(line)) return [];
+  return [...line.matchAll(MENTION_RE)].map((m) => m[1].trim()).filter(Boolean);
+}
+function hasUnnegatedAxisFlip(text) {
+  for (const m of text.matchAll(AXIS_FLIP_RE)) {
+    const idx = m.index ?? 0;
+    const before = text.slice(Math.max(0, idx - 10), idx);
+    if (/(?:不|禁|严禁|勿|无|非|未|零|避免)\s*$/u.test(before)) continue;
+    return m[0];
+  }
+  return null;
+}
+function containsAssetMention(text, rawAssetName) {
+  const target = normGateSceneKey(rawAssetName);
+  if (!target) return false;
+  for (const m of text.matchAll(MENTION_RE)) {
+    const tok = normGateSceneKey(m[1]);
+    if (tok === target || tok.startsWith(target)) return true;
+  }
+  return false;
+}
+function extractAttributedClausesByCharacter(text, knownCharacters) {
+  const byNorm = /* @__PURE__ */ new Map();
+  for (const c of knownCharacters) {
+    const k = normGateSceneKey(c);
+    if (k && !byNorm.has(k)) byNorm.set(k, k);
+  }
+  const result = /* @__PURE__ */ new Map();
+  for (const k of byNorm.keys()) result.set(k, []);
+  if (byNorm.size === 0) return result;
+  const sortedKeys = [...byNorm.keys()].sort((a, b) => b.length - a.length);
+  const matchKnownChar = (rawTok) => {
+    const nk = normGateSceneKey(rawTok);
+    if (byNorm.has(nk)) return nk;
+    return sortedKeys.find((k) => nk.startsWith(k)) ?? null;
+  };
+  for (const sentence of text.split(/[。！？；;\n]/u)) {
+    let activeSubject = null;
+    for (const rawClause of sentence.split(/[，,]/u)) {
+      const clause = rawClause.trim();
+      if (!clause) continue;
+      let clauseSubject = null;
+      for (const m of clause.matchAll(MENTION_RE)) {
+        const matchedKey = matchKnownChar(m[1]);
+        if (!matchedKey) continue;
+        const idx = m.index ?? 0;
+        const before = clause.slice(Math.max(0, idx - 6), idx);
+        if (/(?:在|于|朝|向|距|离|对|替|给|帮|被|把|将)\s*$/u.test(before)) continue;
+        clauseSubject = matchedKey;
+        break;
+      }
+      const effectiveSubject = clauseSubject ?? activeSubject;
+      if (clauseSubject) activeSubject = clauseSubject;
+      if (effectiveSubject) {
+        result.get(effectiveSubject).push(clause);
+      }
+    }
+  }
+  return result;
+}
+function validateSegmentSpatialBlocking(params) {
+  const errors = [];
+  const { segLabel, prompt, shots } = params;
+  if (params.checkVagueCliche !== false) {
+    const vagueHit = VAGUE_BLOCKING_CLICHE_RE.exec(prompt);
+    if (vagueHit) {
+      errors.push(
+        `${segLabel} 出现了空间调度禁用模糊描述「${vagueHit[0]}」（违反《AI视频人物站位与空间调度 Skill》第一章），必须替换为明确的空间坐标、人物间距、身体/头部/视线朝向与姿态`
+      );
+    }
+  }
+  if (params.checkSpatialAnchor === false) return errors;
+  if (shots.length === 0 && prompt.length < 100) return errors;
+  const hasSpatialHeader = EXPLICIT_SPATIAL_HEADER_RE.test(prompt);
+  const firstShotIdx = shots.length > 0 ? prompt.indexOf(shots[0].header) : -1;
+  const headerAndEarlyShots = firstShotIdx >= 0 ? `${prompt.slice(0, firstShotIdx)}
+${shots.slice(0, 2).map((s) => s.body).join("\n")}` : prompt;
+  if (!hasSpatialHeader && !SPATIAL_COORDINATE_CUE_RE.test(headerAndEarlyShots)) {
+    errors.push(
+      `${segLabel} 缺少资产参考站位与空间坐标锚定（未写出「空间站位基准：...」，且开场镜头无画左/画右、场景参照物方位或 180° 机位侧描述），模型生视频会自由乱排站位！请对照场景资产补齐空间站位基准`
+    );
+  }
+  const declaredChars = extractHeaderMentions(prompt, "人物|角色");
+  if (declaredChars.length >= 2 && !hasSpatialHeader && !RELATIVE_PAIR_CUE_RE.test(prompt)) {
+    errors.push(
+      `${segLabel} 同段出场 ${declaredChars.length} 名人物（${declaredChars.slice(0, 3).map((c) => `@${c}`).join("、")}），但未交代多人相对空间站位（如画左/画右、前景/深处或相对场景参照物方位）`
+    );
+  }
+  const declaredProps = extractHeaderMentions(prompt, "道具");
+  if (declaredProps.length > 0) {
+    const spatialHeaderLine = EXPLICIT_SPATIAL_HEADER_RE.exec(prompt)?.[1] || "";
+    const bodyWithoutPropHeader = `${spatialHeaderLine}
+${shots.length > 0 ? shots.map((s) => s.body).join("\n") : prompt.replace(/^[ \t]*\*{0,2}[【\[]?道具[】\]]?\*{0,2}[ \t]*[：:].*$/gmu, "")}`;
+    for (const prop of declaredProps) {
+      if (!containsAssetMention(bodyWithoutPropHeader, prop)) {
+        errors.push(`${segLabel} 头部声明了道具「@${prop}」，但空间站位基准与各镜头正文中均未交代「@${prop}」的持握归属或放置坐标`);
+      }
+    }
+    if (!PROP_PLACEMENT_CUE_RE.test(bodyWithoutPropHeader)) {
+      errors.push(
+        `${segLabel} 声明了道具（${declaredProps.map((p) => `@${p}`).join("、")}），但未写明由谁左/右手持握或置于场景具体何处，极易导致道具随机漂移`
+      );
+    }
+  }
+  return errors;
+}
+function validateTailShotFollowsPrevBlocking(params) {
+  const errors = [];
+  const { curLabel, curPrompt, curSpan, shots } = params;
+  if (shots.length < 2) return errors;
+  const prevShot = shots[shots.length - 2];
+  const lastShot = shots[shots.length - 1];
+  const flipHit = hasUnnegatedAxisFlip(lastShot.body);
+  if (flipHit) {
+    errors.push(
+      `${curLabel} 最后 1 秒全景尾镜严禁切换反打或越轴机位（检测到「${flipHit}」），必须与上一镜保持同一 180° 轴线侧同轴拉/切全景，否则画左画右会瞬间对调`
+    );
+  }
+  if (!TAIL_INHERIT_STATE_RE.test(lastShot.body)) {
+    errors.push(
+      `${curLabel} 最后 1 秒全景尾镜未显式锁死上一镜末态（缺少「承接上镜末态 / 仍保持原位原姿」等延续锚定），视频模型会在最后 1 秒重新排站位！请写明【承接上镜末态】并逐一固定在场人物与道具在上一镜结束瞬间的原位置与原姿态`
+    );
+    return errors;
+  }
+  if (!SPATIAL_COORDINATE_CUE_RE.test(lastShot.body)) {
+    errors.push(
+      `${curLabel} 最后 1 秒全景尾镜缺少具体空间参照物或画左/画右坐标，请写清人物与道具相对「@${curSpan.endingScene}」固定陈设的方位`
+    );
+  }
+  const prevAttr = extractAttributedClausesByCharacter(prevShot.body, curSpan.characters);
+  const lastAttr = extractAttributedClausesByCharacter(lastShot.body, curSpan.characters);
+  if (curSpan.characters.length > 0) {
+    const priorShotsText = shots.slice(0, -1).map((s) => s.body).join("\n");
+    for (const charName of curSpan.characters) {
+      const charKey = normGateSceneKey(charName);
+      const inPrev = containsAssetMention(prevShot.body, charName);
+      const inLast = containsAssetMention(lastShot.body, charName);
+      const inAnyPrior = containsAssetMention(priorShotsText, charName);
+      if (!inAnyPrior && inLast) {
+        errors.push(
+          `${curLabel} 最后 1 秒全景尾镜凭空出现了前序镜头未登场的「@${charName}」，尾镜只能定格前序已在场人物`
+        );
+      } else if (inPrev && !inLast) {
+        const charPrevClauses = (prevAttr.get(charKey) ?? []).join("；");
+        if (!EXIT_SCENE_ACTION_RE.test(charPrevClauses)) {
+          errors.push(
+            `${curLabel} 上一镜仍在场的「@${charName}」在最后 1 秒全景尾镜中未交代位置，会导致末秒人物蒸发或站位跳变`
+          );
+        }
+      }
+    }
+  }
+  if (NON_STANDING_POSTURE_RE.test(prevShot.body) && !RISE_UP_ACTION_RE.test(prevShot.body) && !RISE_UP_ACTION_RE.test(lastShot.body)) {
+    if (curSpan.characters.length >= 2) {
+      for (const charName of curSpan.characters) {
+        const charKey = normGateSceneKey(charName);
+        const prevClauses = (prevAttr.get(charKey) ?? []).join("；");
+        if (!prevClauses || !NON_STANDING_POSTURE_RE.test(prevClauses) || RISE_UP_ACTION_RE.test(prevClauses)) continue;
+        const lastClauses = (lastAttr.get(charKey) ?? []).join("；");
+        if (lastClauses && EXPLICIT_UPRIGHT_CLAIM_RE.test(lastClauses)) {
+          errors.push(
+            `${curLabel} 末秒姿态突变穿帮：「@${charName}」在上一镜处于非站立姿态（蹲/跪/坐/卧且未起身），但最后 1 秒尾镜却写成了站立态，会导致末秒人物突然弹起！请保持原姿定格`
+          );
+        }
+      }
+    } else if (EXPLICIT_UPRIGHT_CLAIM_RE.test(lastShot.body) || !NON_STANDING_POSTURE_RE.test(lastShot.body)) {
+      errors.push(
+        `${curLabel} 末秒姿态突变穿帮：上一镜人物处于蹲/跪/坐/卧等非站立姿态且未起身，但最后 1 秒全景尾镜未保留该姿态（或误写为站立/站在），会导致最后一秒人物突然弹起变站位`
+      );
+    }
+  }
+  const declaredProps = extractHeaderMentions(curPrompt, "道具");
+  for (const prop of declaredProps) {
+    let lastPropShotBody = "";
+    for (let i = shots.length - 2; i >= 0; i--) {
+      if (containsAssetMention(shots[i].body, prop)) {
+        lastPropShotBody = shots[i].body;
+        break;
+      }
+    }
+    if (!lastPropShotBody) continue;
+    const placedDown = /(?:置于|轻置|放在|放下|搁在|摆在)/u.test(lastPropShotBody) && !/(?:提起|拿起|端起|拾起|抓起)/u.test(lastPropShotBody);
+    if (placedDown) {
+      const propLastClauses = lastShot.body.split(/[，,。；;\n]/u).filter((c) => containsAssetMention(c, prop)).join("；");
+      if (/(?:手持|提着|端着|握着|举着|左手持|右手持|左手提|右手提)/u.test(propLastClauses)) {
+        errors.push(
+          `${curLabel} 末秒道具位置跳变：道具「@${prop}」在前序镜头已放下且未重新拿起，但最后 1 秒尾镜却写成了手持/提着，请改为仍置于原落点`
+        );
+      }
+    }
+  }
+  if (params.nextPrompt) {
+    const nextShots = parseStoryboardShotSlices(params.nextPrompt);
+    if (nextShots.length > 0) {
+      const nextShot1 = nextShots[0].body;
+      const allNonStandingInTail = NON_STANDING_POSTURE_RE.test(lastShot.body) && !EXPLICIT_UPRIGHT_CLAIM_RE.test(lastShot.body);
+      if (allNonStandingInTail && EXPLICIT_UPRIGHT_CLAIM_RE.test(nextShot1) && !RISE_UP_ACTION_RE.test(nextShot1)) {
+        errors.push(
+          `跨段首尾站位穿帮：${curLabel} 最后 1 秒尾镜人物仍处于蹲/跪/坐/卧态，但 ${params.nextLabel || "下一段"} 第 1 镜未写「起身」过渡就直接写成站立态，会导致两段衔接处瞬移`
+        );
+      }
+    }
+  }
+  return errors;
+}
+
+// .agents/skills/drama-plus-bridge/scripts/lib/pack-tail-continuity-gate.ts
+var TIME_SKIP_TAIL_RE = /(?:黑屏转场|淡入黑屏|黑屏淡出|渐黑收尾|数日后|三天后|次日清晨|次日一早|几个时辰后|多年后|回忆结束)/u;
+var TIME_SKIP_HEAD_RE = /^(?:【[^】]{0,20}】|\s)*(?:数日后|三天后|次日|几个时辰后|翌日|半月后|回忆起)/u;
+var TAIL_PANORAMIC_CUE_RE = /正面全景|俯视全景|微俯视全景|高机位全景|同轴全景|同侧全景|全景站位|全景定格|全景收尾|大景站位|中全景定格/u;
+var MECHANICAL_TAIL_ANCHOR_RE = /全景站位|全景定格|全景收尾|大景站位|同轴全景定格|承接上镜末态|站位尾帧|尾帧锚点|尾帧定格|供下一段截取/u;
+function normGateSceneKey(raw) {
+  return String(raw || "").replace(/^@+/u, "").replace(/\*\*/gu, "").trim().normalize("NFKC").replace(/[\s\-－＿·・]+/gu, "_").toLowerCase();
+}
+function parseStoryboardShotSlices(prompt) {
+  const text = String(prompt || "").trim();
+  if (!text) return [];
+  const shotHeaderRe = /^(?:[-*+]\s*)?\*{0,2}(?:\[镜头\s*\d+\][^\n]*|镜头\s*\d+\s*[（(【\[][^\n]+|\[\d{1,2}:\d{2}(?:\.\d+)?\s*[-–~]\s*\d{1,2}:\d{2}(?:\.\d+)?\][^\n]*|\[\d+(?:\.\d+)?s?\s*[-–~]\s*\d+(?:\.\d+)?s\][^\n]*|Shot\s*\d+\b[^\n]*)/gimu;
+  const matches = [...text.matchAll(shotHeaderRe)];
+  if (matches.length === 0) return [];
+  return matches.map((m, idx) => {
+    const startIdx = m.index;
+    const endIdx = idx + 1 < matches.length ? matches[idx + 1].index : text.length;
+    const header = m[0].trim();
+    const body = text.slice(startIdx, endIdx).trim();
+    let durationSec = null;
+    let endSec = null;
+    const pipeFmt = /(\d+(?:\.\d+)?)\s*[–\-~]\s*(\d+(?:\.\d+)?)s?\s*[｜|]\s*(\d+(?:\.\d+)?)s/iu.exec(header);
+    if (pipeFmt) {
+      endSec = Number.parseFloat(pipeFmt[2]);
+      durationSec = Number.parseFloat(pipeFmt[3]);
+    } else {
+      const rangeSec = /(\d+(?:\.\d+)?)s?\s*[–\-~至到]\s*(\d+(?:\.\d+)?)s/iu.exec(header);
+      if (rangeSec) {
+        const s = Number.parseFloat(rangeSec[1]);
+        const e = Number.parseFloat(rangeSec[2]);
+        if (e >= s) {
+          endSec = e;
+          durationSec = Number((e - s).toFixed(3));
+        }
+      } else {
+        const mmss = /\[(\d{1,2}):(\d{2}(?:\.\d+)?)\s*[-–~]\s*(\d{1,2}):(\d{2}(?:\.\d+)?)\]/u.exec(header);
+        if (mmss) {
+          const s = Number.parseInt(mmss[1], 10) * 60 + Number.parseFloat(mmss[2]);
+          const e = Number.parseInt(mmss[3], 10) * 60 + Number.parseFloat(mmss[4]);
+          if (e >= s) {
+            endSec = e;
+            durationSec = Number((e - s).toFixed(3));
+          }
+        }
+      }
+    }
+    return { header, body, durationSec, endSec };
+  });
+}
+function looksLikeSceneToken(token, knownScenesNorm) {
+  const k = normGateSceneKey(token);
+  if (knownScenesNorm.has(k)) return true;
+  return /(?:_(?:室内|室外|院内|院外|门外|内景|外景|日|夜|白天|清晨|黄昏|傍晚)|(?:牢房|走廊|院落|小院|卧房|杂物房|大殿|书房|客栈|街道|山林|渡口|广场|厨房|偏殿|密室))$/u.test(token);
+}
+function extractSegmentSceneSpan(prompt, knownScenesNorm) {
+  const text = String(prompt || "").trim();
+  const mentionRe = /@([^\s@，,。！？、；;：:（）()【】[\]「」『』“”"'《》<>｜|]+)/gu;
+  const sceneLine = /^[ \t]*(?:[-*+][ \t]+)?\*{0,2}[【\[]?(?:场景|背景)[】\]]?\*{0,2}[ \t]*[：:][ \t]*(.+)$/mu.exec(text)?.[1];
+  let openingScene = "";
+  let endingScene = "";
+  if (sceneLine) {
+    const lineTokens = [...sceneLine.matchAll(mentionRe)].map((m) => m[1].trim()).filter(Boolean);
+    if (lineTokens.length === 1) {
+      openingScene = lineTokens[0];
+      endingScene = lineTokens[0];
+    } else if (lineTokens.length >= 2) {
+      openingScene = lineTokens[0];
+      endingScene = lineTokens[lineTokens.length - 1];
+    } else {
+      const plainParts = sceneLine.split(/[；;→]|->|切入|切换至|切换到|转入/u).map((s) => s.replace(/[（(][^）)]*[）)]/gu, "").replace(/^@+/u, "").trim()).filter(Boolean);
+      if (plainParts.length > 0) {
+        openingScene = plainParts[0];
+        endingScene = plainParts[plainParts.length - 1];
+      }
+    }
+  }
+  const shots = parseStoryboardShotSlices(text);
+  if (shots.length > 0) {
+    const shotSceneMentions = [];
+    shots.forEach((shot, sIdx) => {
+      for (const m of shot.body.matchAll(mentionRe)) {
+        const tok = m[1].trim();
+        if (looksLikeSceneToken(tok, knownScenesNorm)) {
+          shotSceneMentions.push({ shotIdx: sIdx, scene: tok });
+        }
+      }
+    });
+    if (shotSceneMentions.length > 0) {
+      if (!openingScene) openingScene = shotSceneMentions[0].scene;
+      for (let i = shotSceneMentions.length - 1; i >= 0; i--) {
+        const cand = shotSceneMentions[i];
+        const shotBody = shots[cand.shotIdx].body;
+        const idx = shotBody.lastIndexOf(`@${cand.scene}`);
+        const before = idx >= 0 ? shotBody.slice(Math.max(0, idx - 10), idx) : "";
+        if (!/(?:严禁出现|禁止出现|不出现|不含)\s*$/u.test(before)) {
+          if (!endingScene || openingScene && normGateSceneKey(cand.scene) !== normGateSceneKey(openingScene) && sceneLine?.includes(cand.scene)) {
+            endingScene = cand.scene;
+          }
+          break;
+        }
+      }
+    }
+  }
+  if (!openingScene || !endingScene) {
+    const allScenes = [...text.matchAll(mentionRe)].map((m) => m[1].trim()).filter((tok) => looksLikeSceneToken(tok, knownScenesNorm));
+    if (allScenes.length > 0) {
+      if (!openingScene) openingScene = allScenes[0];
+      if (!endingScene) endingScene = allScenes[allScenes.length - 1];
+    }
+  }
+  const charLine = /^[ \t]*\*{0,2}[【\[]?人物[】\]]?\*{0,2}[ \t]*[：:][ \t]*(.+)$/mu.exec(text)?.[1];
+  const characters = charLine ? [...charLine.matchAll(mentionRe)].map((m) => m[1].trim()) : [];
+  return { openingScene, endingScene, characters };
+}
+function lastShotHasSpokenDialogue(shotBody) {
+  if (/【台词】[：:]\s*无[。.]?/u.test(shotBody)) return false;
+  if (/【台词】[：:]\s*(?!无)\S+/u.test(shotBody)) return true;
+  if (/【配音指令】[：:]\s*(?!无)\S+/u.test(shotBody)) return true;
+  return false;
+}
+function validateSameSceneTailRuleBetweenSegments(params) {
+  const errors = [];
+  const curSpan = extractSegmentSceneSpan(params.curPrompt, params.knownScenesNorm);
+  if (!curSpan.endingScene) return errors;
+  let nextOpeningScene = "";
+  let hasDiscontinuityJump = TIME_SKIP_TAIL_RE.test(params.curPrompt.slice(-300));
+  if (params.nextPrompt) {
+    const nextSpan = extractSegmentSceneSpan(params.nextPrompt, params.knownScenesNorm);
+    nextOpeningScene = nextSpan.openingScene;
+    if (TIME_SKIP_HEAD_RE.test(params.nextPrompt.slice(0, 260))) {
+      hasDiscontinuityJump = true;
+    }
+  } else if (params.nextEpisodeOpeningScene) {
+    nextOpeningScene = params.nextEpisodeOpeningScene;
+  }
+  const sameBoundaryScene = Boolean(
+    nextOpeningScene && normGateSceneKey(curSpan.endingScene) === normGateSceneKey(nextOpeningScene)
+  );
+  const requiresTail1s = sameBoundaryScene && !hasDiscontinuityJump;
+  const shots = parseStoryboardShotSlices(params.curPrompt);
+  if (shots.length === 0) return errors;
+  const lastShot = shots[shots.length - 1];
+  if (requiresTail1s) {
+    if (params.curDuration > 30.005 || lastShot.endSec !== null && lastShot.endSec > 30.005) {
+      errors.push(
+        `${params.curLabel} 与 ${params.nextLabel || "下一段"} 在同场景「@${curSpan.endingScene}」连戏：段尾 1 秒全景站位镜头必须包含在 ≤ 30 秒总时长内，当前超出 30 秒上限`
+      );
+    }
+    if (/淡入黑屏|黑屏淡出|渐黑/u.test(lastShot.body)) {
+      errors.push(
+        `${params.curLabel} 结尾场景为「@${curSpan.endingScene}」，${params.nextLabel || "下一段"}开场同为「@${nextOpeningScene}」连戏，最后一镜严禁黑屏淡出`
+      );
+    }
+    if (!TAIL_PANORAMIC_CUE_RE.test(lastShot.body)) {
+      errors.push(
+        `${params.curLabel} 结尾场景为「@${curSpan.endingScene}」，${params.nextLabel || "下一段"}开场同为「@${nextOpeningScene}」连续有戏：最后一镜必须单拆为约 1 秒（0.8–1.5s）无台词的「正面全景/微俯视全景」站位镜头，供下一段截取尾帧连戏`
+      );
+      return errors;
+    }
+    if (lastShot.durationSec !== null && (lastShot.durationSec < 0.75 || lastShot.durationSec > 1.55)) {
+      errors.push(
+        `${params.curLabel} 同场景连戏「@${curSpan.endingScene}」的最后一个全景站位尾镜时长须为约 1 秒（0.8–1.5s 独立镜头），当前最后一镜为 ${lastShot.durationSec}s（严禁把尾帧站位混进前一个长镜头里）`
+      );
+    }
+    if (lastShotHasSpokenDialogue(lastShot.body)) {
+      errors.push(
+        `${params.curLabel} 同场景连戏「@${curSpan.endingScene}」的最后 1 秒全景站位尾镜必须保持无声（「【台词】：无。」），防止截取尾帧时人物张嘴半截`
+      );
+    }
+    if (errors.length === 0) {
+      errors.push(...validateTailShotFollowsPrevBlocking({
+        curLabel: params.curLabel,
+        curPrompt: params.curPrompt,
+        curSpan,
+        shots,
+        nextLabel: params.nextLabel,
+        nextPrompt: params.nextPrompt
+      }));
+    }
+  } else {
+    const isShortTail = lastShot.durationSec !== null && lastShot.durationSec >= 0.75 && lastShot.durationSec <= 1.55;
+    const isSilent = !lastShotHasSpokenDialogue(lastShot.body);
+    if (shots.length >= 2 && isShortTail && isSilent && MECHANICAL_TAIL_ANCHOR_RE.test(lastShot.body)) {
+      const targetDesc = nextOpeningScene ? `下一段开场已切换至「@${nextOpeningScene}」（与本段结尾「@${curSpan.endingScene}」非同场景连戏）` : `后续无同场景「@${curSpan.endingScene}」连戏片段`;
+      errors.push(
+        `${params.curLabel} ${targetDesc}，不需要最后 1 秒全景站位尾帧！请删除末尾机械硬塞的 ${lastShot.durationSec}s 全景站位/定格尾镜，改为正常剧情动作或情绪卡点收尾`
+      );
+    }
+  }
+  return errors;
+}
+
+// .agents/skills/drama-plus-bridge/scripts/lib/qa-gates-config.ts
+import fs3 from "node:fs";
+import path3 from "node:path";
+var DEFAULT_STRICT_QA_GATES = {
+  antiLaziness: true,
+  spatialBlockingAnchor: true,
+  forbidVagueBlocking: true,
+  tailOneSecondContinuity: true
+};
+function resolveFolderQaGatesConfig(opts) {
+  if (opts?.pushOnly) {
+    return {
+      antiLaziness: false,
+      spatialBlockingAnchor: false,
+      forbidVagueBlocking: false,
+      tailOneSecondContinuity: false
+    };
+  }
+  const startDirs = [opts?.cwd, opts?.workDir, process.cwd()].filter(Boolean);
+  for (const rawDir of startDirs) {
+    let cur = path3.resolve(rawDir);
+    for (let depth = 0; depth < 5; depth++) {
+      const candidate = path3.join(cur, ".agents", "qa-gates.json");
+      if (fs3.existsSync(candidate)) {
+        try {
+          const parsed = JSON.parse(fs3.readFileSync(candidate, "utf8"));
+          return {
+            antiLaziness: parsed.antiLaziness !== false,
+            spatialBlockingAnchor: parsed.spatialBlockingAnchor !== false,
+            forbidVagueBlocking: parsed.forbidVagueBlocking !== false,
+            tailOneSecondContinuity: parsed.tailOneSecondContinuity !== false
+          };
+        } catch {
+          return { ...DEFAULT_STRICT_QA_GATES };
+        }
+      }
+      const parent = path3.dirname(cur);
+      if (parent === cur) break;
+      cur = parent;
+    }
+  }
+  return { ...DEFAULT_STRICT_QA_GATES };
+}
+
+// .agents/skills/drama-plus-bridge/scripts/lib/pack-quality-gates.ts
+var LAZY_SUMMARY_RE = /(?:两人(?:寒暄|交谈|商量|聊)了几句|一番(?:交谈|寒暄|解释|打斗|厮杀)后|简单交代了|过程从略|过程略|此处从略|下略|不再赘述|省略\d+字)/u;
+function stripCjkPunct(raw) {
+  return raw.replace(/[^\u4e00-\u9fa5A-Za-z0-9]/gu, "");
+}
+function extractDialogueQuotesFromNovel(novelText) {
+  const quotes = [];
+  for (const m of novelText.matchAll(/[“「]([^”」\r\n]{6,120})[”」]/gu)) {
+    const clean = stripCjkPunct(m[1]);
+    if (clean.length >= 6) quotes.push(clean);
+  }
+  return [...new Set(quotes)];
+}
+function extractScriptDeltaLines(scriptText) {
+  const results = [];
+  for (const line of scriptText.split(/\r?\n/u)) {
+    const trimmed = line.trim();
+    if (!trimmed.startsWith("△")) continue;
+    const colonIdx = trimmed.search(/[：:]/u);
+    if (colonIdx === -1) continue;
+    const spoken = trimmed.slice(colonIdx + 1).trim().replace(/^[“"「]|[”"」]$/gu, "");
+    const core = stripCjkPunct(spoken);
+    if (core.length >= 5) results.push({ raw: trimmed, core });
+  }
+  return results;
+}
+function containsCorePhrase(haystackClean, core) {
+  if (haystackClean.includes(core)) return true;
+  if (core.length >= 8) {
+    const head = core.slice(0, 6);
+    const tail = core.slice(-6);
+    return haystackClean.includes(head) || haystackClean.includes(tail);
+  }
+  return false;
+}
+function validateStage1AntiLaziness(episodes, opts) {
+  const gates = opts?.gates ?? resolveFolderQaGatesConfig({ workDir: opts?.workDir });
+  if (!gates.antiLaziness) return { errors: [], stats: { checkedNovelSlices: 0, minRetentionPct: 100 } };
+  const errors = [];
+  let checkedNovelSlices = 0;
+  let minRetentionPct = 100;
+  for (const ep of episodes) {
+    const label = `第 ${ep.number} 集（${ep.title}）`;
+    const text = (ep.script || "").trim();
+    const lazyHit = LAZY_SUMMARY_RE.exec(text);
+    if (lazyHit) {
+      errors.push(`${label} 出现偷懒概括套话「${lazyHit[0]}」，必须展开为具体可视动作与对白`);
+    }
+    const sceneSplits = text.split(/^\*{0,2}场次\*{0,2}[：:]/gmu).slice(1);
+    if (sceneSplits.length > 0) {
+      sceneSplits.forEach((block, idx) => {
+        const lines = block.split(/\r?\n/u).map((l) => l.trim()).filter(Boolean);
+        const bodyLines = lines.filter(
+          (l) => !/^(?:\*{0,2}(?:标题|场景|天气\/环境|人物|道具|生物|群众|音色|【台词字数】)\*{0,2}[：:]|【下一[段集]分镜承接】|={4,})/u.test(l)
+        );
+        const bodyChars = bodyLines.join("").length;
+        if (bodyChars < 55) {
+          errors.push(`${label} 第 ${idx + 1} 场正文描写过短（仅 ${bodyChars} 字），禁止空壳场次或一句话带过`);
+        }
+      });
+    }
+    if (opts?.workDir) {
+      const candidates = [
+        path4.join(opts.workDir, "episodes_src", `ep${String(ep.number).padStart(4, "0")}.txt`),
+        path4.join(opts.workDir, "episodes_src", `ep${String(ep.number).padStart(3, "0")}.txt`)
+      ];
+      const srcFile = candidates.find((fp) => fs4.existsSync(fp));
+      if (srcFile) {
+        const rawSrc = fs4.readFileSync(srcFile, "utf8");
+        const cleanSrc = rawSrc.replace(/^L\d+:\s?/gmu, "").trim();
+        if (cleanSrc.length >= 300) {
+          checkedNovelSlices++;
+          const ratio = text.length / cleanSrc.length;
+          if (ratio < 0.5) {
+            errors.push(
+              `${label} 疑似大幅删减压缩原著：原著切片 ${cleanSrc.length} 字，剧本仅 ${text.length} 字（保真比 ${(ratio * 100).toFixed(0)}% < 50% 下限）`
+            );
+          }
+          const quotes = extractDialogueQuotesFromNovel(cleanSrc);
+          if (quotes.length >= 3) {
+            const cleanScript = stripCjkPunct(text);
+            const missed = quotes.filter((q) => !containsCorePhrase(cleanScript, q));
+            const keptPct = Math.round((quotes.length - missed.length) / quotes.length * 100);
+            if (keptPct < minRetentionPct) minRetentionPct = keptPct;
+            if (keptPct < 65) {
+              errors.push(
+                `${label} 原著对白丢失过多：原著 ${quotes.length} 句对白仅保留 ${quotes.length - missed.length} 句（${keptPct}% < 65%），漏掉原句示例：「${missed[0].slice(0, 22)}…」`
+              );
+            }
+          }
+        }
+      }
+    }
+  }
+  return { errors, stats: { checkedNovelSlices, minRetentionPct } };
+}
+function extractDeclaredScriptAssetNames(scriptText) {
+  const found = /* @__PURE__ */ new Map();
+  const headerMap = [
+    { re: /^\*{0,2}人物\*{0,2}[：:]\s*(.+)$/gmu, kind: "character" },
+    { re: /^\*{0,2}场景\*{0,2}[：:]\s*(.+)$/gmu, kind: "scene" },
+    { re: /^\*{0,2}道具\*{0,2}[：:]\s*(.+)$/gmu, kind: "prop" },
+    { re: /^\*{0,2}生物\*{0,2}[：:]\s*(.+)$/gmu, kind: "creature" },
+    { re: /^\*{0,2}群众\*{0,2}[：:]\s*(.+)$/gmu, kind: "character" }
+  ];
+  for (const { re, kind } of headerMap) {
+    for (const m of scriptText.matchAll(re)) {
+      const tokens = m[1].split(/[、，,；;→/]|->/u).map((s) => s.replace(/^@+/u, "").replace(/[（(][^）)]*[）)]/gu, "").replace(/\*\*/gu, "").trim()).filter((s) => s && s !== "无" && s !== "暂无" && s !== "空" && !/^同上/u.test(s));
+      for (const name of tokens) {
+        const key = `${kind}:${normGateSceneKey(name)}`;
+        if (!found.has(key)) found.set(key, { kind, name });
+      }
+    }
+  }
+  return [...found.values()];
+}
+function validateStage2AntiLaziness(assets, opts) {
+  const gates = opts?.gates ?? resolveFolderQaGatesConfig();
+  if (!gates.antiLaziness) return { errors: [], declaredCount: 0 };
+  const errors = [];
+  for (const asset of assets) {
+    if (asset.kind === "audio" || asset.imageFile) continue;
+    const name = asset.name.trim();
+    const prompt = (asset.imagePrompt || "").trim();
+    const minLen = asset.kind === "character" ? 60 : asset.kind === "scene" ? 55 : 32;
+    if (prompt.length < minLen) {
+      errors.push(
+        `资产「${name}」（${asset.kind}）生图提示词过于简略（仅 ${prompt.length} 字 < ${minLen} 字下限），严禁偷懒只写标签，须补齐外观材质/空间陈设/光影细节`
+      );
+      continue;
+    }
+    const lazyHit = LAZY_SUMMARY_RE.exec(prompt);
+    if (lazyHit) {
+      errors.push(`资产「${name}」含偷懒省略词「${lazyHit[0]}」`);
+    }
+  }
+  let declaredCount = 0;
+  if (opts?.scriptText?.trim()) {
+    const declared = extractDeclaredScriptAssetNames(opts.scriptText);
+    declaredCount = declared.length;
+    if (declared.length > 0) {
+      const existingNorm = new Set(assets.map((a) => normGateSceneKey(a.name)));
+      const missing = declared.filter((d) => !existingNorm.has(normGateSceneKey(d.name)));
+      if (missing.length > 0) {
+        const sample = missing.slice(0, 8).map((m) => `${m.name}(${m.kind})`).join("、");
+        errors.push(
+          `剧本场头声明的出场资产有 ${missing.length} 项被漏提：${sample}${missing.length > 8 ? " 等" : ""}（严禁偷懒删减出场资产）`
+        );
+      }
+    }
+  }
+  return { errors, declaredCount };
+}
+function validateStage3AntiLazinessAndTailContinuity(episodes, opts) {
+  const gates = opts?.gates ?? resolveFolderQaGatesConfig();
+  const errors = [];
+  const knownScenesNorm = new Set((opts?.sceneAssetNames ?? []).map(normGateSceneKey));
+  for (const ep of episodes) {
+    for (const seg of ep.segments) {
+      const line = /^[ \t]*(?:[-*+][ \t]+)?\*{0,2}[【\[]?(?:场景|背景)[】\]]?\*{0,2}[ \t]*[：:][ \t]*(.+)$/mu.exec(seg.prompt || "")?.[1];
+      if (line) {
+        for (const m of line.matchAll(/@([^\s@，,。！？、；;：:（）()【】[\]「」]+)/gu)) {
+          knownScenesNorm.add(normGateSceneKey(m[1]));
+        }
+      }
+    }
+  }
+  let totalShots = 0;
+  let checkedDialogueLines = 0;
+  const sortedEps = [...episodes].sort((a, b) => a.number - b.number);
+  sortedEps.forEach((ep, epIdx) => {
+    const epLabel = `第 ${ep.number} 集`;
+    const nextEp = epIdx + 1 < sortedEps.length && sortedEps[epIdx + 1].number === ep.number + 1 ? sortedEps[epIdx + 1] : void 0;
+    const nextEpFirstPrompt = nextEp?.segments?.[0]?.prompt;
+    ep.segments.forEach((seg, idx) => {
+      const segLabel = `${epLabel}第 ${idx + 1} 段（${seg.title}）`;
+      const prompt = (seg.prompt || "").trim();
+      const dur = Number(seg.duration) || 15;
+      const minPromptChars = Math.max(120, Math.round(dur * 14));
+      if (gates.antiLaziness && prompt.length < minPromptChars) {
+        errors.push(
+          `${segLabel} 时长 ${dur}s 但分镜正文仅 ${prompt.length} 字（低于防偷懒下限 ${minPromptChars} 字），必须写清景别运镜、人物具体动作微表情与光影音效`
+        );
+      }
+      const lazyHit = gates.antiLaziness ? LAZY_SUMMARY_RE.exec(prompt) : null;
+      if (lazyHit) {
+        errors.push(`${segLabel} 含偷懒省略词「${lazyHit[0]}」`);
+      }
+      const shots = parseStoryboardShotSlices(prompt);
+      totalShots += shots.length;
+      if (gates.antiLaziness && dur >= 8 && shots.length > 0) {
+        const minShots = Math.max(2, Math.floor(dur / 6.5));
+        if (shots.length < minShots) {
+          errors.push(
+            `${segLabel} 时长 ${dur}s 仅拆了 ${shots.length} 个镜头（防偷懒要求至少 ${minShots} 镜，平均单镜不超过 6.5s），禁止用超长水镜头敷衍`
+          );
+        }
+      }
+      if (opts?.enforceTailGate !== false) {
+        if (gates.spatialBlockingAnchor || gates.forbidVagueBlocking) {
+          errors.push(...validateSegmentSpatialBlocking({
+            segLabel,
+            prompt,
+            shots,
+            checkSpatialAnchor: gates.spatialBlockingAnchor,
+            checkVagueCliche: gates.forbidVagueBlocking
+          }));
+        }
+        if (gates.tailOneSecondContinuity) {
+          const nextSeg = idx + 1 < ep.segments.length ? ep.segments[idx + 1] : void 0;
+          const tailErrors = validateSameSceneTailRuleBetweenSegments({
+            curLabel: segLabel,
+            curDuration: dur,
+            curPrompt: prompt,
+            nextLabel: nextSeg ? `${epLabel}第 ${idx + 2} 段` : nextEp ? `第 ${nextEp.number} 集第 1 段` : void 0,
+            nextPrompt: nextSeg ? nextSeg.prompt : nextEpFirstPrompt,
+            knownScenesNorm
+          });
+          errors.push(...tailErrors);
+        }
+      }
+    });
+    const epScript = (ep.script || "").trim() || opts?.scriptByEpisode?.get(ep.number) || "";
+    if (gates.antiLaziness && epScript) {
+      const deltaLines = extractScriptDeltaLines(epScript);
+      if (deltaLines.length > 0) {
+        checkedDialogueLines += deltaLines.length;
+        const allSegClean = stripCjkPunct(ep.segments.map((s) => s.prompt || "").join("\n"));
+        const missed = deltaLines.filter((d) => !containsCorePhrase(allSegClean, d.core));
+        const keptRatio = (deltaLines.length - missed.length) / deltaLines.length;
+        const requiredRatio = deltaLines.length <= 5 ? 1 : 0.85;
+        if (keptRatio + 1e-9 < requiredRatio) {
+          errors.push(
+            `${epLabel} 分镜偷删了剧本台词/OS：剧本共 ${deltaLines.length} 句 △ 台词/OS，分镜漏掉了 ${missed.length} 句（如：${missed.slice(0, 2).map((m) => m.raw.slice(0, 32)).join("；")}）`
+          );
+        }
+      }
+    }
+  });
+  return { errors, totalShots, checkedDialogueLines };
+}
+
 // .agents/skills/drama-plus-bridge/scripts/lib/standalone-style-and-schema.ts
 import { createHash } from "node:crypto";
-import fs3 from "node:fs";
+import fs5 from "node:fs";
 import os from "node:os";
-import path3 from "node:path";
+import path5 from "node:path";
 function normalizePackKey(value) {
   return value.normalize("NFKC").trim().toLowerCase().replace(/\s+/gu, "");
 }
@@ -414,13 +1118,13 @@ var BUILTIN_STYLE_SEEDS = [
 ];
 function readCachedStylePresets(cwd = process.cwd()) {
   const candidates = [
-    path3.join(cwd, ".drama-bridge-cache.json"),
-    path3.join(os.homedir(), ".config", "drama-plus-bridge", "style-cache.json")
+    path5.join(cwd, ".drama-bridge-cache.json"),
+    path5.join(os.homedir(), ".config", "drama-plus-bridge", "style-cache.json")
   ];
   for (const fp of candidates) {
-    if (!fs3.existsSync(fp)) continue;
+    if (!fs5.existsSync(fp)) continue;
     try {
-      const parsed = JSON.parse(fs3.readFileSync(fp, "utf8"));
+      const parsed = JSON.parse(fs5.readFileSync(fp, "utf8"));
       if (Array.isArray(parsed.stylePresets) && parsed.stylePresets.length > 0) {
         return parsed.stylePresets.filter(
           (s) => Boolean(s && typeof s === "object" && typeof s.name === "string")
@@ -438,19 +1142,19 @@ function readCachedStylePresets(cwd = process.cwd()) {
   return [];
 }
 function saveCachedStylePresets(presets, cwd = process.cwd()) {
-  const localPath = path3.join(cwd, ".drama-bridge-cache.json");
+  const localPath = path5.join(cwd, ".drama-bridge-cache.json");
   try {
     let existing = {};
-    if (fs3.existsSync(localPath)) {
-      existing = JSON.parse(fs3.readFileSync(localPath, "utf8"));
+    if (fs5.existsSync(localPath)) {
+      existing = JSON.parse(fs5.readFileSync(localPath, "utf8"));
     }
-    fs3.writeFileSync(localPath, JSON.stringify({ ...existing, updatedAt: (/* @__PURE__ */ new Date()).toISOString(), stylePresets: presets }, null, 2), "utf8");
+    fs5.writeFileSync(localPath, JSON.stringify({ ...existing, updatedAt: (/* @__PURE__ */ new Date()).toISOString(), stylePresets: presets }, null, 2), "utf8");
   } catch {
   }
   try {
-    const globalDir = path3.join(os.homedir(), ".config", "drama-plus-bridge");
-    fs3.mkdirSync(globalDir, { recursive: true });
-    fs3.writeFileSync(path3.join(globalDir, "style-cache.json"), JSON.stringify({ updatedAt: (/* @__PURE__ */ new Date()).toISOString(), stylePresets: presets }, null, 2), "utf8");
+    const globalDir = path5.join(os.homedir(), ".config", "drama-plus-bridge");
+    fs5.mkdirSync(globalDir, { recursive: true });
+    fs5.writeFileSync(path5.join(globalDir, "style-cache.json"), JSON.stringify({ updatedAt: (/* @__PURE__ */ new Date()).toISOString(), stylePresets: presets }, null, 2), "utf8");
   } catch {
   }
 }
@@ -606,7 +1310,7 @@ function findUnnegatedForbiddenTerm(prompt, forbiddenTerms) {
   }
   return void 0;
 }
-function validateStandaloneStage1Gate(episodes) {
+function validateStandaloneStage1Gate(episodes, opts) {
   const errors = [];
   if (!episodes.length) errors.push("剧本包为空：未包含任何分集");
   const seenNums = /* @__PURE__ */ new Set();
@@ -627,6 +1331,9 @@ function validateStandaloneStage1Gate(episodes) {
     const leak = DIALOGUE_COSTUME_LEAK_RE.exec(text);
     DIALOGUE_COSTUME_LEAK_RE.lastIndex = 0;
     if (leak) errors.push(`${label} 口播台词内疑似混入「_服装」资产后缀：${leak[0].slice(0, 42)}`);
+  }
+  if (!errors.length) {
+    errors.push(...validateStage1AntiLaziness(episodes, opts).errors);
   }
   if (errors.length) {
     throw new Error(`阶段 1 剧本包硬门禁拦截（共 ${errors.length} 处错误，已阻止打包/推送）：
@@ -656,6 +1363,9 @@ function validateStandaloneStage2Gate(assets, opts) {
         if (hitTerm) errors.push(`资产「${name}」与本剧锁定画风「${opts?.styleProfile?.name}」串台（混入冲突媒介词「${hitTerm}」）`);
       }
     }
+  }
+  if (!errors.length) {
+    errors.push(...validateStage2AntiLaziness(assets, { scriptText: opts?.scriptText }).errors);
   }
   if (errors.length) {
     throw new Error(`阶段 2 资产包硬门禁拦截（共 ${errors.length} 处错误，已阻止打包/推送）：
@@ -721,6 +1431,12 @@ function validateStandaloneStage3Gate(episodes, opts) {
       }
     });
   }
+  if (!errors.length) {
+    errors.push(...validateStage3AntiLazinessAndTailContinuity(episodes, {
+      sceneAssetNames: opts?.sceneAssetNames ?? void 0,
+      scriptByEpisode: opts?.scriptByEpisode
+    }).errors);
+  }
   if (errors.length) {
     throw new Error(`阶段 3 分镜包硬门禁拦截（共 ${errors.length} 处错误，已阻止打包/推送）：
 - ${errors.join("\n- ")}`);
@@ -743,19 +1459,22 @@ function assertStandalonePackPassesAllGates(pack, extraStyles) {
   }
   if (hasAssets) validateStandaloneStage2Gate(pack.assets, { styleProfile });
   if (hasEpisodes && !hasSegments) validateStandaloneStage1Gate(pack.episodes);
-  if (hasSegments) validateStandaloneStage3Gate(pack.episodes, { styleProfile });
+  if (hasSegments) {
+    const sceneAssetNames = pack.assets.filter((a) => a.kind === "scene").map((a) => a.name);
+    validateStandaloneStage3Gate(pack.episodes, { styleProfile, sceneAssetNames });
+  }
 }
 function buildStandaloneStage1Pack(params) {
   const style = resolveStandaloneStylePreset(params.styleQuery, params.extraStyles);
-  fs4.mkdirSync(params.workDir, { recursive: true });
-  const mergedScriptPath = params.scriptPath ? path4.resolve(params.scriptPath) : path4.join(params.workDir, `${params.dramaName}_标准剧本.md`);
+  fs6.mkdirSync(params.workDir, { recursive: true });
+  const mergedScriptPath = params.scriptPath ? path6.resolve(params.scriptPath) : path6.join(params.workDir, `${params.dramaName}_标准剧本.md`);
   if (!params.scriptPath) {
-    const epFiles = fs4.readdirSync(params.workDir).filter((f) => /^ep\d{3,4}\.md$/u.test(f)).sort((a, b) => a.localeCompare(b));
+    const epFiles = fs6.readdirSync(params.workDir).filter((f) => /^ep\d{3,4}\.md$/u.test(f)).sort((a, b) => a.localeCompare(b));
     if (!epFiles.length) throw new Error(`目录 ${params.workDir} 下未找到任何 epNNN.md 分集剧本文件`);
-    const merged = epFiles.map((f) => fs4.readFileSync(path4.join(params.workDir, f), "utf8").trim()).filter(Boolean).join("\n\n") + "\n";
-    fs4.writeFileSync(mergedScriptPath, merged, "utf8");
+    const merged = epFiles.map((f) => fs6.readFileSync(path6.join(params.workDir, f), "utf8").trim()).filter(Boolean).join("\n\n") + "\n";
+    fs6.writeFileSync(mergedScriptPath, merged, "utf8");
   }
-  const episodes = parseStandardScriptEpisodes(fs4.readFileSync(mergedScriptPath, "utf8"));
+  const episodes = parseStandardScriptEpisodes(fs6.readFileSync(mergedScriptPath, "utf8"));
   if (!episodes.length) throw new Error(`未在 ${mergedScriptPath} 中识别到标准「第N集：标题」分集结构`);
   const validated = assertValidDramaPackSchema({
     schema: "drama-pack-v1",
@@ -771,22 +1490,22 @@ function buildStandaloneStage1Pack(params) {
       segments: []
     }))
   });
-  validateStandaloneStage1Gate(validated.episodes);
-  const packPath = params.outPackPath ? path4.resolve(params.outPackPath) : path4.join(params.workDir, `${params.dramaName}_01_剧本包.drama-pack.json`);
-  fs4.writeFileSync(packPath, JSON.stringify(validated, null, 2), "utf8");
+  validateStandaloneStage1Gate(validated.episodes, { workDir: params.workDir });
+  const packPath = params.outPackPath ? path6.resolve(params.outPackPath) : path6.join(params.workDir, `${params.dramaName}_01_剧本包.drama-pack.json`);
+  fs6.writeFileSync(packPath, JSON.stringify(validated, null, 2), "utf8");
   return { packPath, mergedScriptPath, episodeCount: episodes.length, styleName: style.name };
 }
 var memberHash = (a) => createHash2("sha256").update(`${a.kind}:${normalizePackKey(a.assetIdentity || a.name)}`).digest("hex");
 function loadRawAssetSpecs(absInput) {
   const rawItems = [];
   const loadJsonFile = (fp) => {
-    const parsed = JSON.parse(fs4.readFileSync(fp, "utf8"));
+    const parsed = JSON.parse(fs6.readFileSync(fp, "utf8"));
     const arr = Array.isArray(parsed) ? parsed : Array.isArray(parsed?.assets) ? parsed.assets : [];
     for (const item of arr) if (item && typeof item === "object") rawItems.push(item);
   };
-  if (fs4.statSync(absInput).isDirectory()) {
-    for (const f of fs4.readdirSync(absInput).filter((n) => n.endsWith(".json")).sort()) {
-      loadJsonFile(path4.join(absInput, f));
+  if (fs6.statSync(absInput).isDirectory()) {
+    for (const f of fs6.readdirSync(absInput).filter((n) => n.endsWith(".json")).sort()) {
+      loadJsonFile(path6.join(absInput, f));
     }
   } else {
     loadJsonFile(absInput);
@@ -796,7 +1515,7 @@ function loadRawAssetSpecs(absInput) {
 }
 function buildStandaloneStage2Pack(params) {
   const style = params.styleQuery?.trim() ? resolveStandaloneStylePreset(params.styleQuery, params.extraStyles) : void 0;
-  const rawItems = loadRawAssetSpecs(path4.resolve(params.assetsInputPath));
+  const rawItems = loadRawAssetSpecs(path6.resolve(params.assetsInputPath));
   const byKey = /* @__PURE__ */ new Map();
   const violations = [];
   for (const item of rawItems) {
@@ -834,16 +1553,21 @@ function buildStandaloneStage2Pack(params) {
 - ${violations.join("\n- ")}`);
   const assets = [...byKey.values()];
   const ready = [];
-  const candidateScript = params.scriptPath ? path4.resolve(params.scriptPath) : path4.join(params.workDir, `${params.dramaName}_标准剧本.md`);
-  if (fs4.existsSync(candidateScript)) {
-    for (const ep of parseStandardScriptEpisodes(fs4.readFileSync(candidateScript, "utf8"))) {
+  const candidateScript = params.scriptPath ? path6.resolve(params.scriptPath) : path6.join(params.workDir, `${params.dramaName}_标准剧本.md`);
+  let scopedScriptText;
+  if (fs6.existsSync(candidateScript)) {
+    const rawScriptFile = fs6.readFileSync(candidateScript, "utf8");
+    const parsedEps = parseStandardScriptEpisodes(rawScriptFile);
+    const coveredNums = new Set(assets.flatMap((a) => a.episodeNumbers ?? []));
+    scopedScriptText = coveredNums.size > 0 ? parsedEps.filter((ep) => coveredNums.has(ep.number)).map((ep) => ep.script).join("\n\n") : rawScriptFile;
+    for (const ep of parsedEps) {
       const epAssets = assets.filter((a) => a.episodeNumbers?.includes(ep.number));
       if (epAssets.length > 0) {
         ready.push({ number: ep.number, digest: episodeAssetSourceDigest(ep.script.trim()), members: epAssets.map(memberHash) });
       }
     }
   }
-  fs4.mkdirSync(params.workDir, { recursive: true });
+  fs6.mkdirSync(params.workDir, { recursive: true });
   const validated = assertValidDramaPackSchema({
     schema: "drama-pack-v1",
     project: {
@@ -854,41 +1578,46 @@ function buildStandaloneStage2Pack(params) {
     assets,
     episodes: []
   });
-  validateStandaloneStage2Gate(validated.assets, { styleProfile: style ? deriveStoryboardStyleProfile(style) : null });
-  const packPath = params.outPackPath ? path4.resolve(params.outPackPath) : path4.join(params.workDir, `${params.dramaName}_02_资产包.drama-pack.json`);
-  fs4.writeFileSync(packPath, JSON.stringify(validated, null, 2), "utf8");
+  validateStandaloneStage2Gate(validated.assets, {
+    styleProfile: style ? deriveStoryboardStyleProfile(style) : null,
+    scriptText: scopedScriptText
+  });
+  const packPath = params.outPackPath ? path6.resolve(params.outPackPath) : path6.join(params.workDir, `${params.dramaName}_02_资产包.drama-pack.json`);
+  fs6.writeFileSync(packPath, JSON.stringify(validated, null, 2), "utf8");
   return { packPath, assetCount: assets.length, readyEpisodes: ready.length, styleName: style?.name ?? "Skill 原生直通" };
 }
 function buildStandaloneStage3Pack(params) {
-  const absMerged = path4.resolve(params.mergedStoryboardPath);
+  const absMerged = path6.resolve(params.mergedStoryboardPath);
   const rawList = [];
-  if (fs4.statSync(absMerged).isDirectory()) {
-    for (const f of fs4.readdirSync(absMerged).filter((n) => n.endsWith(".json")).sort()) {
-      const obj = JSON.parse(fs4.readFileSync(path4.join(absMerged, f), "utf8"));
+  if (fs6.statSync(absMerged).isDirectory()) {
+    for (const f of fs6.readdirSync(absMerged).filter((n) => n.endsWith(".json")).sort()) {
+      const obj = JSON.parse(fs6.readFileSync(path6.join(absMerged, f), "utf8"));
       if (Array.isArray(obj.episodes)) rawList.push(...obj.episodes);
       else rawList.push(obj);
     }
   } else {
-    const raw = JSON.parse(fs4.readFileSync(absMerged, "utf8"));
+    const raw = JSON.parse(fs6.readFileSync(absMerged, "utf8"));
     if (!Array.isArray(raw.episodes) || !raw.episodes.length) {
       throw new Error(`合并分镜文件 ${absMerged} 中未包含任何 episodes`);
     }
     rawList.push(...raw.episodes);
   }
   const scriptByNum = /* @__PURE__ */ new Map();
-  for (const cand of [path4.join(params.workDir, "episodes-input.md"), path4.join(params.workDir, `${params.dramaName}_标准剧本.md`)]) {
-    if (!fs4.existsSync(cand)) continue;
-    for (const ep of parseStandardScriptEpisodes(fs4.readFileSync(cand, "utf8"))) {
+  for (const cand of [path6.join(params.workDir, "episodes-input.md"), path6.join(params.workDir, `${params.dramaName}_标准剧本.md`)]) {
+    if (!fs6.existsSync(cand)) continue;
+    for (const ep of parseStandardScriptEpisodes(fs6.readFileSync(cand, "utf8"))) {
       if (!scriptByNum.has(ep.number)) scriptByNum.set(ep.number, { title: ep.title, script: ep.script.trim() });
     }
   }
   let whitelistNames = null;
+  let sceneAssetNames = null;
   let savedWhitelistStyle = null;
-  const wlFile = path4.join(params.workDir, "storyboard-out", "_pipeline", "project_assets_whitelist.json");
-  if (fs4.existsSync(wlFile)) {
+  const wlFile = path6.join(params.workDir, "storyboard-out", "_pipeline", "project_assets_whitelist.json");
+  if (fs6.existsSync(wlFile)) {
     try {
-      const wlRaw = JSON.parse(fs4.readFileSync(wlFile, "utf8"));
+      const wlRaw = JSON.parse(fs6.readFileSync(wlFile, "utf8"));
       whitelistNames = (wlRaw.assets ?? []).map((a) => String(a.name || "").trim()).filter(Boolean);
+      sceneAssetNames = (wlRaw.assets ?? []).filter((a) => a.kind === "scene" && a.name).map((a) => String(a.name));
       if (wlRaw.styleProfile) savedWhitelistStyle = wlRaw.styleProfile;
     } catch {
     }
@@ -917,7 +1646,7 @@ function buildStandaloneStage3Pack(params) {
       }))
     };
   }).sort((a, b) => a.number - b.number);
-  fs4.mkdirSync(params.workDir, { recursive: true });
+  fs6.mkdirSync(params.workDir, { recursive: true });
   const validated = assertValidDramaPackSchema({
     schema: "drama-pack-v1",
     project: {
@@ -927,37 +1656,957 @@ function buildStandaloneStage3Pack(params) {
     assets: [],
     episodes
   });
-  validateStandaloneStage3Gate(validated.episodes, { whitelistNames, styleProfile: activeStyleProfile });
-  const packPath = params.outPackPath ? path4.resolve(params.outPackPath) : path4.join(params.workDir, `${params.dramaName}_03_分镜包.drama-pack.json`);
-  fs4.writeFileSync(packPath, JSON.stringify(validated, null, 2), "utf8");
+  const scriptOnlyMap = /* @__PURE__ */ new Map();
+  for (const [k, v] of scriptByNum.entries()) scriptOnlyMap.set(k, v.script);
+  validateStandaloneStage3Gate(validated.episodes, {
+    whitelistNames,
+    sceneAssetNames,
+    scriptByEpisode: scriptOnlyMap,
+    styleProfile: activeStyleProfile
+  });
+  const packPath = params.outPackPath ? path6.resolve(params.outPackPath) : path6.join(params.workDir, `${params.dramaName}_03_分镜包.drama-pack.json`);
+  fs6.writeFileSync(packPath, JSON.stringify(validated, null, 2), "utf8");
   return { packPath, episodeCount: episodes.length, segmentCount };
 }
 
 // .agents/skills/drama-plus-bridge/scripts/lib/standalone-project-ops.ts
-import { randomUUID as randomUUID3 } from "node:crypto";
+import { randomUUID as randomUUID4 } from "node:crypto";
+import fs13 from "node:fs";
+import path13 from "node:path";
+
+// .agents/skills/drama-plus-bridge/scripts/lib/asset-spatial-brief.ts
 import fs7 from "node:fs";
 import path7 from "node:path";
+function extractAssetSpatialReferenceSummary(kind, rawPrompt) {
+  let text = String(rawPrompt || "").trim();
+  if (!text) return "";
+  text = text.replace(/^\[0\.[^\]]*\][^\n]*\r?\n?/u, "");
+  text = text.replace(/^【正向提示词】\s*/u, "").replace(/^(?:16:9|1:1|9:16|4:3|3:2)[^，,。；\n]{0,36}?(?:三宫格|三视图|单体|群像)?设定图[，,。；\s]*/u, "").replace(/\s+/gu, " ").trim();
+  const maxChars = kind === "scene" ? 240 : kind === "prop" || kind === "creature" ? 160 : 120;
+  return text.length > maxChars ? `${text.slice(0, maxChars - 1)}…` : text;
+}
+function renderStyleAndAssetsSection(params) {
+  const { heading, styleProfile, items, tipLine, maxSpatialEntries } = params;
+  const sceneItems = items.filter((i) => i.kind === "scene" && i.spatialRef);
+  const propItems = items.filter((i) => (i.kind === "prop" || i.kind === "creature") && i.spatialRef);
+  const cap = maxSpatialEntries ?? Number.POSITIVE_INFINITY;
+  const lines = [
+    `# ${heading}`,
+    ...tipLine ? [`> ${tipLine}`, ""] : [],
+    `- **视觉类型**：${styleProfile.name}（\`${styleProfile.mode}\`）`,
+    `- **常规段必用画质头**：\`${styleProfile.qualityHeader}\``,
+    `- **战斗/战损段画质头**：\`${styleProfile.combatQualityHeader}\``,
+    `- **特效与打斗铁律**：${styleProfile.vfxDirective}`,
+    ...styleProfile.forbiddenTerms.length ? [`- **反串风禁用词**：${styleProfile.forbiddenTerms.join(" / ")}`] : [],
+    "",
+    `## 真实资产白名单（共 ${items.length} 项，分镜内所有 @资产名 必须 100% 命中下表）`,
+    ...items.map((i) => `- \`@${i.name}\` (${i.kind}${i.hasImage ? " · 已生图" : " · 待生图"})`)
+  ];
+  if (sceneItems.length > 0 || propItems.length > 0) {
+    const shownScenes = sceneItems.slice(0, cap);
+    const remainingCap = Math.max(0, cap - shownScenes.length);
+    const shownProps = propItems.slice(0, remainingCap);
+    lines.push(
+      "",
+      "## 场景与关键道具空间参考基准（排分镜立「空间站位基准」必对齐，严禁编造相反陈设方位）",
+      ...shownScenes.map((s) => `- **场景 \`@${s.name}\`**：${s.spatialRef}`),
+      ...shownProps.map((p) => `- **${p.kind === "creature" ? "生物" : "道具"} \`@${p.name}\`**：${p.spatialRef}`)
+    );
+    const omitted = sceneItems.length - shownScenes.length + (propItems.length - shownProps.length);
+    if (omitted > 0) {
+      lines.push(`- *（其余 ${omitted} 项跨集资产已按单集拆分至 \`ep_briefs/epNNN_brief.md\`，写哪集只读哪集以节省 Token）*`);
+    }
+  }
+  return `${lines.join("\n")}
+`;
+}
+function formatProjectAssetsBriefMarkdown(params) {
+  const isLargeProject = params.items.length > 36 && params.hasPerEpisodeBriefs;
+  return renderStyleAndAssetsSection({
+    heading: `《${params.projectTitle}》项目锁定画风与真实资产白名单`,
+    styleProfile: params.styleProfile,
+    items: params.items,
+    tipLine: params.hasPerEpisodeBriefs ? "【省 Token 懒加载提示】生第 N 集分镜或派只读子 Agent 检查第 N 集时，请直接只读单集精简包 `storyboard-out/_pipeline/ep_briefs/epNNN_brief.md` + `scripts-live/epNNN.md`，无需加载全剧几十集剧本与未出场资产！" : void 0,
+    maxSpatialEntries: isLargeProject ? 36 : void 0
+  });
+}
+function writePerEpisodeAssetBriefs(params) {
+  const epBriefDir = path7.join(params.pipelineDir, "ep_briefs");
+  fs7.mkdirSync(epBriefDir, { recursive: true });
+  const written = [];
+  params.episodes.forEach((ep, idx) => {
+    const epNum = ep.number ?? idx + 1;
+    const script = ep.script?.trim() || ep.confirmedScript?.trim() || "";
+    if (!script) return;
+    const matched = params.items.filter((item) => {
+      if (item.sourceEpisodes?.includes(epNum)) return true;
+      if (script.includes(item.name)) return true;
+      const baseName = item.name.split("_")[0]?.replace(/（群众）|\(群众\)/gu, "").trim();
+      return Boolean(baseName && baseName.length >= 2 && script.includes(baseName));
+    });
+    const scopedItems = matched.length > 0 ? matched : params.items;
+    const pad = String(epNum).padStart(3, "0");
+    const outFile = path7.join(epBriefDir, `ep${pad}_brief.md`);
+    fs7.writeFileSync(
+      outFile,
+      renderStyleAndAssetsSection({
+        heading: `《${params.projectTitle}》第 ${epNum} 集专属出场资产与空间参考简报（仅含本集关联 ${scopedItems.length}/${params.items.length} 项）`,
+        styleProfile: params.styleProfile,
+        items: scopedItems
+      }),
+      "utf8"
+    );
+    written.push(outFile);
+  });
+  return written;
+}
+
+// .agents/skills/drama-plus-bridge/scripts/lib/standalone-live-patch.ts
+import { randomUUID } from "node:crypto";
+import fs10 from "node:fs";
+import path10 from "node:path";
+
+// .agents/skills/drama-plus-bridge/scripts/lib/storyboard-dialogue-lock.ts
+import fs8 from "node:fs";
+import path8 from "node:path";
+var MENTION_RE2 = /@([^\s@，,。！？、；;：:（）()【】[\]「」『』“”"'《》<>｜|]+)/gu;
+var SILENT_VALUE_RE = /^(?:无|无台词|无对白|无旁白|静音|空|none|n\/a)[。.！!；;\s]*$/iu;
+function normalizeSpokenVerbatim(raw) {
+  return raw.trim().replace(/^[「『“"']+|[」』”"']+$/gu, "").normalize("NFKC").replace(/\s+/gu, " ").trim();
+}
+function normalizeSpeakerKey(raw) {
+  const clean = raw.replace(/^@+/u, "").replace(/[（(][^）)]*[）)]/gu, "").replace(/\*\*/gu, "").trim();
+  return normGateSceneKey(clean);
+}
+function extractOrderedDialoguesFromSegment(prompt, segmentIndex = 0) {
+  const entries = [];
+  const lines = String(prompt || "").split(/\r?\n/u);
+  for (const rawLine of lines) {
+    const line = rawLine.trim();
+    if (!line) continue;
+    const tagMatch = /^(?:[-*+]\s*)?\*{0,2}[【\[](台词|对白|旁白|独白|内心独白|角色台词|配音台词)[】\]]\*{0,2}\s*[：:]\s*(.+)$/u.exec(line);
+    if (tagMatch) {
+      const tagKind = tagMatch[1];
+      const rest = tagMatch[2].trim();
+      if (SILENT_VALUE_RE.test(rest)) continue;
+      const isTagOs = /旁白|独白/u.test(tagKind) || /[(（\[【][^）)\]】]*(?:OS|内心独白|独白|旁白|画外音)[^）)\]】]*[)）】\]]/iu.test(rest);
+      const speakerMention = /@([^\s@，,。！？、；;：:（）()【】[\]「」『』“”"'｜|]+)/u.exec(rest)?.[1] || "";
+      const quoted = [...rest.matchAll(/「([^」]+)」|『([^』]+)』|“([^”]+)”|"([^"]+)"/gu)].map((m) => (m[1] ?? m[2] ?? m[3] ?? m[4] ?? "").trim()).filter(Boolean);
+      if (quoted.length > 0) {
+        for (const q of quoted) {
+          const spokenNorm = normalizeSpokenVerbatim(q);
+          if (!spokenNorm || SILENT_VALUE_RE.test(spokenNorm)) continue;
+          entries.push({
+            segmentIndex,
+            speakerNorm: normalizeSpeakerKey(speakerMention),
+            isOsOrVo: isTagOs,
+            spokenNorm,
+            rawPreview: q.slice(0, 60)
+          });
+        }
+      } else {
+        const parts = rest.split(/[｜|]/u).map((s) => s.trim()).filter(Boolean);
+        const candidate = parts.find(
+          (p) => !/^\d+(?:\.\d+)?\s*[-–~]\s*\d+/u.test(p) && !/^@/u.test(p) && !SILENT_VALUE_RE.test(p)
+        ) ?? rest;
+        const spokenNorm = normalizeSpokenVerbatim(candidate);
+        if (spokenNorm && !SILENT_VALUE_RE.test(spokenNorm)) {
+          entries.push({
+            segmentIndex,
+            speakerNorm: normalizeSpeakerKey(speakerMention),
+            isOsOrVo: isTagOs,
+            spokenNorm,
+            rawPreview: candidate.slice(0, 60)
+          });
+        }
+      }
+      continue;
+    }
+    const deltaMatch = /^△\s*([^：:\n]+?)\s*[：:]\s*(.+)$/u.exec(line);
+    if (deltaMatch) {
+      const head = deltaMatch[1].trim();
+      const speechRaw = deltaMatch[2].trim();
+      if (SILENT_VALUE_RE.test(speechRaw)) continue;
+      const isOsOrVo = /[(（][^）)]*(?:OS|独白|旁白|画外音)[^）)]*[)）]/iu.test(head);
+      const spokenNorm = normalizeSpokenVerbatim(speechRaw);
+      if (!spokenNorm) continue;
+      entries.push({
+        segmentIndex,
+        speakerNorm: normalizeSpeakerKey(head),
+        isOsOrVo,
+        spokenNorm,
+        rawPreview: speechRaw.slice(0, 60)
+      });
+    }
+  }
+  return entries;
+}
+function assertZeroDialogueMutationBetweenPrompts(beforePrompt, afterPrompt, label = "分镜片段") {
+  const beforeList = extractOrderedDialoguesFromSegment(beforePrompt, 1);
+  const afterList = extractOrderedDialoguesFromSegment(afterPrompt, 1);
+  if (beforeList.length !== afterList.length) {
+    throw new Error(
+      `[剧情/台词保护锁拦截] ${label} 台词/OS 句数发生变化（修前 ${beforeList.length} 句 vs 修后 ${afterList.length} 句）！反穿帮调整唯一铁律：严禁增删、合并或漏掉任何一句台词`
+    );
+  }
+  for (let i = 0; i < beforeList.length; i++) {
+    const b = beforeList[i];
+    const a = afterList[i];
+    if (b.spokenNorm !== a.spokenNorm) {
+      throw new Error(
+        `[剧情/台词保护锁拦截] ${label} 第 ${i + 1} 句台词正文被改动！反穿帮只准调整站位与镜头衔接，严禁改动台词一字一句：
+  修前：「${b.rawPreview}」
+  修后：「${a.rawPreview}」`
+      );
+    }
+    if (b.speakerNorm && a.speakerNorm && b.speakerNorm !== a.speakerNorm) {
+      throw new Error(
+        `[剧情/台词保护锁拦截] ${label} 第 ${i + 1} 句台词「${b.rawPreview}」的说话人被篡改（${b.speakerNorm} -> ${a.speakerNorm}）`
+      );
+    }
+    if (b.isOsOrVo !== a.isOsOrVo) {
+      throw new Error(
+        `[剧情/台词保护锁拦截] ${label} 第 ${i + 1} 句台词「${b.rawPreview}」的口播/内心OS属性被篡改`
+      );
+    }
+  }
+  return { dialogueCount: afterList.length };
+}
+function parseComparableSegmentsFromContent(rawContent, hintExt = "") {
+  const trimmed = rawContent.trim();
+  if (!trimmed) throw new Error("分镜文件内容为空");
+  if (hintExt === ".json" || trimmed.startsWith("{") || trimmed.startsWith("[")) {
+    const parsed = JSON.parse(trimmed);
+    if (Array.isArray(parsed)) {
+      return parsed.map((s, i) => ({
+        title: String(s?.title || `第${i + 1}段`),
+        duration: Number(s?.duration) || 15,
+        prompt: String(s?.prompt || "")
+      }));
+    }
+    const obj = parsed;
+    if (Array.isArray(obj.segments)) {
+      return obj.segments.map((s, i) => ({
+        title: String(s?.title || `第${i + 1}段`),
+        duration: Number(s?.duration) || 15,
+        prompt: String(s?.prompt || "")
+      }));
+    }
+    if (Array.isArray(obj.episodes)) {
+      const out = [];
+      for (const ep of obj.episodes) {
+        const epNum = Number(ep?.number) || 1;
+        for (const [sIdx, s] of (ep?.segments ?? []).entries()) {
+          out.push({
+            title: `第${epNum}集-第${sIdx + 1}段（${String(s?.title || "")}）`,
+            duration: Number(s?.duration) || 15,
+            prompt: String(s?.prompt || "")
+          });
+        }
+      }
+      return out;
+    }
+  }
+  const segHeaderRe = /^(?:###?\s*)?(?:第\s*\d+\s*集\s*[-·]\s*第\s*\d+\s*段[^\n]*|分镜\s*\d+\s*[（(｜|][^\n]*)/gmu;
+  const matches = [...trimmed.matchAll(segHeaderRe)];
+  if (matches.length === 0) {
+    return [{ title: "第1段", duration: 15, prompt: trimmed }];
+  }
+  return matches.map((m, idx) => {
+    const start = m.index;
+    const end = idx + 1 < matches.length ? matches[idx + 1].index : trimmed.length;
+    const head = m[0].trim();
+    const durMatch = /(\d+(?:\.\d+)?)\s*(?:秒|s)\b/iu.exec(head);
+    return {
+      title: head.slice(0, 48),
+      duration: durMatch ? Number.parseFloat(durMatch[1]) : 15,
+      prompt: trimmed.slice(start, end).trim()
+    };
+  });
+}
+function countNonTailPlotShots(prompt) {
+  const shots = parseStoryboardShotSlices(prompt);
+  if (shots.length <= 1) return shots.length;
+  const last = shots[shots.length - 1];
+  const isSilent1sTail = last.durationSec !== null && last.durationSec >= 0.75 && last.durationSec <= 1.55 && TAIL_PANORAMIC_CUE_RE.test(last.body) && extractOrderedDialoguesFromSegment(last.body).length === 0;
+  return isSilent1sTail ? shots.length - 1 : shots.length;
+}
+function extractDeclaredCharacterSet(prompt) {
+  const line = /^[ \t]*(?:[-*+][ \t]+)?\*{0,2}[【\[]?(?:人物|角色)[】\]]?\*{0,2}[ \t]*[：:][ \t]*(.+)$/mu.exec(prompt)?.[1];
+  if (!line) return /* @__PURE__ */ new Set();
+  return new Set([...line.matchAll(MENTION_RE2)].map((m) => normGateSceneKey(m[1])).filter(Boolean));
+}
+function verifyBlockingFixFiles(params) {
+  const absBefore = path8.resolve(params.beforePath);
+  const absAfter = path8.resolve(params.afterPath);
+  if (!fs8.existsSync(absBefore)) throw new Error(`未找到修前初稿文件：${absBefore}`);
+  if (!fs8.existsSync(absAfter)) throw new Error(`未找到修穿帮后文件：${absAfter}`);
+  const beforeSegs = parseComparableSegmentsFromContent(fs8.readFileSync(absBefore, "utf8"), path8.extname(absBefore).toLowerCase());
+  const afterSegs = parseComparableSegmentsFromContent(fs8.readFileSync(absAfter, "utf8"), path8.extname(absAfter).toLowerCase());
+  if (beforeSegs.length !== afterSegs.length) {
+    throw new Error(
+      `[剧情/台词保护锁拦截] 分镜段落数量被改变（修前 ${beforeSegs.length} 段 vs 修后 ${afterSegs.length} 段）！反穿帮子 Agent 严禁合并、删减或拆分原有分镜段落`
+    );
+  }
+  const knownScenesNorm = /* @__PURE__ */ new Set();
+  for (const s of afterSegs) {
+    const line = /^[ \t]*(?:[-*+][ \t]+)?\*{0,2}[【\[]?(?:场景|背景)[】\]]?\*{0,2}[ \t]*[：:][ \t]*(.+)$/mu.exec(s.prompt)?.[1];
+    if (line) {
+      for (const m of line.matchAll(MENTION_RE2)) knownScenesNorm.add(normGateSceneKey(m[1]));
+    }
+  }
+  let verifiedDialogueLines = 0;
+  const gateErrors = [];
+  for (let i = 0; i < afterSegs.length; i++) {
+    const bSeg = beforeSegs[i];
+    const aSeg = afterSegs[i];
+    const label = `第 ${i + 1} 段（${aSeg.title}）`;
+    const { dialogueCount } = assertZeroDialogueMutationBetweenPrompts(bSeg.prompt, aSeg.prompt, label);
+    verifiedDialogueLines += dialogueCount;
+    const bPlotShots = countNonTailPlotShots(bSeg.prompt);
+    const aPlotShots = countNonTailPlotShots(aSeg.prompt);
+    if (bPlotShots >= 2 && aPlotShots < bPlotShots) {
+      throw new Error(
+        `[剧情/台词保护锁拦截] ${label} 原有剧情镜头被删减合并（修前 ${bPlotShots} 个剧情镜 -> 修后 ${aPlotShots} 个剧情镜），反穿帮严禁删减剧情动作节拍`
+      );
+    }
+    const bChars = extractDeclaredCharacterSet(bSeg.prompt);
+    const aChars = extractDeclaredCharacterSet(aSeg.prompt);
+    for (const c of bChars) {
+      if (!aChars.has(c)) {
+        throw new Error(`[剧情/台词保护锁拦截] ${label} 原有出场人物「${c}」在修穿帮后被删掉，严禁删改出场角色`);
+      }
+    }
+    const shots = parseStoryboardShotSlices(aSeg.prompt);
+    gateErrors.push(...validateSegmentSpatialBlocking({ segLabel: label, prompt: aSeg.prompt, shots }));
+    const nextSeg = i + 1 < afterSegs.length ? afterSegs[i + 1] : void 0;
+    gateErrors.push(...validateSameSceneTailRuleBetweenSegments({
+      curLabel: label,
+      curDuration: aSeg.duration,
+      curPrompt: aSeg.prompt,
+      nextLabel: nextSeg ? `第 ${i + 2} 段` : void 0,
+      nextPrompt: nextSeg?.prompt,
+      knownScenesNorm
+    }));
+  }
+  if (gateErrors.length > 0) {
+    throw new Error(`修穿帮后分镜仍未通过空间站位与末 1 秒连戏硬门禁（共 ${gateErrors.length} 处）：
+- ${gateErrors.join("\n- ")}`);
+  }
+  return {
+    ok: true,
+    segmentCount: afterSegs.length,
+    verifiedDialogueLines,
+    beforePath: absBefore,
+    afterPath: absAfter
+  };
+}
+
+// .agents/skills/drama-plus-bridge/scripts/lib/standalone-live-snapshot.ts
+import fs9 from "node:fs";
+import path9 from "node:path";
+function normalizeLookupKey(raw) {
+  return raw.trim().replace(/^@+/u, "").replace(/\s+/gu, "").toLowerCase();
+}
+function cardHasLiveVideo(card) {
+  if (!card) return false;
+  if (typeof card.videoUrl === "string" && card.videoUrl.trim().length > 0) return true;
+  return Array.isArray(card.videoVersions) && card.videoVersions.some((v) => typeof v?.url === "string" && v.url.trim().length > 0);
+}
+function writeLiveProjectSnapshotFiles(params) {
+  const { project, workDir } = params;
+  const pipelineDir = path9.join(workDir, "storyboard-out", "_pipeline");
+  const liveScriptsDir = path9.join(workDir, "scripts-live");
+  fs9.mkdirSync(pipelineDir, { recursive: true });
+  fs9.mkdirSync(liveScriptsDir, { recursive: true });
+  let totalCards = 0;
+  let videoCards = 0;
+  const syncedLocalEpisodes = [];
+  const sortedEps = [...project.episodes || []].sort((a, b) => (a.number ?? 0) - (b.number ?? 0));
+  const snapshotEpisodes = sortedEps.map((ep, idx) => {
+    const epNum = ep.number ?? idx + 1;
+    const scriptText = ep.script?.trim() || ep.confirmedScript?.trim() || "";
+    const cards = (ep.cards || []).map((c, cIdx) => {
+      totalCards++;
+      const hasVideo = cardHasLiveVideo(c);
+      if (hasVideo) videoCards++;
+      const finalPromptEditText = c.finalPromptEdit?.text;
+      return {
+        segment: cIdx + 1,
+        cardId: c.id,
+        title: c.title || `第${cIdx + 1}段`,
+        duration: c.duration ?? 0,
+        summary: c.summary || "",
+        prompt: c.prompt || "",
+        ...finalPromptEditText !== void 0 ? { finalPromptEditText } : {},
+        effectivePrompt: finalPromptEditText ?? c.prompt ?? "",
+        hasVideo,
+        ...c.videoUrl ? { videoUrl: c.videoUrl } : {},
+        videoVersionCount: Array.isArray(c.videoVersions) ? c.videoVersions.length : c.videoUrl ? 1 : 0,
+        status: c.status || "draft",
+        assetIds: c.assetIds || []
+      };
+    });
+    if (scriptText) {
+      const epFile = `ep${String(epNum).padStart(3, "0")}.md`;
+      const cleanTitle = (ep.title || `第${epNum}集`).replace(/^第\d+集[·：:\s]*/u, "");
+      const fullMd = /^第\d+集[：:]/u.test(scriptText) ? `${scriptText}
+` : `第${epNum}集：${cleanTitle}
+${scriptText}
+`;
+      fs9.writeFileSync(path9.join(liveScriptsDir, epFile), fullMd, "utf8");
+      if (params.syncLocalEpisodeFiles) {
+        fs9.writeFileSync(path9.join(workDir, epFile), fullMd, "utf8");
+        syncedLocalEpisodes.push(epFile);
+      }
+    }
+    return {
+      episodeId: ep.id,
+      number: epNum,
+      title: ep.title || `第${epNum}集`,
+      hasScript: Boolean(scriptText),
+      scriptLength: scriptText.length,
+      cardCount: cards.length,
+      videoCardCount: cards.filter((c) => c.hasVideo).length,
+      cards
+    };
+  });
+  const snapshotAssets = (project.assets || []).map((a) => ({
+    assetId: a.id,
+    name: a.name,
+    kind: a.kind,
+    ...a.isCrowd ? { isCrowd: true } : {},
+    ...a.assetIdentity ? { assetIdentity: a.assetIdentity } : {},
+    ...a.aliases?.length ? { aliases: a.aliases } : {},
+    hasImage: Boolean(a.image?.trim() || a.images && a.images.length > 0),
+    ...a.image ? { image: a.image } : {},
+    imagePrompt: a.imagePrompt || "",
+    ...a.voiceMode ? { voiceMode: a.voiceMode } : {},
+    ...a.voiceDescription ? { voiceDescription: a.voiceDescription } : {},
+    ...a.voiceAudio?.url ? { voiceAudioUrl: a.voiceAudio.url } : {}
+  }));
+  const liveSnapshotPath = path9.join(pipelineDir, "project_live_snapshot.json");
+  fs9.writeFileSync(liveSnapshotPath, JSON.stringify({
+    projectId: project.id,
+    projectTitle: project.title,
+    revision: project.revision ?? null,
+    pulledAt: (/* @__PURE__ */ new Date()).toISOString(),
+    totalAssets: snapshotAssets.length,
+    totalEpisodes: snapshotEpisodes.length,
+    totalCards,
+    videoCards,
+    assets: snapshotAssets,
+    episodes: snapshotEpisodes
+  }, null, 2), "utf8");
+  return { liveSnapshotPath, liveScriptsDir, totalCards, videoCards, syncedLocalEpisodes };
+}
+function filterDramaPackEpisodesInput(rawPackObj, episodesFilterRaw) {
+  if (!episodesFilterRaw?.trim() || !Array.isArray(rawPackObj.episodes)) return rawPackObj;
+  const wanted = /* @__PURE__ */ new Set();
+  for (const part of episodesFilterRaw.split(/[,，\s]+/u)) {
+    const trimmed = part.trim();
+    if (!trimmed) continue;
+    const range = /^(\d+)\s*-\s*(\d+)$/u.exec(trimmed);
+    if (range) {
+      const a = Number.parseInt(range[1], 10);
+      const b = Number.parseInt(range[2], 10);
+      for (let n = Math.min(a, b); n <= Math.max(a, b); n++) wanted.add(n);
+    } else {
+      const num = Number.parseInt(trimmed, 10);
+      if (Number.isFinite(num) && num > 0) wanted.add(num);
+    }
+  }
+  if (wanted.size === 0) return rawPackObj;
+  const filtered = rawPackObj.episodes.filter((ep, idx) => {
+    const n = typeof ep.number === "number" ? ep.number : idx + 1;
+    return wanted.has(n);
+  });
+  if (filtered.length === 0) {
+    throw new Error(`制作包中未找到指定集号（--episodes ${episodesFilterRaw}）`);
+  }
+  return { ...rawPackObj, episodes: filtered };
+}
+async function resolveProjectAndSummary(transport, projectQuery) {
+  let targetId = projectQuery.trim();
+  if (!targetId.startsWith("project-")) {
+    const list = await transport.getJson("/script-video/projects");
+    const hit = list.find((p) => p.id === targetId || p.title === targetId);
+    if (!hit) {
+      const available = list.slice(0, 12).map((p) => `${p.title || "(无标题)"} (${p.id})`).join(" / ");
+      throw new Error(`未找到项目「${projectQuery}」。当前可用项目：${available || "无"}`);
+    }
+    targetId = hit.id;
+  }
+  try {
+    const summary = await transport.getJson(`/script-video/projects/${encodeURIComponent(targetId)}?view=summary`);
+    if (summary && Array.isArray(summary.episodes) && Array.isArray(summary.assets)) {
+      return { projectId: targetId, summary, isFullProject: false };
+    }
+  } catch {
+  }
+  const full = await transport.getJson(`/script-video/projects/${encodeURIComponent(targetId)}`);
+  return { projectId: targetId, summary: full, isFullProject: true };
+}
+async function fetchLiveEpisodeByNumber(transport, projectQuery, episodeNumber) {
+  const { projectId, summary, isFullProject } = await resolveProjectAndSummary(transport, projectQuery);
+  const epMeta = summary.episodes.find((ep, idx) => (ep.number ?? idx + 1) === episodeNumber);
+  if (!epMeta) {
+    const nums = summary.episodes.map((ep, idx) => ep.number ?? idx + 1).join(", ");
+    throw new Error(`项目《${summary.title}》中未找到第 ${episodeNumber} 集（当前已有集号：${nums || "无"}）`);
+  }
+  if (isFullProject && Array.isArray(epMeta.cards)) {
+    return { projectId, projectTitle: summary.title, assets: summary.assets, episode: epMeta };
+  }
+  const detail = await transport.getJson(
+    `/script-video/projects/${encodeURIComponent(projectId)}/episodes/${encodeURIComponent(epMeta.id)}`
+  );
+  const episode = "episode" in detail && detail.episode ? detail.episode : detail;
+  return { projectId, projectTitle: summary.title, assets: summary.assets, episode };
+}
+function applyExactFindReplace(source, findText, replaceText, replaceAll, label) {
+  if (!findText) throw new Error(`${label}：--find 不能为空`);
+  if (!source.includes(findText)) {
+    const preview = source.slice(0, 220).replace(/\s+/gu, " ");
+    throw new Error(`${label}未命中待替换文本「${findText}」（线上实时内容开头预览：${preview}...）。请先用 inspect-episode / pull-project 查看网页最新文本，切勿盲改！`);
+  }
+  if (!replaceAll) {
+    const first = source.indexOf(findText);
+    const second = source.indexOf(findText, first + findText.length);
+    if (second !== -1) {
+      throw new Error(`${label}中「${findText}」出现了多次，请提供更长上下文使匹配唯一，或显式加 --replace-all`);
+    }
+    return source.slice(0, first) + replaceText + source.slice(first + findText.length);
+  }
+  return source.split(findText).join(replaceText);
+}
+async function inspectLiveEpisode(params) {
+  const { projectId, projectTitle, episode } = await fetchLiveEpisodeByNumber(
+    params.transport,
+    params.projectQuery,
+    params.episodeNumber
+  );
+  const script = episode.script?.trim() || episode.confirmedScript?.trim() || "";
+  const cards = (episode.cards || []).map((c, idx) => ({
+    segment: idx + 1,
+    cardId: c.id,
+    title: c.title || `第${idx + 1}段`,
+    duration: c.duration ?? 0,
+    hasVideo: cardHasLiveVideo(c),
+    ...c.videoUrl ? { videoUrl: c.videoUrl } : {},
+    videoVersionCount: Array.isArray(c.videoVersions) ? c.videoVersions.length : c.videoUrl ? 1 : 0,
+    hasFinalPromptEdit: Boolean(c.finalPromptEdit?.text),
+    effectivePrompt: c.finalPromptEdit?.text ?? c.prompt ?? "",
+    formalPrompt: c.prompt ?? ""
+  }));
+  const payload = {
+    projectId,
+    projectTitle,
+    episodeId: episode.id,
+    episodeNumber: params.episodeNumber,
+    title: episode.title || `第${params.episodeNumber}集`,
+    script,
+    cardCount: cards.length,
+    videoCardCount: cards.filter((c) => c.hasVideo).length,
+    cards
+  };
+  if (params.outPath) {
+    const abs = path9.resolve(params.outPath);
+    fs9.mkdirSync(path9.dirname(abs), { recursive: true });
+    fs9.writeFileSync(abs, JSON.stringify(payload, null, 2), "utf8");
+  }
+  return payload;
+}
+
+// .agents/skills/drama-plus-bridge/scripts/lib/standalone-live-patch.ts
+var ANTI_400_GORE_RE = /(?:血肉模糊|皮开肉绽|深可见骨|白骨森森|断肢残骸|脑浆|内脏流出)/u;
+async function patchLiveEpisodeScript(params) {
+  const { projectId, projectTitle, episode } = await fetchLiveEpisodeByNumber(
+    params.transport,
+    params.projectQuery,
+    params.episodeNumber
+  );
+  const liveScript = episode.script?.trim() || episode.confirmedScript?.trim() || "";
+  let nextScript;
+  if (params.findText !== void 0) {
+    nextScript = applyExactFindReplace(
+      liveScript,
+      params.findText,
+      params.replaceText ?? "",
+      Boolean(params.replaceAll),
+      `第 ${params.episodeNumber} 集线上实时剧本`
+    );
+  } else if (params.scriptFile) {
+    const incoming = fs10.readFileSync(path10.resolve(params.scriptFile), "utf8").trim();
+    if (!incoming) throw new Error("传入的 --script-file 内容为空");
+    if (params.workDir && !params.force) {
+      const epFile = `ep${String(params.episodeNumber).padStart(3, "0")}.md`;
+      const baselinePath = path10.join(params.workDir, "scripts-live", epFile);
+      if (fs10.existsSync(baselinePath)) {
+        const baseline = fs10.readFileSync(baselinePath, "utf8").trim();
+        const norm = (s) => s.replace(/\r\n/gu, "\n").trim();
+        if (liveScript && norm(liveScript) !== norm(baseline) && norm(liveScript) !== norm(incoming)) {
+          fs10.writeFileSync(baselinePath, `${liveScript}
+`, "utf8");
+          throw new Error(
+            `检测到第 ${params.episodeNumber} 集剧本在网页端已被手动修改！已将网页最新版保存至 ${baselinePath}，请先合并网页手改内容（或优先用 --find/--replace 局部替换，确需整集覆盖再加 --force）`
+          );
+        }
+      }
+    }
+    nextScript = incoming;
+  } else {
+    throw new Error('patch-script 需要提供 (--find "<原文本>" --replace "<新文本>") 或 --script-file <剧本文件>');
+  }
+  const fields = {
+    script: nextScript,
+    confirmedScript: nextScript
+  };
+  if (params.newTitle?.trim()) fields.title = params.newTitle.trim();
+  await params.transport.patchChanges(projectId, {
+    clientId: `bridge-${randomUUID()}`,
+    sequence: 1,
+    loadedEpisodeIds: [episode.id],
+    changes: [{ target: "episode", id: episode.id, fields }]
+  });
+  if (params.workDir) {
+    const liveDir = path10.join(params.workDir, "scripts-live");
+    fs10.mkdirSync(liveDir, { recursive: true });
+    const epFile = `ep${String(params.episodeNumber).padStart(3, "0")}.md`;
+    fs10.writeFileSync(path10.join(liveDir, epFile), `${nextScript}
+`, "utf8");
+  }
+  return {
+    ok: true,
+    mode: "patch-script",
+    projectId,
+    projectTitle,
+    episodeId: episode.id,
+    episodeNumber: params.episodeNumber,
+    preservedCards: (episode.cards || []).length,
+    preservedVideos: (episode.cards || []).filter((c) => cardHasLiveVideo(c)).length,
+    scriptChars: nextScript.length
+  };
+}
+async function patchLiveAsset(params) {
+  const { projectId, summary } = await resolveProjectAndSummary(params.transport, params.projectQuery);
+  const key = normalizeLookupKey(params.assetName);
+  const candidates = summary.assets.filter((a) => {
+    if (params.kind && a.kind !== params.kind) return false;
+    return normalizeLookupKey(a.name || "") === key || typeof a.assetIdentity === "string" && normalizeLookupKey(a.assetIdentity) === key;
+  });
+  if (candidates.length === 0) {
+    throw new Error(`项目《${summary.title}》中未找到资产「${params.assetName}」`);
+  }
+  if (candidates.length > 1) {
+    throw new Error(`资产名「${params.assetName}」匹配到多项（${candidates.map((c) => `${c.kind}:${c.name}`).join(", ")}），请加 --kind 指定分类`);
+  }
+  const asset = candidates[0];
+  let nextPrompt;
+  if (params.findText !== void 0) {
+    nextPrompt = applyExactFindReplace(
+      asset.imagePrompt || "",
+      params.findText,
+      params.replaceText ?? "",
+      Boolean(params.replaceAll),
+      `资产「${asset.name}」线上实时提示词`
+    );
+  } else if (params.promptFile) {
+    nextPrompt = fs10.readFileSync(path10.resolve(params.promptFile), "utf8").trim();
+  } else if (params.prompt !== void 0) {
+    nextPrompt = params.prompt.trim();
+  }
+  if (nextPrompt !== void 0 && ANTI_400_GORE_RE.test(nextPrompt)) {
+    throw new Error(`资产「${asset.name}」提示词包含易触发 API 400 拦截的重度血腥词，请改为温和暗色痕迹描述`);
+  }
+  const fields = {};
+  if (nextPrompt !== void 0) fields.imagePrompt = nextPrompt;
+  if (params.voiceDescription?.trim()) fields.voiceDescription = { text: params.voiceDescription.trim() };
+  if (Object.keys(fields).length === 0) {
+    throw new Error("patch-asset 需要提供 (--find/--replace | --prompt | --prompt-file | --voice)");
+  }
+  await params.transport.patchChanges(projectId, {
+    clientId: `bridge-${randomUUID()}`,
+    sequence: 1,
+    changes: [{ target: "asset", id: asset.id, fields }]
+  });
+  return {
+    ok: true,
+    mode: "patch-asset",
+    projectId,
+    projectTitle: summary.title,
+    assetId: asset.id,
+    assetName: asset.name,
+    kind: asset.kind,
+    preservedExistingImage: Boolean(asset.image?.trim()),
+    preservedExistingVoice: Boolean(asset.voiceAudio?.url),
+    updatedFields: Object.keys(fields)
+  };
+}
+function collectMentionedAssetIds(text, assets) {
+  const matched = [];
+  const sorted = [...assets].filter((a) => a.kind !== "audio" && a.name?.trim()).sort((a, b) => b.name.length - a.name.length);
+  for (const a of sorted) {
+    if (text.includes(`@${a.name}`)) matched.push(a.id);
+  }
+  return matched;
+}
+async function patchLiveStoryboardCard(params) {
+  const { projectId, projectTitle, assets, episode } = await fetchLiveEpisodeByNumber(
+    params.transport,
+    params.projectQuery,
+    params.episodeNumber
+  );
+  const cards = episode.cards || [];
+  if (cards.length === 0) {
+    throw new Error(`第 ${params.episodeNumber} 集当前尚无任何分镜段，请先用 push-pack 导入该集初始分镜`);
+  }
+  const segTrim = params.segmentRef.trim();
+  const targetIdx = /^\d+$/u.test(segTrim) ? Number.parseInt(segTrim, 10) - 1 : cards.findIndex((c) => c.id === segTrim);
+  const card = cards[targetIdx];
+  if (!card) {
+    throw new Error(`第 ${params.episodeNumber} 集未找到目标分镜段「${segTrim}」（该集共 ${cards.length} 段，段号范围 1..${cards.length}）`);
+  }
+  const hasVideo = cardHasLiveVideo(card);
+  if (hasVideo && !params.allowVideoCard) {
+    throw new Error(
+      `第 ${params.episodeNumber} 集第 ${targetIdx + 1} 段「${card.title || card.id}」已有生成视频（${card.videoUrl || "历史版本"}）！为防误改段号已拦截；若确实要修改本段提示词请加 --allow-video-card（原视频 URL 与历史版本仍会完整保留）`
+    );
+  }
+  const fields = {};
+  const unset = [];
+  let effectiveTextForAssets = "";
+  if (params.findText !== void 0) {
+    const rep = params.replaceText ?? "";
+    const all = Boolean(params.replaceAll);
+    const inFinal = Boolean(card.finalPromptEdit?.text && card.finalPromptEdit.text.includes(params.findText));
+    const inFormal = Boolean((card.prompt || "").includes(params.findText));
+    if (!inFinal && !inFormal) {
+      applyExactFindReplace(
+        card.finalPromptEdit?.text ?? card.prompt ?? "",
+        params.findText,
+        rep,
+        all,
+        `第 ${params.episodeNumber} 集第 ${targetIdx + 1} 段线上实时分镜`
+      );
+    }
+    if (inFinal && card.finalPromptEdit) {
+      const nextFinal = applyExactFindReplace(card.finalPromptEdit.text, params.findText, rep, all, "视频提示词(finalPromptEdit)");
+      fields.finalPromptEdit = { ...card.finalPromptEdit, text: nextFinal };
+      effectiveTextForAssets = nextFinal;
+    }
+    if (inFormal) {
+      const nextFormal = applyExactFindReplace(card.prompt || "", params.findText, rep, all, "正式分镜(prompt)");
+      fields.prompt = nextFormal;
+      if (!effectiveTextForAssets) effectiveTextForAssets = nextFormal;
+    }
+  } else if (params.promptFile || params.prompt !== void 0) {
+    const fullPrompt = params.promptFile ? fs10.readFileSync(path10.resolve(params.promptFile), "utf8").trim() : params.prompt.trim();
+    if (!fullPrompt) throw new Error("分镜提示词不能为空");
+    fields.prompt = fullPrompt;
+    fields.preservePromptFormat = true;
+    effectiveTextForAssets = fullPrompt;
+    if (card.finalPromptEdit) unset.push("finalPromptEdit");
+  }
+  if (effectiveTextForAssets) {
+    if (params.lockDialogue) {
+      const prevEffective = card.finalPromptEdit?.text ?? card.prompt ?? "";
+      assertZeroDialogueMutationBetweenPrompts(
+        prevEffective,
+        effectiveTextForAssets,
+        `第 ${params.episodeNumber} 集第 ${targetIdx + 1} 段`
+      );
+    }
+    if (ANTI_400_GORE_RE.test(effectiveTextForAssets)) {
+      throw new Error(`第 ${params.episodeNumber} 集第 ${targetIdx + 1} 段包含易触发 API 400 的重度血腥词，请改为温和暗色伤痕描述`);
+    }
+    const gates = resolveFolderQaGatesConfig();
+    const effDur = params.newDuration ?? Number(card.duration) ?? 15;
+    const minPromptChars = Math.max(120, Math.round(effDur * 14));
+    if (gates.antiLaziness && effectiveTextForAssets.length < minPromptChars) {
+      throw new Error(
+        `第 ${params.episodeNumber} 集第 ${targetIdx + 1} 段（${effDur}s）修改后仅 ${effectiveTextForAssets.length} 字（低于防偷懒下限 ${minPromptChars} 字），禁止简化缩水`
+      );
+    }
+    const shots = parseStoryboardShotSlices(effectiveTextForAssets);
+    if (gates.antiLaziness && effDur >= 8 && shots.length > 0 && shots.length < Math.max(2, Math.floor(effDur / 6.5))) {
+      throw new Error(
+        `第 ${params.episodeNumber} 集第 ${targetIdx + 1} 段（${effDur}s）仅 ${shots.length} 镜，低于防偷懒镜头数下限`
+      );
+    }
+    const knownScenesNorm = new Set(
+      assets.filter((a) => a.kind === "scene" && a.name?.trim()).map((a) => a.name.trim().normalize("NFKC").replace(/[\s\-－＿·・]+/gu, "_").toLowerCase())
+    );
+    const segLabel = `第 ${params.episodeNumber} 集第 ${targetIdx + 1} 段`;
+    const spatialErrors = gates.spatialBlockingAnchor || gates.forbidVagueBlocking ? validateSegmentSpatialBlocking({
+      segLabel,
+      prompt: effectiveTextForAssets,
+      shots,
+      checkSpatialAnchor: gates.spatialBlockingAnchor,
+      checkVagueCliche: gates.forbidVagueBlocking
+    }) : [];
+    const nextCard = targetIdx + 1 < cards.length ? cards[targetIdx + 1] : void 0;
+    const tailErrors = gates.tailOneSecondContinuity ? validateSameSceneTailRuleBetweenSegments({
+      curLabel: segLabel,
+      curDuration: effDur,
+      curPrompt: effectiveTextForAssets,
+      nextLabel: nextCard ? `第 ${params.episodeNumber} 集第 ${targetIdx + 2} 段` : void 0,
+      nextPrompt: nextCard ? nextCard.finalPromptEdit?.text ?? nextCard.prompt ?? "" : void 0,
+      knownScenesNorm
+    }) : [];
+    const combinedGateErrors = [...spatialErrors, ...tailErrors];
+    if (combinedGateErrors.length > 0) {
+      throw new Error(`分镜空间站位与段尾连戏门禁拦截：
+- ${combinedGateErrors.join("\n- ")}`);
+    }
+    const mentionedIds = collectMentionedAssetIds(effectiveTextForAssets, assets);
+    fields.assetIds = [.../* @__PURE__ */ new Set([...card.assetIds || [], ...mentionedIds])];
+  }
+  if (params.newTitle?.trim()) fields.title = params.newTitle.trim();
+  if (params.newSummary?.trim()) fields.summary = params.newSummary.trim();
+  if (params.newDuration !== void 0 && Number.isFinite(params.newDuration) && params.newDuration > 0) {
+    if (params.newDuration < 4 || params.newDuration > 30) {
+      throw new Error(`单段分镜时长须在 4–30 秒之间，当前传入：${params.newDuration}`);
+    }
+    fields.duration = params.newDuration;
+  }
+  if (Object.keys(fields).length === 0 && unset.length === 0) {
+    throw new Error("patch-card 需要提供 (--find/--replace | --prompt | --prompt-file | --title | --duration | --summary)");
+  }
+  await params.transport.patchChanges(projectId, {
+    clientId: `bridge-${randomUUID()}`,
+    sequence: 1,
+    loadedEpisodeIds: [episode.id],
+    changes: [{
+      target: "card",
+      episodeId: episode.id,
+      id: card.id,
+      ...Object.keys(fields).length ? { fields } : {},
+      ...unset.length ? { unset } : {}
+    }]
+  });
+  const untouchedVideoSegments = cards.map((c, i) => ({ seg: i + 1, hasVideo: cardHasLiveVideo(c) })).filter((x, i) => i !== targetIdx && x.hasVideo).map((x) => x.seg);
+  return {
+    ok: true,
+    mode: "patch-card",
+    projectId,
+    projectTitle,
+    episodeId: episode.id,
+    episodeNumber: params.episodeNumber,
+    patchedSegment: targetIdx + 1,
+    cardId: card.id,
+    targetCardKeptVideo: hasVideo,
+    untouchedSegmentsCount: cards.length - 1,
+    untouchedVideoSegments,
+    updatedFields: Object.keys(fields),
+    ...unset.length ? { clearedFields: unset } : {}
+  };
+}
+async function dispatchLivePatchCliCommand(params) {
+  const { cmd, getTransport, defaultStudioDir: defaultStudioDir2, str, num, bool } = params;
+  if (cmd === "verify-blocking-fix") {
+    const beforePath = str("before");
+    const afterPath = str("after");
+    if (!beforePath || !afterPath) {
+      throw new Error("用法：verify-blocking-fix --before <修前分镜初稿> --after <子Agent修穿帮后分镜稿>");
+    }
+    console.log(JSON.stringify(verifyBlockingFixFiles({ beforePath, afterPath }), null, 2));
+    return true;
+  }
+  if (cmd === "inspect-episode") {
+    const proj = str("project");
+    const ep = num("episode");
+    if (!proj || !ep) throw new Error("用法：inspect-episode --project <id或剧名> --episode <集号> [--out <json路径>]");
+    console.log(JSON.stringify(await inspectLiveEpisode({
+      transport: await getTransport(),
+      projectQuery: proj,
+      episodeNumber: ep,
+      outPath: str("out")
+    }), null, 2));
+    return true;
+  }
+  if (cmd === "patch-script") {
+    const proj = str("project");
+    const ep = num("episode");
+    if (!proj || !ep) throw new Error('用法：patch-script --project <id或剧名> --episode <集号> (--find "<原句>" --replace "<新句>" [--replace-all] | --script-file <ep.md> [--force]) [--title "<新标题>"]');
+    const workDir = str("work-dir") ? path10.resolve(str("work-dir")) : defaultStudioDir2(proj);
+    console.log(JSON.stringify(await patchLiveEpisodeScript({
+      transport: await getTransport(),
+      projectQuery: proj,
+      episodeNumber: ep,
+      findText: str("find"),
+      replaceText: str("replace"),
+      replaceAll: bool("replace-all"),
+      scriptFile: str("script-file"),
+      newTitle: str("title"),
+      workDir,
+      force: bool("force")
+    }), null, 2));
+    return true;
+  }
+  if (cmd === "patch-asset") {
+    const proj = str("project");
+    const assetName = str("name") || str("asset");
+    if (!proj || !assetName) throw new Error('用法：patch-asset --project <id或剧名> --name <资产名> [--kind <分类>] (--find "<原词>" --replace "<新词>" | --prompt "<完整词>" | --prompt-file <file>) [--voice "<音色>"]');
+    console.log(JSON.stringify(await patchLiveAsset({
+      transport: await getTransport(),
+      projectQuery: proj,
+      assetName,
+      kind: str("kind"),
+      findText: str("find"),
+      replaceText: str("replace"),
+      replaceAll: bool("replace-all"),
+      prompt: str("prompt"),
+      promptFile: str("prompt-file"),
+      voiceDescription: str("voice")
+    }), null, 2));
+    return true;
+  }
+  if (cmd === "patch-card") {
+    const proj = str("project");
+    const ep = num("episode");
+    const seg = str("segment") || str("card");
+    if (!proj || !ep || !seg) throw new Error('用法：patch-card --project <id或剧名> --episode <集号> --segment <段号1..N或cardId> (--find "<原词>" --replace "<新词>" | --prompt "<完整词>" | --prompt-file <file>) [--duration <秒>] [--title "<标题>"] [--lock-dialogue] [--allow-video-card]');
+    console.log(JSON.stringify(await patchLiveStoryboardCard({
+      transport: await getTransport(),
+      projectQuery: proj,
+      episodeNumber: ep,
+      segmentRef: seg,
+      findText: str("find"),
+      replaceText: str("replace"),
+      replaceAll: bool("replace-all"),
+      prompt: str("prompt"),
+      promptFile: str("prompt-file"),
+      newTitle: str("title"),
+      newDuration: num("duration"),
+      newSummary: str("summary"),
+      allowVideoCard: bool("allow-video-card"),
+      lockDialogue: bool("lock-dialogue")
+    }), null, 2));
+    return true;
+  }
+  return false;
+}
 
 // .agents/skills/drama-plus-bridge/scripts/lib/standalone-remote-io.ts
-import { createHash as createHash3, randomUUID as randomUUID2 } from "node:crypto";
-import fs6 from "node:fs";
-import path6 from "node:path";
+import { createHash as createHash3, randomUUID as randomUUID3 } from "node:crypto";
+import fs12 from "node:fs";
+import path12 from "node:path";
 
 // .agents/skills/drama-plus-bridge/scripts/lib/standalone-bridge-auth.ts
-import { randomUUID } from "node:crypto";
-import fs5 from "node:fs";
+import { randomUUID as randomUUID2 } from "node:crypto";
+import fs11 from "node:fs";
 import os2 from "node:os";
-import path5 from "node:path";
+import path11 from "node:path";
 import { fileURLToPath as fileURLToPath2 } from "node:url";
 var DEFAULT_ONLINE_URL = "https://shuiqing.tech";
 var LOCAL_CONFIG_FILENAME = ".drama-bridge.json";
-var GLOBAL_CRED_PATH = path5.join(os2.homedir(), ".config", "drama-plus-bridge", "credentials.json");
-var LEGACY_CUSTODY_SESSION = path5.join(os2.homedir(), ".cache", "drama-plus-custody", "session.json");
+var GLOBAL_CRED_PATH = path11.join(os2.homedir(), ".config", "drama-plus-bridge", "credentials.json");
+var LEGACY_CUSTODY_SESSION = path11.join(os2.homedir(), ".cache", "drama-plus-custody", "session.json");
 function resolvePackagedSkillConfigPath() {
   try {
-    const scriptDir = path5.dirname(fileURLToPath2(import.meta.url));
-    const candidate = path5.resolve(scriptDir, "..", LOCAL_CONFIG_FILENAME);
-    return fs5.existsSync(candidate) ? candidate : null;
+    const scriptDir = path11.dirname(fileURLToPath2(import.meta.url));
+    const candidate = path11.resolve(scriptDir, "..", LOCAL_CONFIG_FILENAME);
+    return fs11.existsSync(candidate) ? candidate : null;
   } catch {
     return null;
   }
@@ -977,9 +2626,9 @@ function isLocalBridgeServerUrl(raw) {
   }
 }
 function readJsonIfExists(filePath) {
-  if (!fs5.existsSync(filePath)) return null;
+  if (!fs11.existsSync(filePath)) return null;
   try {
-    return JSON.parse(fs5.readFileSync(filePath, "utf8"));
+    return JSON.parse(fs11.readFileSync(filePath, "utf8"));
   } catch {
     return null;
   }
@@ -994,14 +2643,14 @@ function findProfileForOrigin(cfg, origin) {
 }
 function resolveStandaloneRemoteAuth(opts) {
   const cwd = opts?.cwd ?? process.cwd();
-  const cwdCfg = readJsonIfExists(path5.join(cwd, LOCAL_CONFIG_FILENAME));
+  const cwdCfg = readJsonIfExists(path11.join(cwd, LOCAL_CONFIG_FILENAME));
   const skillCfgPath = !cwdCfg ? resolvePackagedSkillConfigPath() : null;
   const localCfg = cwdCfg ?? (skillCfgPath ? readJsonIfExists(skillCfgPath) : null);
   const globalCfg = readJsonIfExists(GLOBAL_CRED_PATH);
   const custodyPath = opts?.cookieFile || process.env.DRAMA_COOKIE_FILE || LEGACY_CUSTODY_SESSION;
   let legacyCfg = {};
-  if (fs5.existsSync(custodyPath)) {
-    const raw = fs5.readFileSync(custodyPath, "utf8").trim();
+  if (fs11.existsSync(custodyPath)) {
+    const raw = fs11.readFileSync(custodyPath, "utf8").trim();
     if (raw.startsWith("{")) {
       try {
         legacyCfg = JSON.parse(raw);
@@ -1046,7 +2695,7 @@ function resolveStandaloneRemoteAuth(opts) {
     basicAuth: process.env.DRAMA_BASIC_AUTH || localProf?.basicAuth || globalProf?.basicAuth || (legacyMatch ? legacyCfg.basicAuth : void 0),
     activeGroup: opts?.activeGroup || process.env.DRAMA_ACTIVE_GROUP || localProf?.activeGroup || globalProf?.activeGroup,
     username: localProf?.username || globalProf?.username,
-    sessionId: localProf?.sessionId || globalProf?.sessionId || legacyCfg.sessionId || randomUUID()
+    sessionId: localProf?.sessionId || globalProf?.sessionId || legacyCfg.sessionId || randomUUID2()
   };
 }
 async function detectAutoLocalServerAuth() {
@@ -1056,7 +2705,7 @@ async function detectAutoLocalServerAuth() {
     try {
       const ping = await fetch(`${baseUrl}/api/v1/health`, { signal: AbortSignal.timeout(700) });
       if (!ping.ok) continue;
-      const auth = { baseUrl, sessionId: randomUUID() };
+      const auth = { baseUrl, sessionId: randomUUID2() };
       const probe = await fetch(`${baseUrl}/api/v1/script-video/style-presets`, {
         headers: { Origin: baseUrl },
         signal: AbortSignal.timeout(800)
@@ -1109,7 +2758,7 @@ function saveBridgeCredentials(cfg, cwd = process.cwd()) {
     serverUrl: origin,
     updatedAt: (/* @__PURE__ */ new Date()).toISOString()
   };
-  const localPath = path5.join(cwd, LOCAL_CONFIG_FILENAME);
+  const localPath = path11.join(cwd, LOCAL_CONFIG_FILENAME);
   const prevLocal = readJsonIfExists(localPath);
   const nextLocalProfiles = { ...prevLocal?.profiles ?? {} };
   const prevLocalTopOrigin = normalizeServerOrigin(prevLocal?.serverUrl || prevLocal?.baseUrl);
@@ -1123,7 +2772,7 @@ function saveBridgeCredentials(cfg, cwd = process.cwd()) {
     };
   }
   nextLocalProfiles[origin] = profileEntry;
-  fs5.writeFileSync(localPath, `${JSON.stringify({ ...profileEntry, profiles: nextLocalProfiles }, null, 2)}
+  fs11.writeFileSync(localPath, `${JSON.stringify({ ...profileEntry, profiles: nextLocalProfiles }, null, 2)}
 `, "utf8");
   try {
     const prevGlobal = readJsonIfExists(GLOBAL_CRED_PATH);
@@ -1139,8 +2788,8 @@ function saveBridgeCredentials(cfg, cwd = process.cwd()) {
       };
     }
     nextGlobalProfiles[origin] = profileEntry;
-    fs5.mkdirSync(path5.dirname(GLOBAL_CRED_PATH), { recursive: true });
-    fs5.writeFileSync(GLOBAL_CRED_PATH, `${JSON.stringify({ profiles: nextGlobalProfiles }, null, 2)}
+    fs11.mkdirSync(path11.dirname(GLOBAL_CRED_PATH), { recursive: true });
+    fs11.writeFileSync(GLOBAL_CRED_PATH, `${JSON.stringify({ profiles: nextGlobalProfiles }, null, 2)}
 `, "utf8");
   } catch {
   }
@@ -1159,7 +2808,7 @@ async function bindBridgeServer(params) {
   let username = "";
   let defaultGroupId = params.activeGroup?.trim() || "";
   if (params.code?.trim()) {
-    const tempAuth = { baseUrl, token: params.code.trim(), sessionId: randomUUID2() };
+    const tempAuth = { baseUrl, token: params.code.trim(), sessionId: randomUUID3() };
     const exchanged = await fetchBridgeJson(tempAuth, "/drama-skills/bridge/exchange", {
       method: "POST",
       body: JSON.stringify({ code: params.code.trim() })
@@ -1168,7 +2817,7 @@ async function bindBridgeServer(params) {
     username = exchanged.username || "";
     if (!defaultGroupId && exchanged.defaultGroupId) defaultGroupId = exchanged.defaultGroupId;
   } else if (finalToken) {
-    const verifyAuth = { baseUrl, token: finalToken, sessionId: randomUUID2() };
+    const verifyAuth = { baseUrl, token: finalToken, sessionId: randomUUID3() };
     const status = await fetchBridgeJson(
       verifyAuth,
       "/drama-skills/bridge/token-status"
@@ -1176,7 +2825,7 @@ async function bindBridgeServer(params) {
     username = status.username || "";
     if (!defaultGroupId && status.defaultGroupId) defaultGroupId = status.defaultGroupId;
   } else {
-    const probeAuth = { baseUrl, sessionId: randomUUID2() };
+    const probeAuth = { baseUrl, sessionId: randomUUID3() };
     await fetchBridgeJson(probeAuth, "/script-video/style-presets");
   }
   saveBridgeCredentials({
@@ -1184,7 +2833,7 @@ async function bindBridgeServer(params) {
     ...finalToken ? { token: finalToken } : {},
     ...defaultGroupId ? { activeGroup: defaultGroupId } : {},
     ...username ? { username } : {},
-    sessionId: randomUUID2()
+    sessionId: randomUUID3()
   }, cwd);
   void LOCAL_CONFIG_FILENAME;
   return { serverUrl: baseUrl, username: username || "local", activeGroup: defaultGroupId || null, bound: true };
@@ -1195,48 +2844,57 @@ async function syncSkillsBundleFromServer(params) {
   if (Array.isArray(bundle.stylePresets) && bundle.stylePresets.length > 0) {
     saveCachedStylePresets(bundle.stylePresets, cwd);
   }
-  const manifestPath = path6.join(cwd, SYNC_MANIFEST_FILENAME);
+  const manifestPath = path12.join(cwd, SYNC_MANIFEST_FILENAME);
   const prevManifestDoc = readJsonIfExists(manifestPath);
   const sameOriginSync = !prevManifestDoc?.serverUrl || normalizeServerOrigin(prevManifestDoc.serverUrl) === params.auth.baseUrl;
   const prevManifest = sameOriginSync ? prevManifestDoc?.hashes ?? {} : {};
   const nextManifest = { ...prevManifest };
   const updatedFiles = [];
   const preservedLocalEdits = [];
+  const backedUpOnForce = [];
+  const backupStamp = (/* @__PURE__ */ new Date()).toISOString().replace(/[:.]/gu, "-");
   for (const file of bundle.files) {
     const cleanRel = file.relPath.replace(/\\/gu, "/").replace(/^\/+/u, "");
     if (!cleanRel || cleanRel.includes("..") || !cleanRel.startsWith(".agents/")) continue;
-    const absTarget = path6.resolve(cwd, cleanRel);
-    if (!absTarget.startsWith(path6.resolve(cwd, ".agents"))) continue;
+    const absTarget = path12.resolve(cwd, cleanRel);
+    if (!absTarget.startsWith(path12.resolve(cwd, ".agents"))) continue;
     const remoteBuf = file.encoding === "base64" ? Buffer.from(file.content, "base64") : Buffer.from(file.content, "utf8");
     const remoteHash = sha256Hex(remoteBuf);
-    if (fs6.existsSync(absTarget) && !params.force) {
-      const localHash = sha256Hex(fs6.readFileSync(absTarget));
+    if (fs12.existsSync(absTarget)) {
+      const localBuf = fs12.readFileSync(absTarget);
+      const localHash = sha256Hex(localBuf);
       if (localHash === remoteHash) {
         nextManifest[cleanRel] = remoteHash;
         continue;
       }
       const prevSyncedHash = prevManifest[cleanRel];
-      if (prevSyncedHash && localHash !== prevSyncedHash) {
+      if (!params.force && prevSyncedHash && localHash !== prevSyncedHash) {
         preservedLocalEdits.push(cleanRel);
         continue;
       }
+      if (params.force && prevSyncedHash && localHash !== prevSyncedHash) {
+        const backupAbs = path12.join(cwd, ".agents", ".local-backups", backupStamp, cleanRel.replace(/^\.agents\//u, ""));
+        fs12.mkdirSync(path12.dirname(backupAbs), { recursive: true });
+        fs12.writeFileSync(backupAbs, localBuf);
+        backedUpOnForce.push(cleanRel);
+      }
     }
-    fs6.mkdirSync(path6.dirname(absTarget), { recursive: true });
-    fs6.writeFileSync(absTarget, remoteBuf);
+    fs12.mkdirSync(path12.dirname(absTarget), { recursive: true });
+    fs12.writeFileSync(absTarget, remoteBuf);
     nextManifest[cleanRel] = remoteHash;
     updatedFiles.push(cleanRel);
   }
-  fs6.writeFileSync(
+  fs12.writeFileSync(
     manifestPath,
     JSON.stringify({ serverUrl: params.auth.baseUrl, syncedAt: bundle.generatedAt, hashes: nextManifest }, null, 2),
     "utf8"
   );
-  const syncedBridgeDist = path6.join(cwd, ".agents", "skills", "drama-plus-bridge", "runtime", "drama-bridge.mjs");
-  const rootBridgeMjs = path6.join(cwd, "drama-bridge.mjs");
-  if (fs6.existsSync(syncedBridgeDist) && fs6.existsSync(rootBridgeMjs)) {
+  const syncedBridgeDist = path12.join(cwd, ".agents", "skills", "drama-plus-bridge", "runtime", "drama-bridge.mjs");
+  const rootBridgeMjs = path12.join(cwd, "drama-bridge.mjs");
+  if (fs12.existsSync(syncedBridgeDist) && fs12.existsSync(rootBridgeMjs)) {
     try {
-      fs6.copyFileSync(syncedBridgeDist, rootBridgeMjs);
-      fs6.chmodSync(rootBridgeMjs, 493);
+      fs12.copyFileSync(syncedBridgeDist, rootBridgeMjs);
+      fs12.chmodSync(rootBridgeMjs, 493);
     } catch {
     }
   }
@@ -1245,7 +2903,8 @@ async function syncSkillsBundleFromServer(params) {
     syncedFiles: updatedFiles.length,
     totalServerFiles: bundle.files.length,
     stylePresetCount: bundle.stylePresets?.length ?? 0,
-    preservedLocalEdits
+    preservedLocalEdits,
+    ...backedUpOnForce.length ? { backedUpOnForce } : {}
   };
 }
 var STAGE_TO_DIR = {
@@ -1270,8 +2929,8 @@ async function pushLocalSkillToServer(params) {
   const cwd = params.cwd ?? process.cwd();
   const stageDir = STAGE_TO_DIR[params.stage];
   if (!stageDir) throw new Error(`无效阶段 ${String(params.stage)}（可选：novel / assets / storyboard）`);
-  const localDir = path6.resolve(cwd, ".agents", "skills", stageDir, params.skillId);
-  if (!fs6.existsSync(localDir) || !fs6.existsSync(path6.join(localDir, "SKILL.md"))) {
+  const localDir = path12.resolve(cwd, ".agents", "skills", stageDir, params.skillId);
+  if (!fs12.existsSync(localDir) || !fs12.existsSync(path12.join(localDir, "SKILL.md"))) {
     throw new Error(`本地未找到 Skill 目录或缺少 SKILL.md：${localDir}`);
   }
   const overview = await fetchBridgeJson(
@@ -1282,7 +2941,7 @@ async function pushLocalSkillToServer(params) {
   let targetId = params.skillId;
   let createdNew = false;
   if (params.asCopy || !existing) {
-    const skillMd = fs6.readFileSync(path6.join(localDir, "SKILL.md"), "utf8");
+    const skillMd = fs12.readFileSync(path12.join(localDir, "SKILL.md"), "utf8");
     const titleMatch = /^(?:title|name)\s*:\s*(.+)$/mu.exec(skillMd);
     const displayName = params.copyName?.trim() || (params.asCopy ? `${existing?.displayName || params.skillId}（副本）` : titleMatch?.[1]?.trim() || params.skillId);
     const created = await fetchBridgeJson(params.auth, "/drama-skills", {
@@ -1295,19 +2954,19 @@ async function pushLocalSkillToServer(params) {
     createdNew = true;
   }
   const pushedFiles = [];
-  const manifestPath = path6.join(cwd, SYNC_MANIFEST_FILENAME);
+  const manifestPath = path12.join(cwd, SYNC_MANIFEST_FILENAME);
   const manifest = readJsonIfExists(manifestPath) ?? { hashes: {} };
   const sameOrigin = !manifest.serverUrl || normalizeServerOrigin(manifest.serverUrl) === params.auth.baseUrl;
   const hashes = sameOrigin ? manifest.hashes ?? {} : {};
   const walkPush = async (dir, relPrefix) => {
-    for (const ent of fs6.readdirSync(dir, { withFileTypes: true })) {
+    for (const ent of fs12.readdirSync(dir, { withFileTypes: true })) {
       if (ent.name === ".backup.json" || ent.name === ".DS_Store" || ent.name === "__pycache__") continue;
-      const abs = path6.join(dir, ent.name);
+      const abs = path12.join(dir, ent.name);
       const rel = relPrefix ? `${relPrefix}/${ent.name}` : ent.name;
       if (ent.isDirectory()) {
         await walkPush(abs, rel);
       } else if (ent.isFile() && /\.(?:md|txt|json|ya?ml|mjs|cjs|js|py|ts|sh)$/iu.test(ent.name)) {
-        const content = fs6.readFileSync(abs, "utf8");
+        const content = fs12.readFileSync(abs, "utf8");
         const fullRel = `.agents/skills/${stageDir}/${params.skillId}/${rel}`;
         const curHash = sha256Hex(content);
         if (!createdNew && hashes[fullRel] === curHash && rel !== "TUNING.md") continue;
@@ -1322,7 +2981,7 @@ async function pushLocalSkillToServer(params) {
     }
   };
   await walkPush(localDir, "");
-  fs6.writeFileSync(manifestPath, JSON.stringify({ ...manifest, serverUrl: params.auth.baseUrl, hashes }, null, 2), "utf8");
+  fs12.writeFileSync(manifestPath, JSON.stringify({ ...manifest, serverUrl: params.auth.baseUrl, hashes }, null, 2), "utf8");
   return { stage: params.stage, targetId, createdNew, pushedFiles };
 }
 async function listServerNovels(auth) {
@@ -1335,7 +2994,7 @@ async function listServerNovels(auth) {
 async function pullNovelFromServer(params) {
   const novels = await listServerNovels(params.auth);
   const q = params.novelQuery.trim();
-  const baseName = path6.basename(q);
+  const baseName = path12.basename(q);
   const hit = novels.find((n) => n.fileName === q || n.fileName === baseName || n.title === q || n.relPath === q) ?? novels.find((n) => n.title.includes(q) || n.fileName.includes(q));
   if (!hit) {
     throw new Error(`线上小说库未找到「${q}」。当前已有小说：${novels.map((n) => n.fileName).join("、") || "无"}`);
@@ -1344,17 +3003,17 @@ async function pullNovelFromServer(params) {
     params.auth,
     `/drama-skills/novels/${encodeURIComponent(hit.fileName)}/content`
   );
-  const outDir = path6.resolve(params.cwd ?? process.cwd(), "data", "agy-studio", "novels");
-  fs6.mkdirSync(outDir, { recursive: true });
-  const localPath = path6.join(outDir, res.fileName);
-  fs6.writeFileSync(localPath, res.content, "utf8");
+  const outDir = path12.resolve(params.cwd ?? process.cwd(), "data", "agy-studio", "novels");
+  fs12.mkdirSync(outDir, { recursive: true });
+  const localPath = path12.join(outDir, res.fileName);
+  fs12.writeFileSync(localPath, res.content, "utf8");
   return { fileName: res.fileName, localPath, charCount: hit.charCount };
 }
 async function pushNovelToServer(params) {
-  const abs = path6.resolve(params.filePath);
-  const content = fs6.readFileSync(abs);
+  const abs = path12.resolve(params.filePath);
+  const content = fs12.readFileSync(abs);
   const form = new FormData();
-  form.append("file", new Blob([content], { type: "text/plain;charset=utf-8" }), path6.basename(abs));
+  form.append("file", new Blob([content], { type: "text/plain;charset=utf-8" }), path12.basename(abs));
   if (params.title?.trim()) form.append("title", params.title.trim());
   return await fetchBridgeJson(params.auth, "/drama-skills/novels", { method: "POST", body: form });
 }
@@ -1386,14 +3045,23 @@ async function listRemoteProjectsStandalone(auth) {
     updatedAt: p.updatedAt
   }));
 }
+function createStandalonePatchTransport(auth) {
+  return {
+    getJson: (apiPath) => fetchBridgeJson(auth, apiPath),
+    patchChanges: (projectId, payload) => fetchBridgeJson(auth, `/script-video/projects/${encodeURIComponent(projectId)}/changes`, {
+      method: "PATCH",
+      body: JSON.stringify(payload)
+    })
+  };
+}
 async function pullProjectStandalone(params) {
   const rawList = await listRemoteProjectsStandalone(params.auth);
   const hit = rawList.find((p) => p.id === params.projectQuery || p.title === params.projectQuery);
   const targetId = hit?.id || params.projectQuery;
   const project = await fetchBridgeJson(params.auth, `/script-video/projects/${encodeURIComponent(targetId)}`);
-  fs7.mkdirSync(params.workDir, { recursive: true });
-  const pipelineDir = path7.join(params.workDir, "storyboard-out", "_pipeline");
-  fs7.mkdirSync(pipelineDir, { recursive: true });
+  fs13.mkdirSync(params.workDir, { recursive: true });
+  const pipelineDir = path13.join(params.workDir, "storyboard-out", "_pipeline");
+  fs13.mkdirSync(pipelineDir, { recursive: true });
   const scriptChunks = project.episodes.filter((ep) => Boolean(ep.script?.trim() || ep.confirmedScript?.trim())).sort((a, b) => (a.number ?? 0) - (b.number ?? 0)).map((ep, idx) => {
     const num = ep.number ?? idx + 1;
     const text = ep.script?.trim() || ep.confirmedScript?.trim() || "";
@@ -1401,60 +3069,76 @@ async function pullProjectStandalone(params) {
     return /^第\d+集[：:]/u.test(text) ? text : `第${num}集：${cleanTitle}
 ${text}`;
   });
-  const episodesInputPath = path7.join(params.workDir, "episodes-input.md");
-  fs7.writeFileSync(episodesInputPath, `${scriptChunks.join("\n\n")}
+  const episodesInputPath = path13.join(params.workDir, "episodes-input.md");
+  fs13.writeFileSync(episodesInputPath, `${scriptChunks.join("\n\n")}
 `, "utf8");
   const styleProfile = deriveStoryboardStyleProfile(project.settings?.stylePreset);
   const items = project.assets.filter((a) => a.kind !== "audio" && a.name?.trim()).map((a) => {
     const isCrowd = Boolean(a.isCrowd);
+    const kind = isCrowd ? "crowd" : a.kind;
     return {
       name: a.name.trim(),
-      kind: isCrowd ? "crowd" : a.kind,
+      kind,
       isCrowd,
       hasImage: Boolean(a.image?.trim() || a.images && a.images.length > 0),
       hasVoice: a.kind === "character" ? isCrowd || Boolean(a.voiceAudio?.url?.trim()) || a.voiceMode === "model" : true,
-      visualCue: (a.imagePrompt || "").replace(/\s+/gu, " ").trim().slice(0, 72)
+      visualCue: (a.imagePrompt || "").replace(/\s+/gu, " ").trim().slice(0, 72),
+      spatialRef: extractAssetSpatialReferenceSummary(kind, a.imagePrompt),
+      ...Array.isArray(a.sourceEpisodes) ? { sourceEpisodes: a.sourceEpisodes } : {}
     };
   });
-  const whitelistJsonPath = path7.join(pipelineDir, "project_assets_whitelist.json");
-  const briefMdPath = path7.join(pipelineDir, "project_assets_brief.md");
-  fs7.writeFileSync(whitelistJsonPath, JSON.stringify({
+  const whitelistJsonPath = path13.join(pipelineDir, "project_assets_whitelist.json");
+  const briefMdPath = path13.join(pipelineDir, "project_assets_brief.md");
+  fs13.writeFileSync(whitelistJsonPath, JSON.stringify({
     projectId: project.id,
     projectTitle: project.title,
     total: items.length,
     styleProfile,
     assets: items
   }, null, 2), "utf8");
-  const briefLines = [
-    `# 《${project.title}》项目锁定画风与真实资产白名单`,
-    `- **视觉类型**：${styleProfile.name}（\`${styleProfile.mode}\`）`,
-    `- **常规段必用画质头**：\`${styleProfile.qualityHeader}\``,
-    `- **战斗/战损段画质头**：\`${styleProfile.combatQualityHeader}\``,
-    `- **特效与打斗铁律**：${styleProfile.vfxDirective}`,
-    ...styleProfile.forbiddenTerms.length ? [`- **反串风禁用词**：${styleProfile.forbiddenTerms.join(" / ")}`] : [],
-    "",
-    `## 真实资产白名单（共 ${items.length} 项，分镜内所有 @资产名 必须 100% 命中下表）`,
-    ...items.map((i) => `- \`@${i.name}\` (${i.kind}${i.hasImage ? " · 已生图" : " · 待生图"})`)
-  ];
-  fs7.writeFileSync(briefMdPath, `${briefLines.join("\n")}
-`, "utf8");
+  const epBriefFiles = writePerEpisodeAssetBriefs({
+    pipelineDir,
+    projectTitle: project.title,
+    styleProfile,
+    items,
+    episodes: project.episodes
+  });
+  fs13.writeFileSync(
+    briefMdPath,
+    formatProjectAssetsBriefMarkdown({
+      projectTitle: project.title,
+      styleProfile,
+      items,
+      hasPerEpisodeBriefs: epBriefFiles.length > 0
+    }),
+    "utf8"
+  );
+  const liveSnap = writeLiveProjectSnapshotFiles({
+    project,
+    workDir: params.workDir,
+    syncLocalEpisodeFiles: params.syncLocalEpisodeFiles
+  });
   return {
     projectId: project.id,
     projectTitle: project.title,
     styleName: styleProfile.name,
     episodeCount: scriptChunks.length,
     assetCount: items.length,
+    totalCards: liveSnap.totalCards,
+    videoCards: liveSnap.videoCards,
     missingImages: items.filter((i) => !i.hasImage).length,
     missingVoices: items.filter((i) => i.kind === "character" && !i.hasVoice).length,
     episodesInputPath,
     whitelistJsonPath,
-    briefMdPath
+    briefMdPath,
+    liveSnapshotPath: liveSnap.liveSnapshotPath,
+    ...liveSnap.syncedLocalEpisodes.length ? { syncedLocalEpisodes: liveSnap.syncedLocalEpisodes } : {}
   };
 }
 async function pushPackStandalone(params) {
-  const absPack = path7.resolve(params.packPath);
-  const rawText = fs7.readFileSync(absPack, "utf8");
-  const rawObj = JSON.parse(rawText);
+  const absPack = path13.resolve(params.packPath);
+  const rawText = fs13.readFileSync(absPack, "utf8");
+  const rawObj = filterDramaPackEpisodesInput(JSON.parse(rawText), params.episodesFilter);
   const validated = assertValidDramaPackSchema(rawObj);
   assertStandalonePackPassesAllGates(validated);
   let targetId = params.projectId;
@@ -1476,7 +3160,7 @@ async function pushPackStandalone(params) {
       const desiredStyle = rawObj.project?.stylePreset;
       const wantName = typeof desiredStyle === "string" ? desiredStyle : desiredStyle?.name;
       const matchedRemoteStyle = wantName ? remoteStyles.find((s) => s.name === wantName || s.id === wantName) : void 0;
-      const stylePayload = matchedRemoteStyle ?? (typeof desiredStyle === "object" && desiredStyle?.name ? { id: `custom-${randomUUID3()}`, name: desiredStyle.name, prefix: desiredStyle.prefix || "" } : void 0);
+      const stylePayload = matchedRemoteStyle ?? (typeof desiredStyle === "object" && desiredStyle?.name ? { id: `custom-${randomUUID4()}`, name: desiredStyle.name, prefix: desiredStyle.prefix || "" } : void 0);
       const created = await fetchBridgeJson(params.auth, "/script-video/projects", {
         method: "POST",
         body: JSON.stringify({ title, ...stylePayload ? { stylePreset: stylePayload } : {} })
@@ -1486,7 +3170,7 @@ async function pushPackStandalone(params) {
   }
   if (validated.assets.length > 0 && validated.episodes.length === 0) {
     const form = new FormData();
-    form.append("file", new Blob([rawText], { type: "application/json" }), path7.basename(absPack));
+    form.append("file", new Blob([rawText], { type: "application/json" }), path13.basename(absPack));
     form.append("conflictPolicy", "skip");
     form.append("overwriteExistingMedia", "false");
     form.append("restoreLinks", "true");
@@ -1533,19 +3217,19 @@ async function pushPackStandalone(params) {
   return { projectId: targetId, summary: res?.summary ?? res };
 }
 function inspectStandaloneStudioProgress(workDir) {
-  const exists = fs7.existsSync(workDir);
+  const exists = fs13.existsSync(workDir);
   if (!exists) return { workDir, exists: false };
-  const files = fs7.readdirSync(workDir);
-  const winDir = path7.join(workDir, "windows");
-  const epSrcDir = path7.join(workDir, "episodes_src");
-  const sbDir = path7.join(workDir, "storyboard-out");
-  const rawAssetsDir = path7.join(workDir, "assets-raw");
-  const totalWindows = fs7.existsSync(winDir) ? fs7.readdirSync(winDir).filter((f) => /^win_\d+\.txt$/u.test(f)).length : 0;
+  const files = fs13.readdirSync(workDir);
+  const winDir = path13.join(workDir, "windows");
+  const epSrcDir = path13.join(workDir, "episodes_src");
+  const sbDir = path13.join(workDir, "storyboard-out");
+  const rawAssetsDir = path13.join(workDir, "assets-raw");
+  const totalWindows = fs13.existsSync(winDir) ? fs13.readdirSync(winDir).filter((f) => /^win_\d+\.txt$/u.test(f)).length : 0;
   const plannedWindows = files.filter((f) => /^win_\d+_plan\.json$/u.test(f)).length;
-  const totalEpSlices = fs7.existsSync(epSrcDir) ? fs7.readdirSync(epSrcDir).filter((f) => /^ep\d+\.txt$/u.test(f)).length : 0;
+  const totalEpSlices = fs13.existsSync(epSrcDir) ? fs13.readdirSync(epSrcDir).filter((f) => /^ep\d+\.txt$/u.test(f)).length : 0;
   const finishedScriptEps = files.filter((f) => /^ep\d+\.md$/u.test(f)).sort();
-  const finishedAssetBatches = fs7.existsSync(rawAssetsDir) ? fs7.readdirSync(rawAssetsDir).filter((f) => f.endsWith(".json")).sort() : [];
-  const finishedStoryboards = fs7.existsSync(sbDir) ? fs7.readdirSync(sbDir).filter((f) => /^ep\d+.*_分镜导入包\.json$/u.test(f)).sort() : [];
+  const finishedAssetBatches = fs13.existsSync(rawAssetsDir) ? fs13.readdirSync(rawAssetsDir).filter((f) => f.endsWith(".json")).sort() : [];
+  const finishedStoryboards = fs13.existsSync(sbDir) ? fs13.readdirSync(sbDir).filter((f) => /^ep\d+.*_分镜导入包\.json$/u.test(f)).sort() : [];
   const packs = files.filter((f) => f.endsWith(".drama-pack.json")).sort();
   return {
     workDir,
@@ -1599,7 +3283,7 @@ function parseCliArgs(argv) {
 }
 function defaultStudioDir(dramaName) {
   const safe = dramaName.trim().replace(/[\\/:*?"<>|]+/gu, "_");
-  return path8.resolve(process.cwd(), "data", "agy-studio", safe);
+  return path14.resolve(process.cwd(), "data", "agy-studio", safe);
 }
 async function main() {
   const { cmd, positional, rawSubArgs, str, num, bool } = parseCliArgs(process.argv.slice(2));
@@ -1701,7 +3385,7 @@ async function main() {
   }
   if (cmd === "status") {
     const drama = str("drama");
-    const workDir = str("work-dir") ? path8.resolve(str("work-dir")) : drama ? defaultStudioDir(drama) : "";
+    const workDir = str("work-dir") ? path14.resolve(str("work-dir")) : drama ? defaultStudioDir(drama) : "";
     if (!workDir) throw new Error("请提供 --work-dir <dir> 或 --drama <剧名>");
     console.log(JSON.stringify(inspectStandaloneStudioProgress(workDir), null, 2));
     return;
@@ -1710,15 +3394,15 @@ async function main() {
     let novelFile = str("novel");
     const drama = str("drama");
     if (!novelFile || !drama) throw new Error("用法：chunk-novel --novel <小说.txt> --drama <剧名> [--work-dir <dir>] [--chapter-start 1 --chapter-end 28]");
-    if (!fs8.existsSync(path8.resolve(novelFile))) {
+    if (!fs14.existsSync(path14.resolve(novelFile))) {
       const auth = resolveStandaloneRemoteAuth(authOpts()) ?? await detectAutoLocalServerAuth();
       if (auth) {
         const pulled = await pullNovelFromServer({ auth, novelQuery: novelFile });
         novelFile = pulled.localPath;
       }
     }
-    const workDir = str("work-dir") ? path8.resolve(str("work-dir")) : defaultStudioDir(drama);
-    const text = fs8.readFileSync(path8.resolve(novelFile), "utf8");
+    const workDir = str("work-dir") ? path14.resolve(str("work-dir")) : defaultStudioDir(drama);
+    const text = fs14.readFileSync(path14.resolve(novelFile), "utf8");
     const res = buildPlanningWindows({
       sourceText: text,
       workDir,
@@ -1737,7 +3421,7 @@ async function main() {
   }
   if (cmd === "slice-windows") {
     const drama = str("drama");
-    const workDir = str("work-dir") ? path8.resolve(str("work-dir")) : drama ? defaultStudioDir(drama) : "";
+    const workDir = str("work-dir") ? path14.resolve(str("work-dir")) : drama ? defaultStudioDir(drama) : "";
     if (!workDir) throw new Error("用法：slice-windows --work-dir <dir>（或 --drama <剧名>）");
     console.log(JSON.stringify({ workDir, ...slicePlannedWindows(workDir) }, null, 2));
     return;
@@ -1806,7 +3490,7 @@ async function main() {
     const style = str("style");
     if (!drama || !style) throw new Error("用法：pack-stage1 --drama <剧名> --style <画风名或value> [--work-dir <dir>] [--script <剧本.md>]");
     const extraStyles = await maybeFetchStyles();
-    const workDir = str("work-dir") ? path8.resolve(str("work-dir")) : defaultStudioDir(drama);
+    const workDir = str("work-dir") ? path14.resolve(str("work-dir")) : defaultStudioDir(drama);
     console.log(JSON.stringify(buildStandaloneStage1Pack({
       workDir,
       dramaName: drama,
@@ -1824,7 +3508,7 @@ async function main() {
       throw new Error("用法：pack-stage2 --drama <剧名> --assets <资产JSON文件或目录> [--style <画风名或value>] [--script <标准剧本.md>] [--work-dir <dir>]");
     }
     const extraStyles = str("style") ? await maybeFetchStyles() : void 0;
-    const workDir = str("work-dir") ? path8.resolve(str("work-dir")) : defaultStudioDir(drama);
+    const workDir = str("work-dir") ? path14.resolve(str("work-dir")) : defaultStudioDir(drama);
     console.log(JSON.stringify(buildStandaloneStage2Pack({
       workDir,
       dramaName: drama,
@@ -1841,7 +3525,7 @@ async function main() {
     const merged = str("merged");
     if (!drama || !merged) throw new Error("用法：pack-stage3 --drama <剧名> --merged <merged-pack.json> [--style <画风>] [--work-dir <dir>]");
     const extraStyles = str("style") ? await maybeFetchStyles() : void 0;
-    const workDir = str("work-dir") ? path8.resolve(str("work-dir")) : defaultStudioDir(drama);
+    const workDir = str("work-dir") ? path14.resolve(str("work-dir")) : defaultStudioDir(drama);
     console.log(JSON.stringify(buildStandaloneStage3Pack({
       workDir,
       dramaName: drama,
@@ -1854,23 +3538,39 @@ async function main() {
   }
   if (cmd === "pull-project") {
     const proj = str("project");
-    if (!proj) throw new Error("用法：pull-project --project <projectId或剧名> [--work-dir <dir>]");
+    if (!proj) throw new Error("用法：pull-project --project <projectId或剧名> [--work-dir <dir>] [--sync-local]");
     const auth = await requireActiveBridgeAuth(authOpts());
-    const workDir = str("work-dir") ? path8.resolve(str("work-dir")) : defaultStudioDir(proj);
-    console.log(JSON.stringify(await pullProjectStandalone({ auth, projectQuery: proj, workDir }), null, 2));
+    const workDir = str("work-dir") ? path14.resolve(str("work-dir")) : defaultStudioDir(proj);
+    console.log(JSON.stringify(await pullProjectStandalone({
+      auth,
+      projectQuery: proj,
+      workDir,
+      syncLocalEpisodeFiles: bool("sync-local")
+    }), null, 2));
     return;
   }
   if (cmd === "push-pack") {
     const pack = str("pack");
-    if (!pack) throw new Error("用法：push-pack --pack <xxx.drama-pack.json> [--project <id或剧名> | --create --title <剧名>]");
+    if (!pack) throw new Error("用法：push-pack --pack <xxx.drama-pack.json> [--project <id或剧名> | --create --title <剧名>] [--episodes <1,2-4>]");
     const auth = await requireActiveBridgeAuth(authOpts());
     console.log(JSON.stringify(await pushPackStandalone({
       auth,
       packPath: pack,
       projectId: str("project"),
       createNew: bool("create") || !str("project"),
-      projectTitle: str("title")
+      projectTitle: str("title"),
+      episodesFilter: str("episodes") || str("episode")
     }), null, 2));
+    return;
+  }
+  if (await dispatchLivePatchCliCommand({
+    cmd,
+    getTransport: async () => createStandalonePatchTransport(await requireActiveBridgeAuth(authOpts())),
+    defaultStudioDir,
+    str,
+    num,
+    bool
+  })) {
     return;
   }
   console.log([
@@ -1886,6 +3586,9 @@ async function main() {
     "  pack-stage2 --drama <剧名> --assets <json/dir>             通用零塞词原样直通产出 02_资产包.drama-pack.json",
     "  pull-project --project <id或剧名>                          拉取定稿剧本 + 真实资产白名单",
     "  pack-stage3 --drama <剧名> --merged <merged.json>          产出 03_分镜包.drama-pack.json",
+    "  pull-project --project <id或剧名> [--sync-local]            拉取最新定稿剧本、真实资产白名单与分镜/视频实时快照",
+    "  inspect-episode --project <id或剧名> --episode <集号>       实时查看单集最新剧本、各段分镜词与已生成视频保护状态",
+    "  patch-script / patch-asset / patch-card                    单集剧本 / 单资产 / 单段分镜精准局部写回（零重置、保视频）",
     "  push-pack --pack <json> [--project <id> | --create]        一键直推新建或无损增量导入小李短剧",
     "  (兼容转发：validate-script / export-script-bundle / compile-assets / split-series / qc-storyboard 动态转发至本地对应 Skill scripts/*.mjs)"
   ].join("\n"));

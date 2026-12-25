@@ -9,12 +9,16 @@ import {
   buildStandaloneStage3Pack,
 } from './lib/standalone-pack-builders.js'
 import {
+  createStandalonePatchTransport,
   inspectStandaloneStudioProgress,
   listRemoteProjectsStandalone,
   listRemoteStylesStandalone,
   pullProjectStandalone,
   pushPackStandalone,
 } from './lib/standalone-project-ops.js'
+import {
+  dispatchLivePatchCliCommand,
+} from './lib/standalone-live-patch.js'
 import {
   bindBridgeServer,
   detectAutoLocalServerAuth,
@@ -353,16 +357,21 @@ async function main() {
 
   if (cmd === 'pull-project') {
     const proj = str('project')
-    if (!proj) throw new Error('用法：pull-project --project <projectId或剧名> [--work-dir <dir>]')
+    if (!proj) throw new Error('用法：pull-project --project <projectId或剧名> [--work-dir <dir>] [--sync-local]')
     const auth = await requireActiveBridgeAuth(authOpts())
     const workDir = str('work-dir') ? path.resolve(str('work-dir')!) : defaultStudioDir(proj)
-    console.log(JSON.stringify(await pullProjectStandalone({ auth, projectQuery: proj, workDir }), null, 2))
+    console.log(JSON.stringify(await pullProjectStandalone({
+      auth,
+      projectQuery: proj,
+      workDir,
+      syncLocalEpisodeFiles: bool('sync-local'),
+    }), null, 2))
     return
   }
 
   if (cmd === 'push-pack') {
     const pack = str('pack')
-    if (!pack) throw new Error('用法：push-pack --pack <xxx.drama-pack.json> [--project <id或剧名> | --create --title <剧名>]')
+    if (!pack) throw new Error('用法：push-pack --pack <xxx.drama-pack.json> [--project <id或剧名> | --create --title <剧名>] [--episodes <1,2-4>]')
     const auth = await requireActiveBridgeAuth(authOpts())
     console.log(JSON.stringify(await pushPackStandalone({
       auth,
@@ -370,7 +379,19 @@ async function main() {
       projectId: str('project'),
       createNew: bool('create') || !str('project'),
       projectTitle: str('title'),
+      episodesFilter: str('episodes') || str('episode'),
     }), null, 2))
+    return
+  }
+
+  if (await dispatchLivePatchCliCommand({
+    cmd,
+    getTransport: async () => createStandalonePatchTransport(await requireActiveBridgeAuth(authOpts())),
+    defaultStudioDir,
+    str,
+    num,
+    bool,
+  })) {
     return
   }
 
@@ -387,6 +408,9 @@ async function main() {
     '  pack-stage2 --drama <剧名> --assets <json/dir>             通用零塞词原样直通产出 02_资产包.drama-pack.json',
     '  pull-project --project <id或剧名>                          拉取定稿剧本 + 真实资产白名单',
     '  pack-stage3 --drama <剧名> --merged <merged.json>          产出 03_分镜包.drama-pack.json',
+    '  pull-project --project <id或剧名> [--sync-local]            拉取最新定稿剧本、真实资产白名单与分镜/视频实时快照',
+    '  inspect-episode --project <id或剧名> --episode <集号>       实时查看单集最新剧本、各段分镜词与已生成视频保护状态',
+    '  patch-script / patch-asset / patch-card                    单集剧本 / 单资产 / 单段分镜精准局部写回（零重置、保视频）',
     '  push-pack --pack <json> [--project <id> | --create]        一键直推新建或无损增量导入小李短剧',
     '  (兼容转发：validate-script / export-script-bundle / compile-assets / split-series / qc-storyboard 动态转发至本地对应 Skill scripts/*.mjs)',
   ].join('\n'))

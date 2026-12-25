@@ -162,3 +162,15 @@ test('merges real Vue reactive projects including a proxy assetIds array', () =>
   assert.equal(merged.project.revision, 2)
   assert.deepEqual(b.episodes[0]!.cards[0]!.assetIds, [])
 })
+
+test('本地在已有分镜中间或开头插入新片段时，后台轮询合并不改变插入顺序', () => {
+  const b = base()
+  b.episodes[0]!.cards.push({ id: 'c2', prompt: '第二段', version: 1, status: 'draft', videoUrl: undefined, shots: [], assetIds: [] })
+  const l = structuredClone(b), r = structuredClone(b)
+  l.episodes[0]!.cards.splice(1, 0, { id: 'c-mid', prompt: '中间插入', version: 1, status: 'draft', videoUrl: undefined, shots: [], assetIds: [] })
+  l.episodes[0]!.cards.unshift({ id: 'c-head', prompt: '开头插入', version: 1, status: 'draft', videoUrl: undefined, shots: [], assetIds: [] })
+  r.revision = 2
+  const merged = mergeScriptVideoProject(b, l, r)
+  assert.deepEqual(merged.conflicts, [])
+  assert.deepEqual(merged.project.episodes[0]!.cards.map(c => c.id), ['c-head', 'a', 'c-mid', 'c2'])
+})

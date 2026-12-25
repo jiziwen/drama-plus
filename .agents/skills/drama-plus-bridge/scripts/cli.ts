@@ -4,7 +4,8 @@ import path from 'node:path'
 import { listGlobalSettingsStylePresets } from '../../../../backend/src/services/script-video-global-style.js'
 import { buildPlanningWindows, slicePlannedWindows } from './lib/novel.js'
 import { buildStage1ScriptPack, buildStage2AssetPack, buildStage3StoryboardPack } from './lib/packs.js'
-import { inspectStudioProgress, listDramaProjects, listRemoteStylePresets, pullProjectForStoryboard, pushDramaPackToProject, resolveRemoteAuth } from './lib/project-io.js'
+import { inspectStudioProgress, listDramaProjects, listRemoteStylePresets, pullProjectForStoryboard, pushDramaPackToProject, resolveLivePatchTransport, resolveRemoteAuth } from './lib/project-io.js'
+import { dispatchLivePatchCliCommand } from './lib/standalone-live-patch.js'
 import { delegateToWorkspaceSkillScript } from './lib/skill-script-delegate.js'
 import {
   bindBridgeServer,
@@ -24,7 +25,7 @@ function parseArgs(argv: string[]) {
     if (token.startsWith('--')) {
       const key = token.slice(2)
       const next = argv[i + 1]
-      if (next && !next.startsWith('--')) {
+      if (next !== undefined && !next.startsWith('--')) {
         flags.set(key, next)
         i++
       } else {
@@ -209,16 +210,27 @@ async function main() {
 
   if (cmd === 'pull-project') {
     const proj = str('project')
-    if (!proj) throw new Error('用法：pull-project --project <projectId或剧名> [--online] [--work-dir <dir>] [--base-url URL]')
+    if (!proj) throw new Error('用法：pull-project --project <projectId或剧名> [--online] [--work-dir <dir>] [--sync-local] [--base-url URL]')
     const workDir = str('work-dir') ? path.resolve(str('work-dir')!) : defaultStudioDir(proj)
-    console.log(JSON.stringify(await pullProjectForStoryboard({ projectQuery: proj, workDir, baseUrl: str('base-url'), online: bool('online'), cookieFile: str('cookie-file') }), null, 2))
+    console.log(JSON.stringify(await pullProjectForStoryboard({ projectQuery: proj, workDir, baseUrl: str('base-url'), online: bool('online'), cookieFile: str('cookie-file'), syncLocalEpisodeFiles: bool('sync-local') }), null, 2))
     return
   }
 
   if (cmd === 'push-pack') {
     const pack = str('pack')
-    if (!pack) throw new Error('用法：push-pack --pack <xxx.drama-pack.json> [--online] [--project <id或剧名> | --create --title <剧名>]')
-    console.log(JSON.stringify(await pushDramaPackToProject({ packPath: pack, projectId: str('project'), createNew: bool('create') || !str('project'), projectTitle: str('title'), baseUrl: str('base-url'), online: bool('online'), cookieFile: str('cookie-file') }), null, 2))
+    if (!pack) throw new Error('用法：push-pack --pack <xxx.drama-pack.json> [--online] [--project <id或剧名> | --create --title <剧名>] [--episodes <1,2-4>]')
+    console.log(JSON.stringify(await pushDramaPackToProject({ packPath: pack, projectId: str('project'), createNew: bool('create') || !str('project'), projectTitle: str('title'), baseUrl: str('base-url'), online: bool('online'), cookieFile: str('cookie-file'), episodesFilter: str('episodes') || str('episode') }), null, 2))
+    return
+  }
+
+  if (await dispatchLivePatchCliCommand({
+    cmd,
+    getTransport: () => resolveLivePatchTransport({ baseUrl: str('base-url'), online: bool('online'), cookieFile: str('cookie-file') }),
+    defaultStudioDir,
+    str,
+    num,
+    bool,
+  })) {
     return
   }
 
@@ -229,7 +241,9 @@ async function main() {
     '  styles | projects | status --drama <剧名> 实时画风预设、项目列表与断点进度',
     '  chunk-novel | slice-windows               百万字小说 0-Token 拆章与单集切片',
     '  pack-stage1 | pack-stage2 | pack-stage3   通用 drama-pack-v1 制作包组装',
-    '  pull-project | push-pack                  拉取项目真实资产白名单 / 一键直推无损导入',
+    '  pull-project | inspect-episode            拉取项目资产白名单与分镜/视频快照 / 查看单集实时状态',
+    '  patch-script | patch-asset | patch-card   单集剧本 / 单资产 / 单段分镜精准局部更新（零重置、保视频）',
+    '  push-pack                                 一键直推新建或无损增量导入制作包',
   ].join('\n'))
 }
 

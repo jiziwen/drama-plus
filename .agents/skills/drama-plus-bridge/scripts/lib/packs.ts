@@ -155,7 +155,7 @@ export function buildStage1ScriptPack(params: {
     })),
   }
   const validated = dramaPackSchema.parse(pack)
-  validateStage1EpisodesGate(validated.episodes)
+  validateStage1EpisodesGate(validated.episodes, { workDir: params.workDir })
   const packPath = params.outPackPath
     ? path.resolve(params.outPackPath)
     : path.join(params.workDir, `${params.dramaName}_01_剧本包.drama-pack.json`)
@@ -270,8 +270,14 @@ export function buildStage2AssetPack(params: {
     ? path.resolve(params.scriptPath)
     : path.join(params.workDir, `${params.dramaName}_标准剧本.md`)
 
+  let scopedScriptText: string | undefined
   if (fs.existsSync(candidateScript)) {
-    const parsedEps = parseStandardScriptEpisodes(fs.readFileSync(candidateScript, 'utf8'))
+    const rawScriptFile = fs.readFileSync(candidateScript, 'utf8')
+    const parsedEps = parseStandardScriptEpisodes(rawScriptFile)
+    const coveredNums = new Set(assets.flatMap(a => a.episodeNumbers ?? []))
+    scopedScriptText = coveredNums.size > 0
+      ? parsedEps.filter(ep => coveredNums.has(ep.number)).map(ep => ep.script).join('\n\n')
+      : rawScriptFile
     for (const ep of parsedEps) {
       const epAssets = assets.filter(a => a.episodeNumbers?.includes(ep.number))
       if (epAssets.length > 0) {
@@ -296,7 +302,7 @@ export function buildStage2AssetPack(params: {
   }
   const validated = dramaPackSchema.parse(pack)
   const styleProfile = style ? deriveStoryboardStyleProfile(style) : null
-  validateStage2AssetsGate(validated.assets, { styleProfile })
+  validateStage2AssetsGate(validated.assets, { styleProfile, scriptText: scopedScriptText })
   const packPath = params.outPackPath
     ? path.resolve(params.outPackPath)
     : path.join(params.workDir, `${params.dramaName}_02_资产包.drama-pack.json`)
@@ -328,16 +334,28 @@ export function buildStage3StoryboardPack(params: {
 
   const whitelistPath = path.join(params.workDir, 'storyboard-out', '_pipeline', 'project_assets_whitelist.json')
   let whitelistNames: string[] | null = null
+  let sceneAssetNames: string[] | null = null
   if (fs.existsSync(whitelistPath)) {
     try {
-      const wl = JSON.parse(fs.readFileSync(whitelistPath, 'utf8')) as { allNames?: string[]; assets?: Array<{ name?: string }> }
+      const wl = JSON.parse(fs.readFileSync(whitelistPath, 'utf8')) as { allNames?: string[]; assets?: Array<{ name?: string; kind?: string }> }
       const names = Array.isArray(wl.allNames)
         ? wl.allNames
         : (Array.isArray(wl.assets) ? wl.assets.map(a => String(a?.name || '')) : [])
       if (names.filter(Boolean).length > 0) {
         whitelistNames = names.filter(Boolean)
       }
+      if (Array.isArray(wl.assets)) {
+        sceneAssetNames = wl.assets.filter(a => a?.kind === 'scene' && a.name).map(a => String(a.name))
+      }
     } catch { /* ignore */ }
+  }
+
+  const scriptByEpisode = new Map<number, string>()
+  for (const cand of [path.join(params.workDir, 'episodes-input.md'), path.join(params.workDir, `${params.dramaName}_标准剧本.md`)]) {
+    if (!fs.existsSync(cand)) continue
+    for (const ep of parseStandardScriptEpisodes(fs.readFileSync(cand, 'utf8'))) {
+      if (!scriptByEpisode.has(ep.number)) scriptByEpisode.set(ep.number, ep.script.trim())
+    }
   }
 
   const normalizedEpisodes = (Array.isArray(raw.episodes) ? raw.episodes : []).map((epRaw) => {
@@ -372,7 +390,7 @@ export function buildStage3StoryboardPack(params: {
     episodes: normalizedEpisodes,
   }
   const validated = dramaPackSchema.parse(packObj)
-  validateStage3StoryboardsGate(validated.episodes, { whitelistNames, styleProfile })
+  validateStage3StoryboardsGate(validated.episodes, { whitelistNames, sceneAssetNames, scriptByEpisode, styleProfile })
   const segCount = validated.episodes.reduce((s, e) => s + e.segments.length, 0)
   const packPath = params.outPackPath
     ? path.resolve(params.outPackPath)

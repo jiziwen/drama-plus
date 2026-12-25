@@ -8,8 +8,19 @@ import { commitDramaPackImport, parseDramaPackJsonInput } from '../../../../../b
 import { getDefaultScriptVideoStore, type ScriptVideoProject } from '../../../../../backend/src/services/script-video-store.js'
 import { resolvePackStylePreset } from '../../../../../backend/src/services/script-video-pack-fields.js'
 import { localSiteCredentials } from '../../../../../backend/src/utils/private-access.js'
+import {
+  extractAssetSpatialReferenceSummary,
+  formatProjectAssetsBriefMarkdown,
+  writePerEpisodeAssetBriefs,
+} from './asset-spatial-brief.js'
 import { assertPackPassesAllGatesBeforePush } from './pack-gates.js'
 import { deriveStoryboardStyleProfile } from './packs.js'
+import {
+  filterDramaPackEpisodesInput,
+  writeLiveProjectSnapshotFiles,
+  type LivePatchTransport,
+  type LiveProjectDoc,
+} from './standalone-live-patch.js'
 
 export const DEFAULT_ONLINE_URL = 'https://shuiqing.tech'
 export const DEFAULT_LOCAL_URL = `http://127.0.0.1:${process.env.PORT || 5679}`
@@ -141,12 +152,57 @@ export async function listDramaProjects(opts?: { baseUrl?: string; online?: bool
   }))
 }
 
+export async function resolveLivePatchTransport(opts?: {
+  baseUrl?: string
+  online?: boolean
+  cookieFile?: string
+}): Promise<LivePatchTransport> {
+  const auth = resolveRemoteAuth(opts) ?? await detectLiveLocalAuth()
+  if (auth) {
+    return {
+      getJson: <T>(apiPath: string) => fetchRemoteJson<T>(auth, apiPath),
+      patchChanges: <T>(projectId: string, payload: Record<string, unknown>) =>
+        fetchRemoteJson<T>(auth, `/script-video/projects/${encodeURIComponent(projectId)}/changes`, {
+          method: 'PATCH',
+          body: JSON.stringify(payload),
+        }),
+    }
+  }
+  const store = getDefaultScriptVideoStore()
+  return {
+    getJson: async <T>(apiPath: string): Promise<T> => {
+      const clean = apiPath.split('?')[0]!
+      if (clean === '/script-video/projects') {
+        return (await store.list()) as unknown as T
+      }
+      const epMatch = /^\/script-video\/projects\/([^/]+)\/episodes\/([^/]+)$/u.exec(clean)
+      if (epMatch) {
+        return (await store.episode(decodeURIComponent(epMatch[1]!), decodeURIComponent(epMatch[2]!))) as unknown as T
+      }
+      const projMatch = /^\/script-video\/projects\/([^/]+)$/u.exec(clean)
+      if (projMatch) {
+        return (await store.get(decodeURIComponent(projMatch[1]!))) as unknown as T
+      }
+      throw new Error(`Unsupported offline path: ${apiPath}`)
+    },
+    patchChanges: async <T>(projectId: string, payload: {
+      clientId: string
+      sequence: number
+      changes: Array<Record<string, unknown>>
+      loadedEpisodeIds?: string[]
+    }): Promise<T> => {
+      return (await store.applyChanges(projectId, payload as any)) as unknown as T
+    },
+  }
+}
+
 export async function pullProjectForStoryboard(params: {
   projectQuery: string
   workDir: string
   baseUrl?: string
   online?: boolean
   cookieFile?: string
+  syncLocalEpisodeFiles?: boolean
 }) {
   let project: ScriptVideoProject
   const auth = resolveRemoteAuth(params) ?? await detectLiveLocalAuth()
@@ -186,13 +242,16 @@ export async function pullProjectForStoryboard(params: {
     .filter(a => a.kind !== 'audio' && a.name?.trim())
     .map(a => {
       const isCrowd = Boolean(a.isCrowd)
+      const kind = isCrowd ? 'crowd' : a.kind
       return {
         name: a.name.trim(),
-        kind: isCrowd ? 'crowd' : a.kind,
+        kind,
         isCrowd,
         hasImage: Boolean(a.image?.trim() || (a.images && a.images.length > 0)),
         hasVoice: a.kind === 'character' ? (isCrowd || Boolean(a.voiceAudio?.url?.trim()) || a.voiceMode === 'model') : true,
         visualCue: (a.imagePrompt || '').replace(/\s+/gu, ' ').trim().slice(0, 72),
+        spatialRef: extractAssetSpatialReferenceSummary(kind, a.imagePrompt),
+        ...(Array.isArray((a as { sourceEpisodes?: number[] }).sourceEpisodes) ? { sourceEpisodes: (a as { sourceEpisodes?: number[] }).sourceEpisodes } : {}),
       }
     })
 
@@ -206,18 +265,28 @@ export async function pullProjectForStoryboard(params: {
     assets: items,
   }, null, 2), 'utf8')
 
-  const lines = [
-    `# 《${project.title}》项目锁定画风与真实资产白名单`,
-    `- **视觉类型**：${styleProfile.name}（\`${styleProfile.mode}\`）`,
-    `- **常规段必用画质头**：\`${styleProfile.qualityHeader}\``,
-    `- **战斗/战损段画质头**：\`${styleProfile.combatQualityHeader}\``,
-    `- **特效与打斗铁律**：${styleProfile.vfxDirective}`,
-    ...(styleProfile.forbiddenTerms.length ? [`- **反串风禁用词**：${styleProfile.forbiddenTerms.join(' / ')}`] : []),
-    '',
-    `## 真实资产白名单（共 ${items.length} 项，分镜内所有 @资产名 必须 100% 命中下表）`,
-    ...items.map(i => `- \`@${i.name}\` (${i.kind}${i.hasImage ? ' · 已生图' : ' · 待生图'})`),
-  ]
-  fs.writeFileSync(briefMdPath, `${lines.join('\n')}\n`, 'utf8')
+  const epBriefFiles = writePerEpisodeAssetBriefs({
+    pipelineDir,
+    projectTitle: project.title,
+    styleProfile,
+    items,
+    episodes: project.episodes,
+  })
+  fs.writeFileSync(
+    briefMdPath,
+    formatProjectAssetsBriefMarkdown({
+      projectTitle: project.title,
+      styleProfile,
+      items,
+      hasPerEpisodeBriefs: epBriefFiles.length > 0,
+    }),
+    'utf8',
+  )
+  const liveSnap = writeLiveProjectSnapshotFiles({
+    project: project as unknown as LiveProjectDoc,
+    workDir: params.workDir,
+    syncLocalEpisodeFiles: params.syncLocalEpisodeFiles,
+  })
 
   return {
     projectId: project.id,
@@ -225,11 +294,15 @@ export async function pullProjectForStoryboard(params: {
     styleName: styleProfile.name,
     episodeCount: scriptChunks.length,
     assetCount: items.length,
+    totalCards: liveSnap.totalCards,
+    videoCards: liveSnap.videoCards,
     missingImages: items.filter(i => !i.hasImage).length,
     missingVoices: items.filter(i => i.kind === 'character' && !i.hasVoice).length,
     episodesInputPath,
     whitelistJsonPath,
     briefMdPath,
+    liveSnapshotPath: liveSnap.liveSnapshotPath,
+    ...(liveSnap.syncedLocalEpisodes.length ? { syncedLocalEpisodes: liveSnap.syncedLocalEpisodes } : {}),
   }
 }
 
@@ -241,14 +314,16 @@ export async function pushDramaPackToProject(params: {
   baseUrl?: string
   online?: boolean
   cookieFile?: string
+  episodesFilter?: string
 }) {
   const absPack = path.resolve(params.packPath)
   const rawText = fs.readFileSync(absPack, 'utf8')
-  const rawObj = JSON.parse(rawText) as {
+  const rawObj = filterDramaPackEpisodesInput(JSON.parse(rawText) as Record<string, unknown>, params.episodesFilter) as {
     project?: { title?: string; stylePreset?: { id?: string; name?: string; prefix?: string } | string }
     assets?: unknown[]
     episodes?: Array<Record<string, unknown>>
   }
+  const effectiveRawText = JSON.stringify(rawObj)
   // Hard pre-flight gate: validate full DramaPack schema + stage semantic gates BEFORE creating or mutating any local/online project!
   const preflightParsed = parseDramaPackJsonInput(rawObj)
   assertPackPassesAllGatesBeforePush(preflightParsed.pack)
@@ -296,7 +371,7 @@ export async function pushDramaPackToProject(params: {
     // 2) Pure Stage-2 Asset Pack -> use universal `/import-asset-pack` with restoreLinks=true (100% compatible with deployed online server!)
     if (assets.length > 0 && eps.length === 0) {
       const form = new FormData()
-      form.append('file', new Blob([rawText], { type: 'application/json' }), path.basename(absPack))
+      form.append('file', new Blob([effectiveRawText], { type: 'application/json' }), path.basename(absPack))
       form.append('conflictPolicy', 'skip')
       form.append('overwriteExistingMedia', 'false')
       form.append('restoreLinks', 'true')

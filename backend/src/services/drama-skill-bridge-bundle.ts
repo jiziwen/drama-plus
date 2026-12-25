@@ -76,10 +76,16 @@ export async function buildDramaSkillsSyncBundle(rootDir: string) {
     }
   }
 
+  await addSingleTextIfPresent('.agents/qa-gates.json')
   await addSingleTextIfPresent('.agents/rules/skill-tuning.md')
   await addSingleTextIfPresent('.agents/skills/suites.json')
   await addSingleTextIfPresent('.agents/skills/drama-plus-bridge/SKILL.md')
   await addSingleTextIfPresent('.agents/skills/drama-plus-bridge/runtime/drama-bridge.mjs')
+  await collectDirFiles(
+    path.join(rootDir, '.agents', 'skills', 'drama-plus-bridge', 'references'),
+    '.agents/skills/drama-plus-bridge/references',
+    files,
+  )
 
   for (const stageFolder of ['01-script', '02-assets', '03-storyboard']) {
     const absStage = path.join(rootDir, '.agents', 'skills', stageFolder)

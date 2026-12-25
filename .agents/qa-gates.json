@@ -1,0 +1,6 @@
+{
+  "antiLaziness": true,
+  "spatialBlockingAnchor": true,
+  "forbidVagueBlocking": true,
+  "tailOneSecondContinuity": true
+}

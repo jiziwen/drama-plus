@@ -116,6 +116,8 @@ export async function syncSkillsBundleFromServer(params: {
   const nextManifest: Record<string, string> = { ...prevManifest }
   const updatedFiles: string[] = []
   const preservedLocalEdits: string[] = []
+  const backedUpOnForce: string[] = []
+  const backupStamp = new Date().toISOString().replace(/[:.]/gu, '-')
 
   for (const file of bundle.files) {
     const cleanRel = file.relPath.replace(/\\/gu, '/').replace(/^\/+/u, '')
@@ -128,16 +130,23 @@ export async function syncSkillsBundleFromServer(params: {
       : Buffer.from(file.content, 'utf8')
     const remoteHash = sha256Hex(remoteBuf)
 
-    if (fs.existsSync(absTarget) && !params.force) {
-      const localHash = sha256Hex(fs.readFileSync(absTarget))
+    if (fs.existsSync(absTarget)) {
+      const localBuf = fs.readFileSync(absTarget)
+      const localHash = sha256Hex(localBuf)
       if (localHash === remoteHash) {
         nextManifest[cleanRel] = remoteHash
         continue
       }
       const prevSyncedHash = prevManifest[cleanRel]
-      if (prevSyncedHash && localHash !== prevSyncedHash) {
+      if (!params.force && prevSyncedHash && localHash !== prevSyncedHash) {
         preservedLocalEdits.push(cleanRel)
         continue
+      }
+      if (params.force && prevSyncedHash && localHash !== prevSyncedHash) {
+        const backupAbs = path.join(cwd, '.agents', '.local-backups', backupStamp, cleanRel.replace(/^\.agents\//u, ''))
+        fs.mkdirSync(path.dirname(backupAbs), { recursive: true })
+        fs.writeFileSync(backupAbs, localBuf)
+        backedUpOnForce.push(cleanRel)
       }
     }
 
@@ -170,6 +179,7 @@ export async function syncSkillsBundleFromServer(params: {
     totalServerFiles: bundle.files.length,
     stylePresetCount: bundle.stylePresets?.length ?? 0,
     preservedLocalEdits,
+    ...(backedUpOnForce.length ? { backedUpOnForce } : {}),
   }
 }
 

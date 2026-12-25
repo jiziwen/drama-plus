@@ -74,6 +74,7 @@ import {
 import { getScriptVideoMissingVoices, getScriptVideoVoiceInputs } from '../services/script-video-delivery.js'
 import { resolveScriptVideoCardDuration, scriptVideoCapabilities, scriptVideoDurationOverride, scriptVideoModelDuration } from '../services/script-video-capabilities.js'
 import { resolveScriptVideoResolution, scriptVideoModelResolutions } from '../services/script-video-resolution.js'
+import { resolveScriptVideoAspectRatio, scriptVideoModelAspectRatios } from '../services/script-video-aspect-ratio.js'
 import { isSeedance25Model } from '../services/seedance-models.js'
 import { assertScriptVideoFormal, getScriptVideoContentWarnings, ScriptVideoAIError, type ScriptVideoCard, type ScriptVideoInput } from '../services/script-video-types.js'
 import { scriptVideoAssetBindingIssues } from '../services/script-video-asset-bindings.js'
@@ -179,6 +180,16 @@ function episodeVideoResolution(project: ScriptVideoProject, episode: {
     projectDefault: project.settings?.defaultVideoResolution,
     legacy: episode.resolution,
     supported: scriptVideoModelResolutions(options.provider ?? episode.modelProvider, options.model ?? episode.modelName),
+  })
+}
+function episodeVideoAspectRatio(project: ScriptVideoProject, episode: {
+  modelProvider?: string | null; modelName?: string | null; aspectRatio?: string; aspectRatioOverride?: string
+}, options: { model?: string; provider?: string } = {}) {
+  return resolveScriptVideoAspectRatio({
+    override: episode.aspectRatioOverride,
+    projectDefault: project.settings?.defaultVideoAspectRatio,
+    legacy: episode.aspectRatio,
+    supported: scriptVideoModelAspectRatios(options.provider ?? episode.modelProvider, options.model ?? episode.modelName),
   })
 }
 function readVideoPromptMode(value: unknown) {
@@ -349,6 +360,7 @@ function storyboardDigestSettings(settings: Record<string, any> | undefined) {
     textSelection: _textSelection,
     storyboardMode: _storyboardMode,
     defaultVideoResolution: _defaultVideoResolution,
+    defaultVideoAspectRatio: _defaultVideoAspectRatio,
     videoPromptMode: _videoPromptMode,
     customStylePresets: _customStylePresets,
     combatEnabled: _combatEnabled,
@@ -2284,7 +2296,7 @@ export function createScriptVideoRoutes(
         production: ep.production,
         stylePreset: job.action === 'revisions' ? ep.production?.stylePreset : project.settings?.stylePreset,
         deliverySpecs: {
-          aspectRatio: ep.aspectRatio, videoModel,
+          aspectRatio: episodeVideoAspectRatio(project, ep, { model: videoModel, provider: defaultVideo?.provider }), videoModel,
           resolution: episodeVideoResolution(project, ep, { cardId: job.cardId, model: videoModel, provider: defaultVideo?.provider }),
         },
         systemPrompt: effectiveSystemPrompt,

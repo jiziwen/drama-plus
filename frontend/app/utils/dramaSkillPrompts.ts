@@ -110,7 +110,7 @@ function buildTeamBootstrapBlock(opts: {
   if (isLocalSite) {
     lines.push('- 若对话中我要求修改任何 Skill 规则、配置或 `scripts/*` 执行脚本（无论是加调优要求、改 SKILL.md 参考文档，还是改 `.mjs`/`.js`/`.py` 校验执行文件），改完本地文件后请立即自动执行 `node drama-bridge.mjs push-skill --stage <novel|assets|storyboard> --id <skillId>` 推回网页（除非我明确要求另存为新副本才加 `--as-copy`），并提醒我可在网页「短剧工坊」右侧实时查看「原来是啥 ↔ 现在改成了啥」对比与一键撤回。')
   } else {
-    lines.push('- 【线上短剧工坊规则保护】当前连接的是线上站点，严禁通过 Agent 修改线上短剧工坊的 Skill 规则/脚本或执行 `push-skill`（服务端已拦截）；线上仅允许拉取只读规则、聊剧本，以及通过 `push-pack` 正常推送剧本/资产/分镜到「04 剧本转视频」。如需通过 Agent 改规则请切回本地环境，或由我在网页端手动点击「编辑」。')
+    lines.push('- 【一文件夹一沙盒 · 线上只读母本与本地自由调优】当前连接的是线上站点：允许你在**当前本地文件夹**内根据我的要求自由修改 `.agents/skills/**`、`TUNING.md` 及 `.agents/qa-gates.json`（仅对本文件夹生效，后续 `sync` 会自动识别并保留你在本文件夹的本地修改，换另一个新文件夹拉取则仍是线上最新标准严规则）；但严禁执行 `push-skill` 写回线上公共规则库（服务端已拦截），最终创作成果仅通过 `push-pack` / `patch-*` 推送到「04 剧本转视频」。')
   }
   return lines.join('\n')
 }
@@ -159,7 +159,12 @@ export function buildDramaSkillRunPrompt(opts: {
     const novelClause = opts.skill.stage === 'novel' && opts.novelRelPath
       ? `，小说原文读取固定路径 ${opts.novelRelPath}`
       : ''
-    corePrompt = `请使用 Skill【${opts.skill.displayName}】（${opts.skill.relDir}/SKILL.md，并优先遵守同目录 TUNING.md 启用项）配合 ${bridgeRef} 执行《${title}》的【${stageName}】${novelClause}：锁定画风「${style}」，范围：${scopeText}，${deliveryText}。`
+    const batchGuard = opts.skill.stage === 'novel'
+      ? '【按需懒加载省Token + 防偷懒门禁】仅加载本次指定的这 1 个剧本 Skill（严禁读取提资产/转分镜或空间调度文档）；按单集切片每次最多写 1–2 集即落盘校验，严禁概括删减原著动作与对白。'
+      : opts.skill.stage === 'assets'
+        ? '【按需懒加载省Token + 防偷懒门禁】仅加载本次指定的这 1 个资产 Skill（严禁读取剧本/分镜或空间调度文档）；按每批 6–8 项分批写盘，100% 覆盖剧本场头声明资产，严禁简写标签。'
+        : '【按单集懒加载省Token + 空间状态表与“检写分离”硬门禁】严格每次只写 1 集分镜，仅加载本分镜 Skill、spatial-blocking-director-skill.md 以及当集单集切片（scripts-live/epNNN.md 与 ep_briefs/epNNN_brief.md）；动笔前必先将本集 10 字段《场景空间状态表》落盘至 storyboard-out/_work/epNNN_spatial_state.md（表仅留本地排调度，禁把表格符号粘入视频提示词），再对照该表在每段写出自包含自然语言「空间站位基准」（四维朝向+间距+五要素路径+左右手道具，禁模糊词），同场连戏（A→B 接 B）末 0.8–1.2s 单拆无声同轴全景写明【承接上镜末态】锁死原姿原位（异场严禁乱加）；初稿备份后派独立只读子 Agent（在子会话内拿 _work/epNNN_spatial_state.md 对账分镜出 A~H 清单，禁写文件），写入方仅按清单定点修站位（严禁改剧情与台词一字一句），跑通 verify-blocking-fix 零改台词锁并复检 PASS 后推送。'
+    corePrompt = `请使用 Skill【${opts.skill.displayName}】（${opts.skill.relDir}/SKILL.md，并优先遵守同目录 TUNING.md 启用项）配合 ${bridgeRef} 执行《${title}》的【${stageName}】${novelClause}：锁定画风「${style}」，范围：${scopeText}，${deliveryText}。${batchGuard}`
   }
 
   if (effectiveWs !== 'team-zero-code') return corePrompt
@@ -229,7 +234,8 @@ export function buildDramaSuiteRunPrompt(opts: {
       `1. 转剧本：${opts.novelSkill.displayName}（${opts.novelSkill.relDir}/SKILL.md）`,
       `2. 提资产：${opts.assetsSkill.displayName}（${opts.assetsSkill.relDir}/SKILL.md）`,
       `3. 转分镜：${opts.storyboardSkill.displayName}（${opts.storyboardSkill.relDir}/SKILL.md，先 pull-project 拉取真实资产白名单）`,
-      '【分步验收铁律】本次只执行当前未完成的那一步（若无剧本则只跑第 1 步转剧本并推送），跑完当前这步后必须立即暂停、等我验收确认后再继续下一步，严禁一口气自动连跑三步！（严格遵守各目录 TUNING.md 启用项）',
+      '【分步验收 + 按阶段懒加载省Token铁律】本次只执行当前未完成的那 1 步，且严禁提前读取尚未执行的后续阶段 Skill 或其他未选流派（跑第 1 步转剧本或第 2 步提资产时严禁加载第 3 步分镜 Skill 与空间调度文档；跑完当前步立即暂停等我验收，严禁连跑三步！严格遵守当前步 TUNING.md 启用项）。',
+      '【小批量限产与单集按需加载门禁】剧本按单集切片每次最多写 1–2 集、资产每批 6–8 项；仅当进入第 3 步转分镜时才每次处理 1 集（只读当集 scripts-live/epNNN.md + ep_briefs/epNNN_brief.md + spatial-blocking-director-skill.md 写出自包含空间站位与双向末 1 秒【承接上镜末态】尾镜，并在独立只读子 Agent 会话内跑 A~H 穿帮清单 → 定点修站位 → verify-blocking-fix 锁死剧情台词零改动后推送）。',
     ]
   }
 

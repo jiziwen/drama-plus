@@ -39,6 +39,11 @@ import type { ScriptVideoReferenceNames } from './script-video-generation.js'
 import { isVideoPromptMode, NEW_PROJECT_VIDEO_PROMPT_MODE, type ScriptVideoPromptMode } from './video-prompt-mode.js'
 import { isScriptVideoGenerationDuration } from './script-video-capabilities.js'
 import { normalizeScriptVideoResolution } from './script-video-resolution.js'
+import {
+  normalizeScriptVideoAspectRatio,
+  normalizeScriptVideoEpisodeAspectRatio,
+  type ScriptVideoAspectRatio,
+} from './script-video-aspect-ratio.js'
 import { listScriptVideoVersions, type ScriptVideoVersion } from './script-video-versions.js'
 import { scriptVideoReferenceSettings, type ScriptVideoReferenceSettings } from './script-video-reference-settings.js'
 import type { ScriptVideoStoryboardMode, ScriptVideoStoryboardTemplate } from './script-video-storyboard-mode.js'
@@ -125,7 +130,12 @@ export type ScriptVideoProject = {
   assets: any[]
   episodes: any[]
   episodeId: string
-  settings?: { defaultVideoResolution?: string; videoPromptMode?: ScriptVideoPromptMode; [key: string]: any }
+  settings?: {
+    defaultVideoResolution?: string
+    defaultVideoAspectRatio?: ScriptVideoAspectRatio
+    videoPromptMode?: ScriptVideoPromptMode
+    [key: string]: any
+  }
   [key: string]: any
 }
 
@@ -773,6 +783,11 @@ function* sanitizeProjectSteps(
     if (!resolution) throw new ScriptVideoStoreError('项目默认视频分辨率无效')
     settings = { ...settings, defaultVideoResolution: resolution }
   }
+  if (settings.defaultVideoAspectRatio !== undefined) {
+    const aspectRatio = normalizeScriptVideoAspectRatio(settings.defaultVideoAspectRatio)
+    if (!aspectRatio) throw new ScriptVideoStoreError('项目默认视频比例无效')
+    settings = { ...settings, defaultVideoAspectRatio: aspectRatio }
+  }
   if (settings.videoPromptMode !== undefined && !isVideoPromptMode(settings.videoPromptMode)) {
     throw new ScriptVideoStoreError('请选择有效的视频提示词入参模式')
   }
@@ -985,7 +1000,16 @@ function* sanitizeProjectSteps(
       storyboardMode: _incomingMode, assetSourceDigest: _incomingAssetSource, assetPlan: _incomingAssetPlan,
       assetExtractionReady: _incomingAssetReadiness,
       progressOverride: _incomingProgressOverride,
+      aspectRatioOverride: incomingAspectRatioOverride,
       videoDurations: incomingDurations, videoResolutions: incomingResolutions, ...episodeFields } = episode
+    let aspectRatioOverride: string | undefined
+    if (incomingAspectRatioOverride !== undefined && incomingAspectRatioOverride !== null && incomingAspectRatioOverride !== '') {
+      const validOverride = normalizeScriptVideoEpisodeAspectRatio(incomingAspectRatioOverride)
+      if (!validOverride) throw new ScriptVideoStoreError('分集视频比例覆盖无效')
+      aspectRatioOverride = validOverride
+    } else if (incomingAspectRatioOverride === undefined && !partialWrite) {
+      aspectRatioOverride = normalizeScriptVideoEpisodeAspectRatio(old?.aspectRatioOverride)
+    }
     if (incomingDurations !== undefined && (!incomingDurations || typeof incomingDurations !== 'object' || Array.isArray(incomingDurations)))
       throw new ScriptVideoStoreError('视频生成时长设置无效')
     const videoDurations = Object.entries(incomingDurations ?? (partialWrite ? {} : old?.videoDurations) ?? {}).filter(([cardId, duration]) => ids.has(cardId) && isScriptVideoGenerationDuration(duration))
@@ -1001,6 +1025,7 @@ function* sanitizeProjectSteps(
       ...(old?.assetSourceDigest && { assetSourceDigest: old.assetSourceDigest }),
       ...(production === undefined ? {} : { production }), ...(outlineDurationPolicy === undefined ? {} : { outlineDurationPolicy }), ...(characterAppearanceNotes ? { characterAppearanceNotes } : {}),
       ...(progressOverride !== undefined && { progressOverride }),
+      ...(aspectRatioOverride !== undefined && { aspectRatioOverride }),
       ...(videoDurations.length ? { videoDurations: Object.fromEntries(videoDurations) } : {}),
       ...(videoResolutions.length ? { videoResolutions: Object.fromEntries(videoResolutions) } : {}),
       cards, tasks: remainingTasks, generationsHistory: old?.generationsHistory || [], busy: false }
@@ -2264,8 +2289,10 @@ export class ScriptVideoStore {
         } catch (error) {
           throw new ScriptVideoStoreError((error as Error).message, 409, 'CHANGE_CONFLICT')
         }
-        for (const episode of next.episodes) if (!before.episodes.some(prior => prior.id === episode.id))
-          Object.assign(episode, { ...makeScriptVideoEpisode(), ...episode })
+        for (const episode of next.episodes) if (!before.episodes.some(prior => prior.id === episode.id)) {
+          const defaultRatio = normalizeScriptVideoAspectRatio(next.settings?.defaultVideoAspectRatio ?? before.settings?.defaultVideoAspectRatio)
+          Object.assign(episode, { ...makeScriptVideoEpisode(), ...(defaultRatio ? { aspectRatio: defaultRatio } : {}), ...episode })
+        }
         if (whole) await propagateSharedEdits(before, next, reapplyStyle)
         // Directory operations only need IDs, including when the new episode is inserted between unloaded ones.
         let nextOrder = order

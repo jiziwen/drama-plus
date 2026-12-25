@@ -1,7 +1,18 @@
 import { randomUUID } from 'node:crypto'
 import fs from 'node:fs'
 import path from 'node:path'
+import {
+  extractAssetSpatialReferenceSummary,
+  formatProjectAssetsBriefMarkdown,
+  writePerEpisodeAssetBriefs,
+} from './asset-spatial-brief.js'
 import { assertStandalonePackPassesAllGates } from './standalone-pack-builders.js'
+import {
+  filterDramaPackEpisodesInput,
+  writeLiveProjectSnapshotFiles,
+  type LivePatchTransport,
+  type LiveProjectDoc,
+} from './standalone-live-patch.js'
 import { fetchBridgeJson, type BridgeRemoteAuth } from './standalone-remote-io.js'
 import {
   assertValidDramaPackSchema,
@@ -41,17 +52,27 @@ export async function listRemoteProjectsStandalone(auth: BridgeRemoteAuth) {
   }))
 }
 
-export async function pullProjectStandalone(params: { auth: BridgeRemoteAuth; projectQuery: string; workDir: string }) {
+export function createStandalonePatchTransport(auth: BridgeRemoteAuth): LivePatchTransport {
+  return {
+    getJson: <T>(apiPath: string) => fetchBridgeJson<T>(auth, apiPath),
+    patchChanges: <T>(projectId: string, payload: Record<string, unknown>) =>
+      fetchBridgeJson<T>(auth, `/script-video/projects/${encodeURIComponent(projectId)}/changes`, {
+        method: 'PATCH',
+        body: JSON.stringify(payload),
+      }),
+  }
+}
+
+export async function pullProjectStandalone(params: {
+  auth: BridgeRemoteAuth
+  projectQuery: string
+  workDir: string
+  syncLocalEpisodeFiles?: boolean
+}) {
   const rawList = await listRemoteProjectsStandalone(params.auth)
   const hit = rawList.find(p => p.id === params.projectQuery || p.title === params.projectQuery)
   const targetId = hit?.id || params.projectQuery
-  const project = await fetchBridgeJson<{
-    id: string
-    title: string
-    settings?: { stylePreset?: { name?: string; prefix?: string } }
-    episodes: Array<{ number?: number; title?: string; script?: string; confirmedScript?: string }>
-    assets: Array<{ name?: string; kind: string; isCrowd?: boolean; image?: string; images?: string[]; imagePrompt?: string; voiceMode?: string; voiceAudio?: { url?: string } }>
-  }>(params.auth, `/script-video/projects/${encodeURIComponent(targetId)}`)
+  const project = await fetchBridgeJson<LiveProjectDoc>(params.auth, `/script-video/projects/${encodeURIComponent(targetId)}`)
 
   fs.mkdirSync(params.workDir, { recursive: true })
   const pipelineDir = path.join(params.workDir, 'storyboard-out', '_pipeline')
@@ -74,13 +95,16 @@ export async function pullProjectStandalone(params: { auth: BridgeRemoteAuth; pr
     .filter(a => a.kind !== 'audio' && a.name?.trim())
     .map((a) => {
       const isCrowd = Boolean(a.isCrowd)
+      const kind = isCrowd ? 'crowd' : a.kind
       return {
         name: a.name!.trim(),
-        kind: isCrowd ? 'crowd' : a.kind,
+        kind,
         isCrowd,
         hasImage: Boolean(a.image?.trim() || (a.images && a.images.length > 0)),
         hasVoice: a.kind === 'character' ? (isCrowd || Boolean(a.voiceAudio?.url?.trim()) || a.voiceMode === 'model') : true,
         visualCue: (a.imagePrompt || '').replace(/\s+/gu, ' ').trim().slice(0, 72),
+        spatialRef: extractAssetSpatialReferenceSummary(kind, a.imagePrompt),
+        ...(Array.isArray((a as { sourceEpisodes?: number[] }).sourceEpisodes) ? { sourceEpisodes: (a as { sourceEpisodes?: number[] }).sourceEpisodes } : {}),
       }
     })
 
@@ -94,18 +118,28 @@ export async function pullProjectStandalone(params: { auth: BridgeRemoteAuth; pr
     assets: items,
   }, null, 2), 'utf8')
 
-  const briefLines = [
-    `# 《${project.title}》项目锁定画风与真实资产白名单`,
-    `- **视觉类型**：${styleProfile.name}（\`${styleProfile.mode}\`）`,
-    `- **常规段必用画质头**：\`${styleProfile.qualityHeader}\``,
-    `- **战斗/战损段画质头**：\`${styleProfile.combatQualityHeader}\``,
-    `- **特效与打斗铁律**：${styleProfile.vfxDirective}`,
-    ...(styleProfile.forbiddenTerms.length ? [`- **反串风禁用词**：${styleProfile.forbiddenTerms.join(' / ')}`] : []),
-    '',
-    `## 真实资产白名单（共 ${items.length} 项，分镜内所有 @资产名 必须 100% 命中下表）`,
-    ...items.map(i => `- \`@${i.name}\` (${i.kind}${i.hasImage ? ' · 已生图' : ' · 待生图'})`),
-  ]
-  fs.writeFileSync(briefMdPath, `${briefLines.join('\n')}\n`, 'utf8')
+  const epBriefFiles = writePerEpisodeAssetBriefs({
+    pipelineDir,
+    projectTitle: project.title,
+    styleProfile,
+    items,
+    episodes: project.episodes,
+  })
+  fs.writeFileSync(
+    briefMdPath,
+    formatProjectAssetsBriefMarkdown({
+      projectTitle: project.title,
+      styleProfile,
+      items,
+      hasPerEpisodeBriefs: epBriefFiles.length > 0,
+    }),
+    'utf8',
+  )
+  const liveSnap = writeLiveProjectSnapshotFiles({
+    project,
+    workDir: params.workDir,
+    syncLocalEpisodeFiles: params.syncLocalEpisodeFiles,
+  })
 
   return {
     projectId: project.id,
@@ -113,11 +147,15 @@ export async function pullProjectStandalone(params: { auth: BridgeRemoteAuth; pr
     styleName: styleProfile.name,
     episodeCount: scriptChunks.length,
     assetCount: items.length,
+    totalCards: liveSnap.totalCards,
+    videoCards: liveSnap.videoCards,
     missingImages: items.filter(i => !i.hasImage).length,
     missingVoices: items.filter(i => i.kind === 'character' && !i.hasVoice).length,
     episodesInputPath,
     whitelistJsonPath,
     briefMdPath,
+    liveSnapshotPath: liveSnap.liveSnapshotPath,
+    ...(liveSnap.syncedLocalEpisodes.length ? { syncedLocalEpisodes: liveSnap.syncedLocalEpisodes } : {}),
   }
 }
 
@@ -127,10 +165,11 @@ export async function pushPackStandalone(params: {
   projectId?: string
   createNew?: boolean
   projectTitle?: string
+  episodesFilter?: string
 }) {
   const absPack = path.resolve(params.packPath)
   const rawText = fs.readFileSync(absPack, 'utf8')
-  const rawObj = JSON.parse(rawText) as {
+  const rawObj = filterDramaPackEpisodesInput(JSON.parse(rawText) as Record<string, unknown>, params.episodesFilter) as {
     project?: { title?: string; stylePreset?: { id?: string; name?: string; prefix?: string } | string }
     assets?: unknown[]
     episodes?: Array<Record<string, unknown>>

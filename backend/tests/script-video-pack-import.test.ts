@@ -400,3 +400,73 @@ test('imports ZIP pack with bundled images, reuses assets on episode 2, and reso
     }
   }
 })
+
+test('re-importing an episode pack preserves existing card IDs, generated videoUrl/versions, and unchanged web prompt edits', async () => {
+  const dir = await fs.mkdtemp(path.join(os.tmpdir(), 'drama-pack-keep-video-'))
+  const store = new ScriptVideoStore(dir)
+  try {
+    const project = await store.create('保视频防重置测试')
+    const initialPack = samplePack(false)
+    initialPack.episodes[0]!.segments.push(
+      {
+        title: '第2段·待修改分镜',
+        duration: 12,
+        summary: '二球摇尾巴',
+        prompt: '分镜2（总时长：12秒）\n场景：@老张家院落\n\n镜头01（0s-12s）\n中景，@二球 在 @老张家院落 摇尾巴。',
+      },
+      {
+        title: '第3段·未改但有网页手改终稿',
+        duration: 10,
+        summary: '元宝打哈欠',
+        prompt: '分镜3（总时长：10秒）\n场景：@老张家院落\n\n镜头01（0s-10s）\n近景，@元宝 在 @老张家院落 打哈欠。',
+      },
+    )
+    const first = await commitDramaPackImport(store, project.id, parseDramaPackJsonInput(initialPack))
+    const origCards = first.project.episodes[0]!.cards.map((c: any) => c.id)
+    assert.equal(origCards.length, 3)
+
+    // Simulate Web UI state: Segment 1 has a rendered video + web-edited prompt; Segment 3 has web finalPromptEdit
+    await store.mutate(project.id, (record) => {
+      const ep = record.project.episodes[0]!
+      ep.cards[0]!.prompt = ep.cards[0]!.prompt.replace('揣着白手套前爪', '【网页手改定稿】眯眼揣着白爪')
+      ;(ep.cards[0] as any).videoUrl = '/static/videos/ep1-seg1-rendered.mp4'
+      ;(ep.cards[0] as any).videoVersions = [{ id: 'ver-1', url: '/static/videos/ep1-seg1-rendered.mp4', createdAt: 1 }]
+      ;(ep.cards[0] as any).selectedVideoVersionId = 'ver-1'
+      ep.cards[0]!.status = 'ready'
+      ep.cards[2]!.finalPromptEdit = {
+        text: '【网页视频提示词手改版】近景，元宝懒洋洋打哈欠',
+        references: [],
+      }
+      return { result: undefined, documentChanged: true }
+    })
+
+    // Now re-import full Episode 1 pack where only Segment 2 was intended to change (Segment 1 in pack still has old local text!)
+    const nextPack = structuredClone(initialPack)
+    nextPack.episodes[0]!.segments[1]!.prompt = '分镜2（总时长：12秒）\n场景：@老张家院落\n\n镜头01（0s-12s）\n特写推镜，@二球 在 @老张家院落 竖起耳朵警觉张望。'
+
+    const { project: afterReimport, summary } = await commitDramaPackImport(
+      store,
+      project.id,
+      parseDramaPackJsonInput(nextPack),
+    )
+    const cards = afterReimport.episodes[0]!.cards as any[]
+    assert.deepEqual(cards.map(c => c.id), origCards, 'All 3 segment card IDs must be preserved')
+
+    // Segment 1: videoUrl, videoVersions, status, AND web-edited prompt MUST survive untouched!
+    assert.equal(cards[0].videoUrl, '/static/videos/ep1-seg1-rendered.mp4')
+    assert.equal(cards[0].videoVersions?.length, 1)
+    assert.equal(cards[0].status, 'ready')
+    assert.ok(cards[0].prompt.includes('【网页手改定稿】眯眼揣着白爪'))
+    assert.ok(summary.warnings.some(w => w.includes('已有生成视频') && w.includes('第 1 段')))
+
+    // Segment 2: updated cleanly
+    assert.ok(cards[1].prompt.includes('竖起耳朵警觉张望'))
+    assert.ok(cards[1].version >= 2)
+
+    // Segment 3: unchanged in pack -> web finalPromptEdit MUST survive!
+    assert.equal(cards[2].finalPromptEdit?.text, '【网页视频提示词手改版】近景，元宝懒洋洋打哈欠')
+  } finally {
+    await store.close()
+    await fs.rm(dir, { recursive: true, force: true })
+  }
+})

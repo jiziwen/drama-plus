@@ -3,6 +3,11 @@ import fs from 'node:fs'
 import path from 'node:path'
 import { parseStandardScriptEpisodes } from './novel.js'
 import {
+  validateStage1AntiLaziness,
+  validateStage2AntiLaziness,
+  validateStage3AntiLazinessAndTailContinuity,
+} from './pack-quality-gates.js'
+import {
   assertValidDramaPackSchema,
   deriveStoryboardStyleProfile,
   episodeAssetSourceDigest,
@@ -51,7 +56,10 @@ function findUnnegatedForbiddenTerm(prompt: string, forbiddenTerms: readonly str
   return undefined
 }
 
-export function validateStandaloneStage1Gate(episodes: readonly StandalonePackEpisode[]): void {
+export function validateStandaloneStage1Gate(
+  episodes: readonly StandalonePackEpisode[],
+  opts?: { workDir?: string },
+): void {
   const errors: string[] = []
   if (!episodes.length) errors.push('剧本包为空：未包含任何分集')
   const seenNums = new Set<number>()
@@ -73,6 +81,9 @@ export function validateStandaloneStage1Gate(episodes: readonly StandalonePackEp
     DIALOGUE_COSTUME_LEAK_RE.lastIndex = 0
     if (leak) errors.push(`${label} 口播台词内疑似混入「_服装」资产后缀：${leak[0].slice(0, 42)}`)
   }
+  if (!errors.length) {
+    errors.push(...validateStage1AntiLaziness(episodes, opts).errors)
+  }
   if (errors.length) {
     throw new Error(`阶段 1 剧本包硬门禁拦截（共 ${errors.length} 处错误，已阻止打包/推送）：\n- ${errors.join('\n- ')}`)
   }
@@ -80,7 +91,7 @@ export function validateStandaloneStage1Gate(episodes: readonly StandalonePackEp
 
 export function validateStandaloneStage2Gate(
   assets: readonly StandalonePackAsset[],
-  opts?: { styleProfile?: StoryboardStyleProfile | null },
+  opts?: { styleProfile?: StoryboardStyleProfile | null; scriptText?: string },
 ): void {
   const errors: string[] = []
   if (!assets.length) errors.push('资产包为空：未提取到任何资产')
@@ -104,6 +115,9 @@ export function validateStandaloneStage2Gate(
         if (hitTerm) errors.push(`资产「${name}」与本剧锁定画风「${opts?.styleProfile?.name}」串台（混入冲突媒介词「${hitTerm}」）`)
       }
     }
+  }
+  if (!errors.length) {
+    errors.push(...validateStage2AntiLaziness(assets, { scriptText: opts?.scriptText }).errors)
   }
   if (errors.length) {
     throw new Error(`阶段 2 资产包硬门禁拦截（共 ${errors.length} 处错误，已阻止打包/推送）：\n- ${errors.join('\n- ')}`)
@@ -132,7 +146,12 @@ function extractPromptMentions(prompt: string, whitelistByNorm: Map<string, stri
 
 export function validateStandaloneStage3Gate(
   episodes: readonly StandalonePackEpisode[],
-  opts?: { whitelistNames?: readonly string[] | null; styleProfile?: StoryboardStyleProfile | null },
+  opts?: {
+    whitelistNames?: readonly string[] | null
+    sceneAssetNames?: readonly string[] | null
+    scriptByEpisode?: ReadonlyMap<number, string>
+    styleProfile?: StoryboardStyleProfile | null
+  },
 ): void {
   const errors: string[] = []
   if (!episodes.length) errors.push('分镜包为空：未包含任何分集')
@@ -175,6 +194,12 @@ export function validateStandaloneStage3Gate(
       }
     })
   }
+  if (!errors.length) {
+    errors.push(...validateStage3AntiLazinessAndTailContinuity(episodes, {
+      sceneAssetNames: opts?.sceneAssetNames ?? undefined,
+      scriptByEpisode: opts?.scriptByEpisode,
+    }).errors)
+  }
   if (errors.length) {
     throw new Error(`阶段 3 分镜包硬门禁拦截（共 ${errors.length} 处错误，已阻止打包/推送）：\n- ${errors.join('\n- ')}`)
   }
@@ -197,7 +222,10 @@ export function assertStandalonePackPassesAllGates(pack: StandaloneDramaPack, ex
   }
   if (hasAssets) validateStandaloneStage2Gate(pack.assets, { styleProfile })
   if (hasEpisodes && !hasSegments) validateStandaloneStage1Gate(pack.episodes)
-  if (hasSegments) validateStandaloneStage3Gate(pack.episodes, { styleProfile })
+  if (hasSegments) {
+    const sceneAssetNames = pack.assets.filter(a => a.kind === 'scene').map(a => a.name)
+    validateStandaloneStage3Gate(pack.episodes, { styleProfile, sceneAssetNames })
+  }
 }
 
 export function buildStandaloneStage1Pack(params: {
@@ -240,7 +268,7 @@ export function buildStandaloneStage1Pack(params: {
       segments: [],
     })),
   })
-  validateStandaloneStage1Gate(validated.episodes)
+  validateStandaloneStage1Gate(validated.episodes, { workDir: params.workDir })
   const packPath = params.outPackPath
     ? path.resolve(params.outPackPath)
     : path.join(params.workDir, `${params.dramaName}_01_剧本包.drama-pack.json`)
@@ -326,8 +354,15 @@ export function buildStandaloneStage2Pack(params: {
     ? path.resolve(params.scriptPath)
     : path.join(params.workDir, `${params.dramaName}_标准剧本.md`)
 
+  let scopedScriptText: string | undefined
   if (fs.existsSync(candidateScript)) {
-    for (const ep of parseStandardScriptEpisodes(fs.readFileSync(candidateScript, 'utf8'))) {
+    const rawScriptFile = fs.readFileSync(candidateScript, 'utf8')
+    const parsedEps = parseStandardScriptEpisodes(rawScriptFile)
+    const coveredNums = new Set(assets.flatMap(a => a.episodeNumbers ?? []))
+    scopedScriptText = coveredNums.size > 0
+      ? parsedEps.filter(ep => coveredNums.has(ep.number)).map(ep => ep.script).join('\n\n')
+      : rawScriptFile
+    for (const ep of parsedEps) {
       const epAssets = assets.filter(a => a.episodeNumbers?.includes(ep.number))
       if (epAssets.length > 0) {
         ready.push({ number: ep.number, digest: episodeAssetSourceDigest(ep.script.trim()), members: epAssets.map(memberHash) })
@@ -346,7 +381,10 @@ export function buildStandaloneStage2Pack(params: {
     assets,
     episodes: [],
   })
-  validateStandaloneStage2Gate(validated.assets, { styleProfile: style ? deriveStoryboardStyleProfile(style) : null })
+  validateStandaloneStage2Gate(validated.assets, {
+    styleProfile: style ? deriveStoryboardStyleProfile(style) : null,
+    scriptText: scopedScriptText,
+  })
   const packPath = params.outPackPath
     ? path.resolve(params.outPackPath)
     : path.join(params.workDir, `${params.dramaName}_02_资产包.drama-pack.json`)
@@ -387,12 +425,14 @@ export function buildStandaloneStage3Pack(params: {
   }
 
   let whitelistNames: string[] | null = null
+  let sceneAssetNames: string[] | null = null
   let savedWhitelistStyle: StoryboardStyleProfile | null = null
   const wlFile = path.join(params.workDir, 'storyboard-out', '_pipeline', 'project_assets_whitelist.json')
   if (fs.existsSync(wlFile)) {
     try {
-      const wlRaw = JSON.parse(fs.readFileSync(wlFile, 'utf8')) as { assets?: Array<{ name?: string }>; styleProfile?: StoryboardStyleProfile }
+      const wlRaw = JSON.parse(fs.readFileSync(wlFile, 'utf8')) as { assets?: Array<{ name?: string; kind?: string }>; styleProfile?: StoryboardStyleProfile }
       whitelistNames = (wlRaw.assets ?? []).map(a => String(a.name || '').trim()).filter(Boolean)
+      sceneAssetNames = (wlRaw.assets ?? []).filter(a => a.kind === 'scene' && a.name).map(a => String(a.name))
       if (wlRaw.styleProfile) savedWhitelistStyle = wlRaw.styleProfile
     } catch { /* ignore */ }
   }
@@ -433,7 +473,14 @@ export function buildStandaloneStage3Pack(params: {
     assets: [],
     episodes,
   })
-  validateStandaloneStage3Gate(validated.episodes, { whitelistNames, styleProfile: activeStyleProfile })
+  const scriptOnlyMap = new Map<number, string>()
+  for (const [k, v] of scriptByNum.entries()) scriptOnlyMap.set(k, v.script)
+  validateStandaloneStage3Gate(validated.episodes, {
+    whitelistNames,
+    sceneAssetNames,
+    scriptByEpisode: scriptOnlyMap,
+    styleProfile: activeStyleProfile,
+  })
   const packPath = params.outPackPath
     ? path.resolve(params.outPackPath)
     : path.join(params.workDir, `${params.dramaName}_03_分镜包.drama-pack.json`)

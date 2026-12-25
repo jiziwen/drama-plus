@@ -245,11 +245,32 @@ export function mergeScriptVideoProject<T>(
         remoteReordered = !equal(baseOrder, remoteOrder)
       if (localReordered && remoteReordered && !equal(localOrder, remoteOrder))
         conflicts.push(join(path, 'order'))
-      const preferred = localReordered ? localValue : remoteValue
-      const order = [
-        ...preferred,
-        ...(localReordered ? remoteValue : localValue),
-      ].map((item) => item.id as string)
+      let order: string[]
+      if (localReordered) {
+        order = [...localValue, ...remoteValue].map((item) => item.id as string)
+      } else if (remoteReordered) {
+        order = [...remoteValue, ...localValue].map((item) => item.id as string)
+      } else {
+        // Neither side reordered shared items: preserve interior positions of local additions
+        // (e.g. inserting a new storyboard card right after segment N) relative to their predecessor.
+        order = remoteValue.map((item) => item.id as string)
+        const present = new Set(order)
+        for (let i = 0; i < localValue.length; i++) {
+          const id = localValue[i]!.id as string
+          if (present.has(id)) continue
+          let anchorIndex = -1
+          for (let j = i - 1; j >= 0; j--) {
+            const prevId = localValue[j]!.id as string
+            const found = order.indexOf(prevId)
+            if (found >= 0) {
+              anchorIndex = found
+              break
+            }
+          }
+          order.splice(anchorIndex + 1, 0, id)
+          present.add(id)
+        }
+      }
       return [...new Set(order)]
         .filter((id) => merged.has(id))
         .map((id) => merged.get(id))

@@ -6,6 +6,7 @@ import path from 'node:path'
 import { getAbsolutePath, saveUploadedFile } from '../utils/storage.js'
 import { episodeAssetSourceDigest } from './script-video-episode-assets.js'
 import { reconcileImportedPackEpisodeAssets } from './script-video-pack-episode-assets.js'
+import { cardHasGeneratedVideo, mergeImportedEpisodeCards } from './script-video-pack-card-merge.js'
 import { createPackVideoImporter } from './script-video-pack-videos.js'
 import {
   applyPackVoiceFields,
@@ -194,12 +195,12 @@ export function previewDramaPackImport(
   const starter = isEmptyStarterEpisode(project)
   const episodes = parsed.pack.episodes.map(ep => {
     const existing = project.episodes.find(item => item.number === ep.number && item.id !== starter?.id)
-    const hasExistingVideos = Boolean(existing?.cards?.some((card: any) => card.videoUrl || card.videoVersions?.length))
+    const hasExistingVideos = Boolean(existing?.cards?.some((card: any) => cardHasGeneratedVideo(card)))
     const action = !existing
       ? ('create' as const)
       : conflictPolicy === 'skip' ? ('skip' as const) : ('update' as const)
     if (action === 'update' && hasExistingVideos) {
-      warnings.push(`第 ${ep.number} 集已有已生成视频片段，更新该集分镜将重置为待生成状态（原项目资产图和声音不受影响）`)
+      warnings.push(`第 ${ep.number} 集含已生成视频的分镜段，更新时将自动保留已有视频与该段提示词不被重置`)
     }
     return {
       number: ep.number,
@@ -451,12 +452,26 @@ export async function commitDramaPackImport(
         target.storyboardMode = incomingEp.storyboardMode || target.storyboardMode || 'original'
 
         const episodeAssetSet = new Set<string>(resolveAssetIdsByNames(incomingEp.assetNames))
-        const cards: ScriptVideoCard[] = []
+        const builtCards: ScriptVideoCard[] = []
         for (const [idx, seg] of incomingEp.segments.entries()) {
           const card = buildImportedPackCard(seg, idx, incomingEp.number, packNameToId, project.assets, resolveAssetIdsByNames, warnings)
           await restoreVideos(seg, card)
+          builtCards.push(card)
+        }
+        const mergedEpisodeCards = !preserveExistingCards && isExistingUpdate
+          ? mergeImportedEpisodeCards({
+              episodeNumber: incomingEp.number,
+              prevCards: target.cards,
+              prevSelectedCardId: target.selectedCardId,
+              prevTasks: target.tasks,
+              incomingCards: builtCards,
+              overwriteExistingMedia: options.overwriteExistingMedia,
+              warnings,
+            })
+          : undefined
+        const cards = mergedEpisodeCards ? mergedEpisodeCards.cards : builtCards
+        for (const card of cards) {
           for (const id of card.assetIds) episodeAssetSet.add(id)
-          cards.push(card)
         }
 
         const resolvedAssetIds = [...episodeAssetSet]
@@ -473,8 +488,8 @@ export async function commitDramaPackImport(
           : (epStylePreset ? { ...(target.production || {}), stylePreset: epStylePreset } : target.production)
         if (!preserveExistingCards) {
           target.cards = cards
-          target.selectedCardId = cards[0]?.id || ''
-          target.tasks = []
+          target.selectedCardId = mergedEpisodeCards ? mergedEpisodeCards.selectedCardId : (cards[0]?.id || '')
+          target.tasks = mergedEpisodeCards ? mergedEpisodeCards.tasks : []
         }
 
         reconcileImportedPackEpisodeAssets({

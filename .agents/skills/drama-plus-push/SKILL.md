@@ -87,8 +87,28 @@ node "$SKILL_DIR/scripts/drama-bridge.mjs" bind --server "https://shuiqing.tech"
 2. 阅读 `project_snapshot.json` 里的 `assets[*].name` 列表和 [references/format-adapter.md](./references/format-adapter.md) 的「分镜格式适配」部分：
    - **不动用户的镜头创意、情绪与台词**，仅把分镜里的角色/场景/道具引用对齐到项目真实 `@资产名`（若有项目里不存在的新资产，先如实告知用户并在同包 `assets` 中顺带建档）；
    - 确保每段时长 `duration` 为 `4–30` 秒整数（单段严禁超过 `30` 秒）；
+   - **核对资产参考站位基准与段尾最后 1 秒零突变连戏规则**（推送门禁强制校验）：
+     - 每段必须明确包含**资产参考空间坐标**（场景参照物与 180° 机位侧、在场 `@人物` 的画左/画右与相对方位、出场 `@道具` 的持握或放置落点，严禁只列 `@资产` 名不写站位方位）；
+     - 比对上一段**结尾场景 `end(i)`** 与下一段**开场场景 `start(i+1)`**：若同场景且连续有戏（如本段前 A 后 B，下一段开场是 B），上一段最后须有独立 `0.8–1.5s`（约 1 秒）无台词同轴全景尾镜，且必须显式写明**`【承接上镜末态】`**（保持与上一镜同一 180° 轴线不反打，在场 `@人物` 与 `@道具` 100% 延续上一镜结束瞬间的原位置、原画左/画右与原姿态如仍跪/仍蹲/仍坐，严禁写成空洞套话或把非站立人物误写成“站立”）；若下一段开场切至不同场景（如本段前 A 后 B，下一段开场是 A 或 C），则不需要且不得硬塞 1 秒机械全景定格尾镜；
    - 设置 `preservePromptFormat: true`，完整保留用户原本的分镜正文格式写入 `episodes[*].segments[*]`。
 3. 执行 `push-pack --project "<项目ID或剧名>"` 推入「04 剧本转视频」，推送完成后汇报导入摘要（新增/更新了几集、几段分镜、几项资产）并提醒用户去网页「04 剧本转视频」查看验收。
 
 ### 场景 D：一次性同时推送【剧本 + 资产 + 分镜】
 - `drama-pack-v1` 天然支持在同一个 JSON 文件里同时包含 `assets` 和 `episodes`（含 `script` 与 `segments`），直接合并成一个包调用一次 `push-pack` 即可完成全套无损导入！
+
+### 场景 E：对已有项目做【局部微调】（改某句剧本 / 改单个资产提示词 / 改某一段分镜）
+- **严禁重推整集制作包**，以免把用户在网页端手改过的剧本、其他段分镜提示词或已生成的视频冲掉！
+- 必须先拉取线上实时状态，再按单点 ID 局部写回：
+  ```bash
+  # 1. 先查看该集线上最新剧本、各段实时分镜词与哪几段已生成视频（hasVideo）
+  node "$SKILL_DIR/scripts/drama-bridge.mjs" inspect-episode --project "<项目ID或剧名>" --episode 1
+
+  # 2a. 只改第 1 集剧本中的某处（不碰其他集，不重置该集分镜与视频）
+  node "$SKILL_DIR/scripts/drama-bridge.mjs" patch-script --project "<项目ID或剧名>" --episode 1 --find "<线上原句>" --replace "<新句>"
+
+  # 2b. 只改某一个资产的生图提示词（保留该资产已生好的图和音色）
+  node "$SKILL_DIR/scripts/drama-bridge.mjs" patch-asset --project "<项目ID或剧名>" --name "地牢牢房_室内_夜" --prompt "<新提示词>"
+
+  # 2c. 只改第 1 集第 2 段分镜（第 1 段已生成的视频与其他段手改词 100% 不动；若纯修站位穿帮可加 --lock-dialogue 锁死台词一字不改）
+  node "$SKILL_DIR/scripts/drama-bridge.mjs" patch-card --project "<项目ID或剧名>" --episode 1 --segment 2 --lock-dialogue --find "<原分镜片段>" --replace "<新分镜片段>"
+  ```

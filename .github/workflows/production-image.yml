@@ -51,6 +51,7 @@ jobs:
           node --test scripts/deploy/cos-dependency-layer.test.mjs
           python3 -B scripts/deploy/test_application_layers.py
           bash scripts/deploy/test_resolve_runtime.sh
+          bash scripts/deploy/test_push_application.sh
           python3 -B -m unittest discover -s scripts/deploy/cos_volume -p test_catalog.py
       - name: Install verified crane binary
         run: |
@@ -97,12 +98,12 @@ jobs:
           [[ "${files[0]}" == "$layer.layers/00-reset.tar.gz" && ${#files[@]} -gt 1 ]] || exit 1
           args=()
           for file in "${files[@]}"; do args+=(--append "$file"); done
-          crane mutate "$RUNTIME_BASE" "${args[@]}" \
+          bash scripts/deploy/push-application.sh "$layer.push.log" "$RUNTIME_BASE" "${args[@]}" \
             --env "HUOBAO_VERSION=fabu-${GITHUB_SHA:0:12}" \
             --label "io.fabu.runtime-inputs=$RUNTIME_KEY" \
             --label "org.opencontainers.image.source=$GITHUB_SERVER_URL/$GITHUB_REPOSITORY" \
             --label "org.opencontainers.image.revision=$GITHUB_SHA" \
-            --tag "$REGISTRY_IMAGE:$GITHUB_SHA" 2>&1 | tee "$layer.push.log"
+            --tag "$REGISTRY_IMAGE:$GITHUB_SHA"
           sha256sum "${files[@]}" | awk '{print "sha256:" $1}' > "$layer.expected"
           crane manifest "$REGISTRY_IMAGE:$GITHUB_SHA" | jq -er '.layers[].digest' | tail -n "${#files[@]}" > "$layer.actual"
           diff -u "$layer.expected" "$layer.actual"

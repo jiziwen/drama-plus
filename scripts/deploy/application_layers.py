@@ -1,12 +1,36 @@
 """为 crane 生成有序、可按内容复用的应用层，始终从固定运行时覆盖。"""
 import gzip
 import hashlib
+import re
 import sys
 import tarfile
 from pathlib import Path
 
 ROOTS = ('app/backend/src', 'app/frontend-dist', 'app/workspace-template')
 OPTIONAL_ROOTS = ('app/agents-template',)
+
+
+MEDIA = {'.png', '.jpg', '.jpeg', '.webp', '.gif', '.avif', '.svg', '.mp4',
+         '.mov', '.wav', '.mp3', '.pdf', '.zip', '.woff', '.woff2', '.ttf'}
+
+
+def agent_group(name):
+    path = Path(name).relative_to('app/agents-template')
+    if path.suffix.lower() in MEDIA:
+        # Stable buckets independent of checkout order, additions and deletions.
+        bucket = hashlib.sha256(path.as_posix().encode()).digest()[0] % 4
+        return f'agents-media-{bucket}'
+    parts = path.parts
+    if len(parts) < 3 or parts[0] != 'skills':
+        return 'agents'
+    index = 2 if re.match(r'^\d+-', parts[1]) else 1
+    if len(parts) <= index + 1:
+        return 'agents'
+    skill = parts[index]
+    if not re.fullmatch(r'[a-z0-9][a-z0-9-]{0,63}', skill):
+        return 'agents'
+    suffix = '-refs' if parts[index + 1] == 'references' else ''
+    return f'agents-skill-{skill}{suffix}'
 
 
 def group(name):
@@ -19,7 +43,7 @@ def group(name):
     if name.startswith('app/workspace-template/'):
         return 'workspace'
     if name.startswith('app/agents-template/'):
-        return 'agents'
+        return agent_group(name)
     if name.startswith('app/frontend-dist/'):
         if name.startswith('app/frontend-dist/_nuxt/'):
             return 'nuxt-js' if name.endswith('.js') else 'nuxt-assets'
@@ -51,6 +75,9 @@ def pack(stage, dest):
         else:
             groups['00-reset'].append(name)
 
+    # Bound layer growth when adding new skills. Overflow stays in the template.
+    for key in sorted(k for k in groups if k.startswith('agents-skill-'))[48:]:
+        groups.setdefault('agents', []).extend(groups.pop(key))
     dest.mkdir()
     layers = []
     for key, names in sorted(groups.items()):
@@ -83,7 +110,7 @@ def summary(layers, log):
     states = {}
     for line in log:
         if 'existing blob: sha256:' in line:
-            states[line.split()[-1]] = '复用'
+            states.setdefault(line.split()[-1], '复用')
         elif 'pushed blob: sha256:' in line:
             states[line.split()[-1]] = '上传'
     rows = []
@@ -95,7 +122,8 @@ def summary(layers, log):
             uploaded += len(data)
         elif state == '复用':
             reused += len(data)
-        label = LABELS[layer.name.removesuffix('.tar.gz')]
+        key = layer.name.removesuffix('.tar.gz')
+        label = LABELS.get(key) or key.replace('agents-media-', '参考素材 ').replace('agents-skill-', '技能 ')
         rows.append(f'| {label} | {len(data) / 1024:.1f} | {state} |')
     return '\n'.join([
         '### 应用镜像层', '',

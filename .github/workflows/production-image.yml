@@ -90,7 +90,8 @@ jobs:
           cp -a backend/src/. "$layer/app/backend/src/"
           cp -a frontend/.output/public/. "$layer/app/frontend-dist/"
           cp -a backend/workspace/. "$layer/app/workspace-template/"
-          cp -a .agents/. "$layer/app/agents-template/"
+          # Use only committed templates, never test-generated or modified checkout files.
+          git -c tar.umask=0022 archive --format=tar "$GITHUB_SHA:.agents" | tar -xf - -C "$layer/app/agents-template"
           find "$layer/app/agents-template" \( -name '__pycache__' -o -name '*.pyc' -o -name '.backup.json' -o -name '.DS_Store' -o -name 'node_modules' \) -exec rm -rf {} +
           python3 scripts/deploy/application_layers.py "$layer" "$layer.layers"
           export LC_ALL=C

@@ -58,22 +58,22 @@ test('在任意分镜前/后插入片段经 diff/apply 同步后完整保留插�
   assert.deepEqual(synced.episodes[0].cards.map(c => c.id), ['c1', 'c-mid', 'c2', 'c3'])
 })
 
-test('ScriptVideoSegmentInsertButton.vue 编译通过且使用统一 AppMenu / AppMenuItem（在前面/后面插入）', () => {
-  const btnPath = resolve('frontend/app/components/ScriptVideoSegmentInsertButton.vue')
+test('ScriptVideoAddSegmentButton.vue 编译通过且使用统一 AppMenu / AppMenuItem（按当前选中片段前/后添加）', () => {
+  const btnPath = resolve('frontend/app/components/ScriptVideoAddSegmentButton.vue')
   const source = readFileSync(btnPath, 'utf8')
   const { descriptor, errors } = parse(source, { filename: btnPath })
   assert.deepEqual(errors, [])
-  const script = compileScript(descriptor, { id: 'segment-insert-btn-test' })
+  const script = compileScript(descriptor, { id: 'add-segment-btn-test' })
   const tpl = compileTemplate({
     source: descriptor.template.content,
     filename: btnPath,
-    id: 'segment-insert-btn-test',
+    id: 'add-segment-btn-test',
     compilerOptions: { bindingMetadata: script.bindings },
   })
   assert.deepEqual(tpl.errors, [])
   assert.doesNotMatch(source, /<select\b/u)
   assert.match(source, /<AppMenu\b/)
   assert.match(source, /<AppMenuItem\b/)
-  assert.match(source, /在前面插入/)
-  assert.match(source, /在后面插入/)
+  assert.match(source, /在前面添加/)
+  assert.match(source, /在后面添加/)
 })

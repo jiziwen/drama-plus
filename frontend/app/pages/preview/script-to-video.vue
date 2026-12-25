@@ -644,9 +644,11 @@
             <button type="button" class="vp-link" @click="dialog = 'pack-import'">
               <Package :size="13" />导入制作包
             </button>
-            <button type="button" class="vp-link" @click="addCard">
-              <Plus :size="13" />添加片段
-            </button>
+            <ScriptVideoAddSegmentButton
+              :selected-number="selectedCardNumber"
+              :disabled="!canEditSharedProject"
+              @insert="onAddSegmentDirection"
+            />
             <button
               type="button" class="btn vp-segment-export vp-rail-view"
               :aria-pressed="!segmentRailCompact" :aria-controls="segmentTrackId"
@@ -706,11 +708,6 @@
                 <LoaderCircle v-if="uploadingCardVideoId === card.id" :size="12" class="animate-spin" aria-hidden="true" />
                 <Upload v-else :size="12" aria-hidden="true" />
               </button>
-              <ScriptVideoSegmentInsertButton
-                :number="number"
-                :disabled="!canEditSharedProject"
-                @insert="insertCard({ mode: $event, cardId: card.id })"
-              />
               <button
                 type="button"
                 class="vp-segment-delete"
@@ -2217,7 +2214,7 @@ import ScriptVideoAssetBasePicker from '~/components/ScriptVideoAssetBasePicker.
 import ScriptVideoAssetTransferModal from '~/components/ScriptVideoAssetTransferModal.vue'
 import ScriptVideoMultiEpisodeBatchModal from '~/components/ScriptVideoMultiEpisodeBatchModal.vue'
 import ScriptVideoPackExportModal from '~/components/ScriptVideoPackExportModal.vue'
-import ScriptVideoSegmentInsertButton from '~/components/ScriptVideoSegmentInsertButton.vue'
+import ScriptVideoAddSegmentButton from '~/components/ScriptVideoAddSegmentButton.vue'
 import { uploadScriptVideoCardFile } from '~/utils/scriptVideoCardUpload'
 import ScriptVideoAssetReferenceDialog, { type ReferenceImageSubmitPayload } from '~/components/ScriptVideoAssetReferenceDialog.vue'
 import ScriptVideoAssetPrimaryReferenceDialog, { type PrimaryReferenceImageSubmitPayload } from '~/components/ScriptVideoAssetPrimaryReferenceDialog.vue'
@@ -6863,6 +6860,17 @@ function insertCard(position: SegmentInsertPosition = { mode: 'end' }) {
     updateSegmentRailEdges()
   })
 }
+const selectedCardNumber = computed(() => {
+  const index = cards.value.findIndex(item => item.id === selectedCardId.value)
+  return index >= 0 ? index + 1 : undefined
+})
+function onAddSegmentDirection(direction: 'before' | 'after' | 'end') {
+  if (direction === 'end' || !selectedCardId.value) {
+    insertCard({ mode: 'end' })
+    return
+  }
+  insertCard({ mode: direction, cardId: selectedCardId.value })
+}
 function addCard() {
   insertCard({ mode: 'end' })
 }
@@ -10189,14 +10197,14 @@ onBeforeUnmount(() => {
 .vp-card-track::-webkit-scrollbar-thumb { background: var(--scrollbar-thumb-hover); }
 .vp-card-track::-webkit-scrollbar-thumb:hover { background: var(--accent); }
 .vp-segment-item {
-  --vp-segment-action-size: 22px;
-  --vp-segment-actions-width: calc(3 * var(--vp-segment-action-size) + 6px);
+  --vp-segment-action-size: 24px;
+  --vp-segment-actions-width: calc(2 * var(--vp-segment-action-size) + 4px);
   position: relative;
   min-width: 0;
-  flex: 0 0 clamp(156px, 12vw, 174px);
+  flex: 0 0 clamp(140px, 11vw, 155px);
 }
 .vp-segment-item--playable {
-  --vp-segment-actions-width: calc(4 * var(--vp-segment-action-size) + 9px);
+  --vp-segment-actions-width: calc(3 * var(--vp-segment-action-size) + 8px);
 }
 .vp-segment-card {
   position: relative;
@@ -10248,13 +10256,9 @@ onBeforeUnmount(() => {
   z-index: 2;
   inset: 4px 4px auto auto;
   display: flex;
-  gap: 3px;
+  gap: 4px;
 }
-.vp-segment-actions :deep(.app-menu-anchor) {
-  display: inline-flex;
-}
-.vp-segment-actions > button,
-.vp-segment-actions :deep(.vp-segment-insert) {
+.vp-segment-actions > button {
   display: grid;
   place-items: center;
   width: var(--vp-segment-action-size);
@@ -10267,11 +10271,9 @@ onBeforeUnmount(() => {
   cursor: pointer;
 }
 .vp-segment-play:hover,
-.vp-segment-upload:hover:not(:disabled),
-.vp-segment-actions :deep(.vp-segment-insert:hover:not(:disabled)) { background: #274754; }
+.vp-segment-upload:hover:not(:disabled) { background: #274754; }
 .vp-segment-upload:disabled,
-.vp-segment-delete:disabled,
-.vp-segment-actions :deep(.vp-segment-insert:disabled) {
+.vp-segment-delete:disabled {
   opacity: 0.45;
   cursor: not-allowed;
 }
@@ -10279,8 +10281,7 @@ onBeforeUnmount(() => {
   background: var(--color-danger, #b94c52);
 }
 .vp-segment-card:focus-visible,
-.vp-segment-actions > button:focus-visible,
-.vp-segment-actions :deep(.vp-segment-insert:focus-visible) {
+.vp-segment-actions > button:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: -2px;
 }

@@ -249,9 +249,18 @@ function declaredSpeakers(script: string) {
 /** A timeline of ranges covers a complete card. Natural-language shots and
  * isolated cues such as “第5秒切镜” need no timestamp markup. */
 export function hasInvalidScriptVideoTimeline(prompt: string, duration: number): boolean {
-  const ranges = prompt.matchAll(
+  const ranges = [...prompt.matchAll(
     /^\s*(?:镜头\s*\d+\s*)?[（(【\[]?\s*(\d+(?:\.\d+)?)\s*(?:秒|s)?\s*[-–—~至到]\s*(\d+(?:\.\d+)?)\s*(?:秒|s)/gimu,
-  )
+  )]
+  // Continuous stage performance prompts (e.g. 第一阶段～第四阶段 + 29.5–30.0秒｜站位俯视)
+  // intentionally omit timestamps on stages and only mark the closing tail cut.
+  if (
+    ranges.length === 1
+    && /(?:^|\r?\n)[ \t]*(?:\*{0,2})(?:第[一二三四五六七八九十\d]+阶段|阶段[一二三四五六七八九十\d]+)(?:\*{0,2})[ \t]*(?:[：:]|[ \t]*$)/mu.test(prompt)
+  ) {
+    const start = Number(ranges[0]![1]), next = Number(ranges[0]![2])
+    if (start > 0 && next > start && Math.abs(next - duration) <= 1e-7) return false
+  }
   let end = 0
   for (const range of ranges) {
     const start = Number(range[1]), next = Number(range[2])
@@ -938,7 +947,7 @@ export function assertScriptVideoCards(input: {
   for (const card of cards) {
     if (new Set(card.shots.map(shot => shot.id)).size !== card.shots.length)
       issues.push({ code: 'SHOT_ID_DUPLICATE', message: card.title + '的镜头 ID 重复。' })
-    if (!exactShotDuration(card))
+    if (!card.preservePromptFormat && !exactShotDuration(card))
       issues.push({ code: 'DUR009', message: card.title + '的逐镜时长之和与片段时长不符。' })
   }
   if (issues.length) throw new ScriptVideoAIError('STORYBOARD_INVALID', issues[0].message, issues)

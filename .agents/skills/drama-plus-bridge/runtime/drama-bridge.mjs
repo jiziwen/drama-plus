@@ -521,7 +521,7 @@ function validateTailShotFollowsPrevBlocking(params) {
 // .agents/skills/drama-plus-bridge/scripts/lib/pack-tail-continuity-gate.ts
 var TIME_SKIP_TAIL_RE = /(?:黑屏转场|淡入黑屏|黑屏淡出|渐黑收尾|数日后|三天后|次日清晨|次日一早|几个时辰后|多年后|回忆结束)/u;
 var TIME_SKIP_HEAD_RE = /^(?:【[^】]{0,20}】|\s)*(?:数日后|三天后|次日|几个时辰后|翌日|半月后|回忆起)/u;
-var TAIL_PANORAMIC_CUE_RE = /正面全景|俯视全景|微俯视全景|高机位全景|同轴全景|同侧全景|全景站位|全景定格|全景收尾|大景站位|中全景定格/u;
+var TAIL_PANORAMIC_CUE_RE = /正面全景|俯视全景|微俯视全景|高机位全景|同轴全景|同侧全景|全景站位|全景定格|全景收尾|大景站位|中全景定格|站位俯视|垂直俯拍|垂直俯视/u;
 var MECHANICAL_TAIL_ANCHOR_RE = /全景站位|全景定格|全景收尾|大景站位|同轴全景定格|承接上镜末态|站位尾帧|尾帧锚点|尾帧定格|供下一段截取/u;
 function normGateSceneKey(raw) {
   return String(raw || "").replace(/^@+/u, "").replace(/\*\*/gu, "").trim().normalize("NFKC").replace(/[\s\-－＿·・]+/gu, "_").toLowerCase();
@@ -575,7 +575,7 @@ function looksLikeSceneToken(token, knownScenesNorm) {
 function extractSegmentSceneSpan(prompt, knownScenesNorm) {
   const text = String(prompt || "").trim();
   const mentionRe = /@([^\s@，,。！？、；;：:（）()【】[\]「」『』“”"'《》<>｜|]+)/gu;
-  const sceneLine = /^[ \t]*(?:[-*+][ \t]+)?\*{0,2}[【\[]?(?:场景|背景)[】\]]?\*{0,2}[ \t]*[：:][ \t]*(.+)$/mu.exec(text)?.[1];
+  const sceneLine = /^[ \t]*(?:[-*+][ \t]+)?\*{0,2}[【\[]?(?:场景锚点|场景|背景)[】\]]?\*{0,2}[ \t]*[：:][ \t]*(.+)$/mu.exec(text)?.[1];
   let openingScene = "";
   let endingScene = "";
   if (sceneLine) {
@@ -628,7 +628,7 @@ function extractSegmentSceneSpan(prompt, knownScenesNorm) {
       if (!endingScene) endingScene = allScenes[allScenes.length - 1];
     }
   }
-  const charLine = /^[ \t]*\*{0,2}[【\[]?人物[】\]]?\*{0,2}[ \t]*[：:][ \t]*(.+)$/mu.exec(text)?.[1];
+  const charLine = /^[ \t]*\*{0,2}[【\[]?(?:人物锚点|人物)[】\]]?\*{0,2}[ \t]*[：:][ \t]*(.+)$/mu.exec(text)?.[1];
   const characters = charLine ? [...charLine.matchAll(mentionRe)].map((m) => m[1].trim()) : [];
   return { openingScene, endingScene, characters };
 }
@@ -2472,17 +2472,62 @@ async function patchLiveStoryboardCard(params) {
   if (Object.keys(fields).length === 0 && unset.length === 0) {
     throw new Error("patch-card 需要提供 (--find/--replace | --prompt | --prompt-file | --title | --duration | --summary)");
   }
+  const changes = [{
+    target: "card",
+    episodeId: episode.id,
+    id: card.id,
+    ...Object.keys(fields).length ? { fields } : {},
+    ...unset.length ? { unset } : {}
+  }];
+  if (fields.preservePromptFormat === true && typeof fields.prompt === "string") {
+    const syncDuration = typeof fields.duration === "number" ? fields.duration : Number.isFinite(Number(card.duration)) && Number(card.duration) > 0 ? Number(card.duration) : 30;
+    const existingShots = Array.isArray(card.shots) ? card.shots : [];
+    if (existingShots.length > 0 && existingShots[0]?.id) {
+      changes.push({
+        target: "shot",
+        episodeId: episode.id,
+        cardId: card.id,
+        id: existingShots[0].id,
+        fields: {
+          duration: syncDuration,
+          camera: "—",
+          action: fields.prompt,
+          dialogue: ""
+        }
+      });
+      for (const extra of existingShots.slice(1)) {
+        if (extra?.id) {
+          changes.push({
+            target: "shot",
+            episodeId: episode.id,
+            cardId: card.id,
+            id: extra.id,
+            remove: true
+          });
+        }
+      }
+    } else {
+      const newShotId = randomUUID();
+      changes.push({
+        target: "shot",
+        episodeId: episode.id,
+        cardId: card.id,
+        id: newShotId,
+        value: {
+          id: newShotId,
+          duration: syncDuration,
+          camera: "—",
+          action: fields.prompt,
+          dialogue: ""
+        }
+      });
+    }
+  }
   await params.transport.patchChanges(projectId, {
     clientId: `bridge-${randomUUID()}`,
     sequence: 1,
     loadedEpisodeIds: [episode.id],
-    changes: [{
-      target: "card",
-      episodeId: episode.id,
-      id: card.id,
-      ...Object.keys(fields).length ? { fields } : {},
-      ...unset.length ? { unset } : {}
-    }]
+    changes
   });
   const untouchedVideoSegments = cards.map((c, i) => ({ seg: i + 1, hasVideo: cardHasLiveVideo(c) })).filter((x, i) => i !== targetIdx && x.hasVideo).map((x) => x.seg);
   return {

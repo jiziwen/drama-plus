@@ -35,6 +35,15 @@
       "novelSkillId": "korean-cinema-script",
       "assetsSkillId": "korean-cinema-assets",
       "storyboardSkillId": "short-drama-director-custom"
+    },
+    {
+      "id": "laotang-female-full",
+      "name": "老唐 30s 连续表演 · 全套",
+      "description": "女频高保真剧本 + 标准 0.618 三视图资产 + 老唐 30s 原生四阶段连续表演分镜（显式音频标记 + 90°正俯视站位）",
+      "builtin": true,
+      "novelSkillId": "female-novel-to-script",
+      "assetsSkillId": "drama-asset-pack",
+      "storyboardSkillId": "laotang-seedance25-30s"
     }
   ]
 }

@@ -310,7 +310,7 @@ export function validatePreviewCards(
     if (card.shots.some(shot => !shot || !Number.isFinite(shot.duration) || shot.duration <= 0 || shot.duration > 30)) {
       error("DUR006", `${prefix}逐镜时长须为大于 0 且不超过 30 的秒数。`);
       continue;
-    } else if (Number.isFinite(card.duration) && Math.abs(card.shots.reduce((sum, shot) => sum + shot.duration, 0) - card.duration) > 1e-8)
+    } else if (!card.preservePromptFormat && Number.isFinite(card.duration) && Math.abs(card.shots.reduce((sum, shot) => sum + shot.duration, 0) - card.duration) > 1e-8)
       error("DUR009", `${prefix}逐镜时长之和与片段时长不符。`);
     result.segments.push({ number: String(index + 1), duration: card.duration, shotCount: card.shots.length });
     const shotIds = new Set<string>();

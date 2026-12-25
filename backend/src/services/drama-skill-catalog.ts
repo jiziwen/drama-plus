@@ -49,6 +49,7 @@ const BUILTIN_SKILL_KEYS = new Set<string>([
   'storyboard:female-storyboard-pack',
   'storyboard:xiaosuji-aesthetic-asset-storyboard',
   'storyboard:short-drama-director-custom',
+  'storyboard:laotang-seedance25-30s',
 ])
 
 export function isBuiltinDramaSkill(stage: DramaSkillStage, id: string): boolean {

@@ -15,7 +15,7 @@ export interface ParsedShotSlice {
 
 const TIME_SKIP_TAIL_RE = /(?:黑屏转场|淡入黑屏|黑屏淡出|渐黑收尾|数日后|三天后|次日清晨|次日一早|几个时辰后|多年后|回忆结束)/u
 const TIME_SKIP_HEAD_RE = /^(?:【[^】]{0,20}】|\s)*(?:数日后|三天后|次日|几个时辰后|翌日|半月后|回忆起)/u
-export const TAIL_PANORAMIC_CUE_RE = /正面全景|俯视全景|微俯视全景|高机位全景|同轴全景|同侧全景|全景站位|全景定格|全景收尾|大景站位|中全景定格/u
+export const TAIL_PANORAMIC_CUE_RE = /正面全景|俯视全景|微俯视全景|高机位全景|同轴全景|同侧全景|全景站位|全景定格|全景收尾|大景站位|中全景定格|站位俯视|垂直俯拍|垂直俯视/u
 const MECHANICAL_TAIL_ANCHOR_RE = /全景站位|全景定格|全景收尾|大景站位|同轴全景定格|承接上镜末态|站位尾帧|尾帧锚点|尾帧定格|供下一段截取/u
 
 export function normGateSceneKey(raw: string): string {
@@ -87,7 +87,7 @@ export function extractSegmentSceneSpan(
   const text = String(prompt || '').trim()
   const mentionRe = /@([^\s@，,。！？、；;：:（）()【】[\]「」『』“”"'《》<>｜|]+)/gu
 
-  const sceneLine = /^[ \t]*(?:[-*+][ \t]+)?\*{0,2}[【\[]?(?:场景|背景)[】\]]?\*{0,2}[ \t]*[：:][ \t]*(.+)$/mu.exec(text)?.[1]
+  const sceneLine = /^[ \t]*(?:[-*+][ \t]+)?\*{0,2}[【\[]?(?:场景锚点|场景|背景)[】\]]?\*{0,2}[ \t]*[：:][ \t]*(.+)$/mu.exec(text)?.[1]
   let openingScene = ''
   let endingScene = ''
 
@@ -149,7 +149,7 @@ export function extractSegmentSceneSpan(
     }
   }
 
-  const charLine = /^[ \t]*\*{0,2}[【\[]?人物[】\]]?\*{0,2}[ \t]*[：:][ \t]*(.+)$/mu.exec(text)?.[1]
+  const charLine = /^[ \t]*\*{0,2}[【\[]?(?:人物锚点|人物)[】\]]?\*{0,2}[ \t]*[：:][ \t]*(.+)$/mu.exec(text)?.[1]
   const characters = charLine
     ? [...charLine.matchAll(mentionRe)].map(m => m[1]!.trim())
     : []

@@ -34,6 +34,7 @@ import type { ScriptVideoPromptMode } from './video-prompt-mode.js'
 import { hasScriptVideoCultivationShots, renderScriptVideoCultivationTimeline } from './script-video-cultivation.js'
 import type { ScriptVideoAssetPlan } from './script-video-asset-plan.js'
 import { resolveScriptVideoFinalPromptEdit, splitScriptVideoDeliveryPrefix, type ScriptVideoFinalPromptEdit } from './script-video-final-prompt-edit.js'
+import { scanProseDialogueAttributions, type ProseSpeakerBinding } from './script-video-prose-dialogue.js'
 
 export type { ScriptVideoLightingRange, ScriptVideoReferenceLimits } from './script-video-lighting-delivery.js'
 export type { ScriptVideoPromptMode } from './video-prompt-mode.js'
@@ -51,6 +52,9 @@ export interface ScriptVideoDeliveryAsset {
   voiceAudio?: { url: string; name: string; duration?: number; mimeType?: string }
   isCrowd?: boolean
   voiceMode?: ScriptVideoVoiceMode
+  voiceProfile?: { gender?: string }
+  voiceDescription?: { text?: string }
+  imagePrompt?: string
 }
 
 export interface ScriptVideoDeliveryCard {
@@ -116,7 +120,7 @@ const pictureDuties: Record<string, string> = {
   scene: '场景布局', prop: '道具形态', character: '人物造型', creature: '生物外形',
 }
 
-const STRUCTURED_STORYBOARD_LINE = /^(?:(?:#{1,6}[ \t]+)?\[?镜头\s*\d+\]?|[（(]\s*\d+(?:\.\d+)?\s*[s秒]|(?:[-*+][ \t]+)?(?:\*{1,2})?(?:画面|动作|运镜|机位|台词|对白|音效|声效|配音|特效基准|【配音指令】|【台词】|【信息音频】|【复合运镜】|【极速动势|【锚定特效|【受击反馈|【环境反馈】|【音效】|【声效】|【系统界面)|(?:[-*+][ \t]+)?(?:\*{1,2})?(?:人物|场景|道具|生物)(?:\*{1,2})?[：:]|承上|←承上|衔接|→|第\d+集)/u
+const STRUCTURED_STORYBOARD_LINE = /^(?:(?:#{1,6}[ \t]+)?\[?镜头\s*\d+\]?|[（(]\s*\d+(?:\.\d+)?\s*[s秒]|\d+(?:\.\d+)?\s*[-–—~至到]\s*\d+(?:\.\d+)?\s*(?:秒|s)[｜|]|(?:[-*+][ \t]+)?(?:\*{1,2})?(?:画面|动作|运镜|机位|台词|对白|音效|声效|配音|特效基准|固定画风与光影提示词|空间站位基准|剧情承接|人物锚点|场景锚点|站位俯视|第[一二三四五六七八九十\d]+阶段|【配音指令】|【台词】|【信息音频】|【复合运镜】|【极速动势|【锚定特效|【受击反馈|【环境反馈】|【音效】|【声效】|【系统界面)|(?:[-*+][ \t]+)?(?:\*{1,2})?(?:人物|场景|道具|生物)(?:\*{1,2})?[：:]|承上|←承上|衔接|→|第\d+集)/u
 
 function formatCustomReferenceGuideLine(tag: string, beforeRaw: string, afterRaw: string): string | undefined {
   const before = beforeRaw.trim().replace(/[：:]$/u, '').trim()
@@ -386,6 +390,7 @@ function usesDeclaredAudio(mention: ExplicitMention, audioIds: ReadonlySet<strin
 function automaticSpeakers(
   talking: ReadonlySet<string>, mentions: readonly ExplicitMention[],
   audioIds: ReadonlySet<string>, byId: ReadonlyMap<string, ScriptVideoDeliveryAsset>,
+  proseSpeakers: readonly ProseSpeakerBinding[] = [],
 ) {
   const picked = new Set<string>()
   const automatic = new Set<string>()
@@ -393,6 +398,10 @@ function automaticSpeakers(
     if (mention.usage !== 'speaker') continue
     const group = usesPickedAudio(mention, audioIds, byId) || usesDeclaredAudio(mention, audioIds, byId) ? picked : automatic
     group.add(mention.id)
+  }
+  for (const ps of proseSpeakers) {
+    const usesDeclared = !!ps.audioId && audioIds.has(ps.audioId) && !!voiceReferenceUrl(byId.get(ps.audioId))
+    ;(usesDeclared ? picked : automatic).add(ps.characterId)
   }
   return new Set([...talking].filter(id => !picked.has(id) || automatic.has(id)))
 }
@@ -457,23 +466,38 @@ function restoreLegacyReferenceGuideAtMarkers<A extends ScriptVideoDeliveryAsset
   return result + body.slice(cursor)
 }
 
-type ExplicitMention = AssetMention & { inDubbingInstruction?: true; declaredAudioId?: string }
+type ExplicitMention = AssetMention & {
+  inDubbingInstruction?: true
+  declaredAudioId?: string
+  inInlineVoiceMarker?: true
+  voiceOnlyMarker?: true
+}
+
+interface InlineVoiceMarker {
+  start: number
+  end: number
+  label: '对白' | '内心OS' | '旁白'
+  speakerIds: string[]
+  audioIds: string[]
+  voiceOnly: boolean
+}
 type NamedSpan = { start: number; end: number; id: string; kind: 'image' | 'audio' }
 
 function replacePreservingNamedSpans(
   text: string,
   spans: readonly NamedSpan[],
   pattern: RegExp,
-  replacement = '',
+  replacement: string | ((match: RegExpMatchArray) => string) = '',
 ): { text: string; spans: NamedSpan[] } {
   let result = ''
   let cursor = 0
-  const edits: Array<{ start: number; end: number; delta: number }> = []
+  const edits: Array<{ start: number; end: number; repLen: number; delta: number }> = []
   for (const match of text.matchAll(pattern)) {
     const start = match.index!
     const end = start + match[0].length
-    result += text.slice(cursor, start) + replacement
-    edits.push({ start, end, delta: replacement.length - (end - start) })
+    const rep = typeof replacement === 'function' ? replacement(match) : replacement
+    result += text.slice(cursor, start) + rep
+    edits.push({ start, end, repLen: rep.length, delta: rep.length - (end - start) })
     cursor = end
   }
   if (!edits.length) return { text, spans: [...spans] }
@@ -493,9 +517,9 @@ function replacePreservingNamedSpans(
         dropped = true
         break
       } else {
-        if (edit.start < span.start) shiftStart += (edit.start + replacement.length) - span.start
+        if (edit.start < span.start) shiftStart += (edit.start + edit.repLen) - span.start
         if (edit.end <= span.end) shiftEnd += edit.delta
-        else shiftEnd += (edit.start + replacement.length) - span.end
+        else shiftEnd += (edit.start + edit.repLen) - span.end
       }
     }
     const start = span.start + shiftStart
@@ -592,16 +616,37 @@ function normalizeBodyFromFinalPromptEdit<A extends ScriptVideoDeliveryAsset>(
       }
     }
   }
-  let cleaned = replacePreservingNamedSpans(bodyBuilder, namedSpans, /[，,][ \t]*音色参考[ \t]*(?=[｜|\r\n]|$)/gu)
+  let cleaned = replacePreservingNamedSpans(bodyBuilder, namedSpans, /[（(][ \t]*[）)](?=[ \t]*(?:[：:]|[“「『"]))|[（(][ \t]*音色参考[ \t]*(?:@音频\d+|<Audio \d+>)[ \t]*[）)](?=[ \t]*(?:[：:]|[“「『"]))|[，,][ \t]*音色参考[ \t]*(?=[｜|\r\n]|$)/gu)
+  // Restore rendered inline voice markers `（角色名对白/内心OS/旁白）` back to canonical `【对白/OS/旁白：@角色名】` for clean idempotent round-trip
+  const voiceAssetByName = new Map(
+    assets
+      .filter(asset => isVoiceAssetKind(asset.kind))
+      .map(asset => [asset.name, asset] as const),
+  )
+  cleaned = replacePreservingNamedSpans(
+    cleaned.text,
+    cleaned.spans,
+    /（([^（）\r\n]{1,120}?)(对白|内心OS|旁白)）(?=[ \t]*(?:[：:]|[“「『"]))/gu,
+    match => {
+      const full = match[0]
+      const namesRaw = match[1] ?? ''
+      const rawKind = match[2] ?? ''
+      const parts = namesRaw.split('、').map(s => s.trim()).filter(Boolean)
+      if (!parts.length || !parts.every(name => voiceAssetByName.has(name))) return full
+      const tagKind = rawKind === '内心OS' ? 'OS' : rawKind
+      return `【${tagKind}：${parts.map(name => `@${name}`).join(' 、')}】`
+    },
+  )
   cleaned = replacePreservingNamedSpans(cleaned.text, cleaned.spans, /[ \t]+(?:@音频\d+|<Audio \d+>)(?=(?:\s*(?:\([^)\n]*\)|（[^）\n]*）|【[^】\n]*】))*\s*[：:])/gu)
   cleaned = replacePreservingNamedSpans(cleaned.text, cleaned.spans, /[ \t]+(?=[：:])/gu)
   return { body: cleaned.text, namedSpans: cleaned.spans, isEmpty: !cleaned.text.trim() }
 }
 
-const NON_DIALOGUE_LINE = /^[ \t]*(?:(?:#{1,6}[ \t]+)?[【\[]?镜头[ \t]*\d|[（(]\d+(?:\.\d+)?[ \t]*[–—-][ \t]*\d+(?:\.\d+)?[ \t]*(?:秒|s)[）)]|(?:[-*+][ \t]+)?(?:\*{1,2})?(?:←承上|→承下|→衔接|末镜停在|开场画面|场景(?:[一二三四五六七八九十\d]+)?|人物|道具|生物|角色设定|总时长|时间合计|特效基准|独立生成|本段事件|声音设定|运镜|景别|机位|镜头运动|动作|画面与动作|画面|情绪提示|音效|声效|【复合运镜】|【极速动势[^】]*】|【锚定特效[^】]*】|【受击反馈[^】]*】|【环境反馈】|【音效】|【声效】|【系统界面[^】]*】))/u
+const NON_DIALOGUE_LINE = /^[ \t]*(?:(?:#{1,6}[ \t]+)?[【\[]?镜头[ \t]*\d|[（(]\d+(?:\.\d+)?[ \t]*[–—-][ \t]*\d+(?:\.\d+)?[ \t]*(?:秒|s)[）)]|\d+(?:\.\d+)?[ \t]*[-–—~至到][ \t]*\d+(?:\.\d+)?[ \t]*(?:秒|s)[ \t]*[｜|][ \t]*(?:站位俯视|俯视|全景|定格)|(?:[-*+][ \t]+)?(?:\*{1,2})?(?:←承上|→承下|→衔接|【复合运镜】|【极速动势[^】]*】|【锚定特效[^】]*】|【受击反馈[^】]*】|【环境反馈】|【音效】|【声效】|【系统界面[^】]*】)|(?:[-*+][ \t]+)?(?:\*{1,2})?(?:末镜停在|开场画面|剧情承接|人物锚点|场景锚点|空间站位(?:基准)?|站位基准|站位俯视|固定画风与光影提示词|画风与画质|场景(?:[一二三四五六七八九十\d]+)?|人物|道具|生物|角色设定|总时长|时间合计|特效基准|独立生成|本段事件|声音设定|运镜|景别|机位|镜头运动|动作|画面与动作|画面|情绪提示|音效|声效)(?:\*{1,2})?[ \t]*[：:])/u
 const DIALOGUE_SPEAKER_FOLLOW = /^(?:[ \t]*(?:【[^】\r\n]*】|（[^）\r\n]*）|\([^)\r\n]*\)|\[[^\]\r\n]*\]|内心独白|内心OS|内心|心声|OS|画外音|旁白|说|问|道|答|[^\s@，,。.!！？?；;：:（）()【】\[\]「」『』“”"'｜|]{1,6}(?:说|问|道|答|喊|笑|叹|哼|唤|语|声)))*[ \t]*[：:][ \t]*(?:(?:（[^）\r\n]*）|\([^)\r\n]*\)|【[^】\r\n]*】)[ \t]*)*[「“"『\{]/u
 const DUBBING_INSTRUCTION_LINE = /^[ \t]*(?:[-*+][ \t]+)?(?:\*{1,2})?【配音指令】(?:\*{1,2})?(?:[：:][ \t]*|[ \t]+)(.+)$/u
 const BRACKETED_DIALOGUE_LINE = /^[ \t]*(?:[-*+][ \t]+)?(?:\*{1,2})?【(台词|信息音频)】(?:\*{1,2})?(?:[：:][ \t]*|[ \t]+)(.+)$/u
+const INLINE_VOICE_MARKER_RE = /[【\[][ \t]*(对白|台词|说话|开口|齐声|内心[ \t]*O\.?S\.?|O\.?S\.?|内心旁白|内心独白|心声|旁白|画外音|画外对白|O\.?V\.?|V\.?O\.?)[ \t]*(?:[：:][ \t]*|[ \t]+)([^】\]\r\n]+?)[ \t]*[】\]]/giu
 const SILENT_DUBBING = /^(?:无台词|无对白|无对话|无声|沉默|静默|无)[。！？.!?]?$/u
 const LEADING_TIME_RANGE_TOKEN = /^\d+(?:\.\d+)?\s*(?:s|秒)?(?:\s*[-–—~至到]\s*\d+(?:\.\d+)?\s*(?:s|秒)?)?$/iu
 const UNKNOWN_AT_TOKEN = /^[^\s@，,。.!！？?；;：:（）()【】\[\]「」『』“”"'|｜]+/u
@@ -934,13 +979,27 @@ function scanExplicitAtMentions<A extends ScriptVideoDeliveryAsset>(
     }
   }
 
-  // 音频匹配：仅在【配音指令】、【台词】、【信息音频】行与对白说话人位置将角色标记为 speaker
+  // 音频匹配：仅在【配音指令】、【台词】、【信息音频】、行内显式音频标记【对白/OS/旁白：@角色】与对白说话人位置将角色标记为 speaker
+  const inlineVoiceMarkers: InlineVoiceMarker[] = []
+  const activeCardVoiceByBase = new Map<string, A>()
+  for (const hit of mentions) {
+    if (hit.usage === 'audio' || excluded.has(hit.id)) continue
+    const asset = byId.get(hit.id)
+    if (!asset || !isVoiceAssetKind(asset.kind)) continue
+    activeCardVoiceByBase.set(asset.name, asset)
+    const base = scriptVideoCharacterBase(asset).replace(/V\d+$/u, '').trim()
+    if (base) activeCardVoiceByBase.set(base, asset)
+  }
+  const activeCardVoiceTerms = [...activeCardVoiceByBase.keys()]
+    .filter(term => [...term].length >= 2)
+    .sort((a, b) => b.length - a.length)
+
   for (const lineMatch of body.matchAll(/[^\r\n]+/gu)) {
     const line = lineMatch[0]
     const lineStart = lineMatch.index!
     const lineEnd = lineStart + line.length
     const lineMentions = mentions.filter(hit => hit.start >= lineStart && hit.end <= lineEnd)
-    if (!lineMentions.length) continue
+    if (!lineMentions.length && !/[【\[]/u.test(line)) continue
 
     const dubbingMatch = DUBBING_INSTRUCTION_LINE.exec(line)
     if (dubbingMatch) {
@@ -1018,8 +1077,66 @@ function scanExplicitAtMentions<A extends ScriptVideoDeliveryAsset>(
     }
 
     if (NON_DIALOGUE_LINE.test(line)) continue
+
+    // 行内显式发声标记：`【对白：@角色】` / `【OS：@角色】` / `【旁白：@角色】`（可含多说话人或显式音色资产）
+    for (const markerMatch of line.matchAll(INLINE_VOICE_MARKER_RE)) {
+      const mStart = lineStart + markerMatch.index!
+      const mEnd = mStart + markerMatch[0].length
+      if (isInsideSpans(mStart, quoted)) continue
+      const rawKind = markerMatch[1]!.trim()
+      const innerRaw = markerMatch[2]!.trim()
+      const label: InlineVoiceMarker['label'] = /^(?:内心|o\.?s\.?|心声)/iu.test(rawKind)
+        ? '内心OS'
+        : /^(?:旁白|画外|o\.?v\.?|v\.?o\.?)/iu.test(rawKind)
+          ? '旁白'
+          : '对白'
+      const voiceOnly = label === '旁白'
+      const insideHits = lineMentions.filter(hit => hit.start >= mStart && hit.end <= mEnd)
+      const speakerIds: string[] = []
+      const markerAudioIds: string[] = []
+      let lastSpeaker: ExplicitMention | undefined
+      for (const hit of insideHits) {
+        if (hit.usage === 'visual' && isVoiceAssetKind(byId.get(hit.id)?.kind)) {
+          hit.usage = 'speaker'
+          hit.inInlineVoiceMarker = true
+          if (voiceOnly) hit.voiceOnlyMarker = true
+          if (!speakerIds.includes(hit.id)) speakerIds.push(hit.id)
+          lastSpeaker = hit
+        } else if (hit.usage === 'audio') {
+          hit.inInlineVoiceMarker = true
+          if (lastSpeaker) lastSpeaker.manualAudioId = hit.id
+          if (!markerAudioIds.includes(hit.id)) markerAudioIds.push(hit.id)
+        }
+      }
+      for (const hit of insideHits) {
+        if (hit.usage === 'speaker' && !hit.manualAudioId && declaredAudioByCharacterId.has(hit.id)) {
+          hit.declaredAudioId = declaredAudioByCharacterId.get(hit.id)
+        }
+      }
+      // Bare name fallback inside explicit marker (`【OS：十七】` when `@十七_...` is active in this card)
+      if (!speakerIds.length && !markerAudioIds.length && activeCardVoiceTerms.length) {
+        for (const piece of innerRaw.split(/[、，,\/／+＋&\s]+/u).map(s => s.replace(/^@/u, '').trim()).filter(Boolean)) {
+          const matchedAsset = activeCardVoiceByBase.get(piece)
+          if (matchedAsset && !excluded.has(matchedAsset.id) && !speakerIds.includes(matchedAsset.id)) {
+            speakerIds.push(matchedAsset.id)
+          }
+        }
+      }
+      if (speakerIds.length || markerAudioIds.length) {
+        inlineVoiceMarkers.push({
+          start: mStart,
+          end: mEnd,
+          label,
+          speakerIds,
+          audioIds: markerAudioIds,
+          voiceOnly,
+        })
+      }
+    }
+
     for (let i = 0; i < lineMentions.length; i++) {
       const hit = lineMentions[i]!
+      if (hit.inInlineVoiceMarker) continue
       if (hit.usage !== 'visual' || !isVoiceAssetKind(byId.get(hit.id)?.kind)) continue
       const nextHit = lineMentions[i + 1]
       const betweenAudio = nextHit?.usage === 'audio' ? body.slice(hit.end, nextHit.start) : ''
@@ -1039,9 +1156,23 @@ function scanExplicitAtMentions<A extends ScriptVideoDeliveryAsset>(
     }
   }
 
+  const proseSpeakers: ProseSpeakerBinding[] = scanProseDialogueAttributions({
+    body,
+    mentions,
+    byId,
+    excluded,
+    declaredAudioByCharacterId,
+    nonDialogueLineRe: NON_DIALOGUE_LINE,
+    dubbingLineRe: DUBBING_INSTRUCTION_LINE,
+    bracketedDialogueLineRe: BRACKETED_DIALOGUE_LINE,
+    inlineVoiceMarkerSpans: inlineVoiceMarkers.map(m => ({ start: m.start, end: m.end })),
+  })
+
   return {
     text: body,
     mentions,
+    proseSpeakers,
+    inlineVoiceMarkers,
     cameraMentions: [] as { id: string; start: number }[],
     cameraUploadOffsets: new Set<number>(),
     assetIds: [...new Set(mentions.map(hit => hit.id))],
@@ -1375,7 +1506,7 @@ function inspectScriptVideoDelivery<A extends ScriptVideoDeliveryAsset>(
   const { scan, preferredIds } = scanCardMentions(body, card, allAssets, options, excluded, { namedSpans, index })
   const explicitImageIds = [...new Set(
     scan.mentions
-      .filter(hit => hit.usage !== 'audio' && byId.get(hit.id)?.kind !== 'audio' && !excluded.has(hit.id))
+      .filter(hit => hit.usage !== 'audio' && !hit.voiceOnlyMarker && byId.get(hit.id)?.kind !== 'audio' && !excluded.has(hit.id))
       .map(hit => hit.id),
   )]
   const manualAdditions = [...new Set(card.manualAssetIds ?? [])]
@@ -1396,11 +1527,17 @@ function inspectScriptVideoDelivery<A extends ScriptVideoDeliveryAsset>(
     ...manualAdditions.filter(id => byId.get(id)?.kind !== 'audio'),
     ...emptyManualCardIds.filter(id => byId.get(id)?.kind !== 'audio'),
   ])]
-  const talking = new Set(
-    scan.mentions
+  const talking = new Set([
+    ...scan.mentions
       .filter(hit => hit.usage === 'speaker' && !excluded.has(hit.id) && isVoiceAssetKind(byId.get(hit.id)?.kind))
       .map(hit => hit.id),
-  )
+    ...scan.inlineVoiceMarkers
+      .flatMap(m => m.speakerIds)
+      .filter(id => !excluded.has(id) && isVoiceAssetKind(byId.get(id)?.kind)),
+    ...scan.proseSpeakers
+      .filter(ps => !excluded.has(ps.characterId) && isVoiceAssetKind(byId.get(ps.characterId)?.kind))
+      .map(ps => ps.characterId),
+  ])
   const explicitAudioIds = scan.mentions
     .filter(hit => hit.usage === 'audio' && !excluded.has(hit.id))
     .map(hit => hit.id)
@@ -1409,7 +1546,7 @@ function inspectScriptVideoDelivery<A extends ScriptVideoDeliveryAsset>(
     ...manualAdditions.filter(id => byId.get(id)?.kind === 'audio' && Boolean(voiceReferenceUrl(byId.get(id)))),
     ...emptyManualCardIds.filter(id => byId.get(id)?.kind === 'audio' && Boolean(voiceReferenceUrl(byId.get(id)))),
   ])
-  const missingVoices = card.manuallyAdded ? [] : [...automaticSpeakers(talking, scan.mentions, audioIds, byId)].flatMap(id => {
+  const missingVoices = card.manuallyAdded ? [] : [...automaticSpeakers(talking, scan.mentions, audioIds, byId, scan.proseSpeakers)].flatMap(id => {
     const asset = byId.get(id)
     const source = scriptVideoVoiceSource(asset)
     return asset && (!source || source === 'reference') ? [asset.name] : []
@@ -1497,7 +1634,7 @@ export function getScriptVideoVoiceInputs(
   const { byId, body, imageIds, referenceOnlyImages, talking, audioIds, scan } =
     inspectScriptVideoDeliveryWithEdit(source, assets, options, includeEditedSpeakers, index)
   const inputByAsset = new Map<string, string>()
-  const automatic = automaticSpeakers(talking, scan.mentions, audioIds, byId)
+  const automatic = automaticSpeakers(talking, scan.mentions, audioIds, byId, scan.proseSpeakers)
   const { seedance25 } = scriptVideoDeliveryTags(options)
   for (const id of [...voiceAssetIds(source, body, automatic, talking, imageIds,
     seedance25 || options.promptMode === 'reference-guide', referenceOnlyImages), ...audioIds]) {
@@ -1557,7 +1694,7 @@ export function getScriptVideoPromptVoices<A extends ScriptVideoDeliveryAsset>(
   const activeImages = new Set(imageIds)
   const visual = scan.mentions.filter(mention => mention.usage === 'visual' && activeImages.has(mention.id))
   const ordered = orderedVisualIds(card, body, visual, activeImages, seedance25)
-  const automatic = automaticSpeakers(talking, scan.mentions, audioIds, byId)
+  const automatic = automaticSpeakers(talking, scan.mentions, audioIds, byId, scan.proseSpeakers)
   return groupReferenceVoices(card, body, automatic, talking, ordered, byId,
     seedance25 || options.promptMode === 'reference-guide', audioIds, referenceOnlyImages)
 }
@@ -1638,7 +1775,7 @@ export function buildScriptVideoDelivery<A extends ScriptVideoDeliveryAsset>(
   const visual = scan.mentions.filter(mention => (mention.usage === 'visual' || mention.usage === 'speaker') && activeImages.has(mention.id))
   const voiceOrder = orderedVisualIds(card, body, visual, activeImages, seedance25)
   const voiceMentions = scan.mentions
-  const automatic = automaticSpeakers(talking, voiceMentions, audioIds, byId)
+  const automatic = automaticSpeakers(talking, voiceMentions, audioIds, byId, scan.proseSpeakers)
   const voices = groupReferenceVoices(card, body, automatic, talking, voiceOrder, byId,
     seedance25 || referenceGuide, audioIds, referenceOnlyImages)
   const orderedIds = sortScriptVideoReferenceAssets([...activeImages], assets, appearanceOrder)
@@ -1730,7 +1867,79 @@ export function buildScriptVideoDelivery<A extends ScriptVideoDeliveryAsset>(
     return text
   }
 
+  const proseInsertions = !referenceGuide
+    ? [...scan.proseSpeakers]
+        .map(ps => {
+          const effectiveAudioId = ps.audioId && audioIds.has(ps.audioId) ? ps.audioId : ps.characterId
+          const voiceTag = audioByAssetId.get(effectiveAudioId) ?? audioByAssetId.get(ps.characterId)
+          return voiceTag ? { insertAt: ps.insertAt, voiceTag } : undefined
+        })
+        .filter((item): item is { insertAt: number; voiceTag: string } => Boolean(item))
+        .sort((a, b) => a.insertAt - b.insertAt)
+    : []
+  let proseIdx = 0
+  function appendInlineSlice(from: number, to: number): string {
+    if (!proseInsertions.length || proseIdx >= proseInsertions.length) {
+      return omitMissingMarkers(body.slice(from, to), from, missingMarkers)
+    }
+    let chunk = ''
+    let pos = from
+    while (proseIdx < proseInsertions.length && proseInsertions[proseIdx]!.insertAt <= to) {
+      const ins = proseInsertions[proseIdx]!
+      proseIdx++
+      if (ins.insertAt < pos) continue
+      chunk += omitMissingMarkers(body.slice(pos, ins.insertAt), pos, missingMarkers)
+      const tail = (output + chunk).slice(-48)
+      const sinceLastQuote = tail.split(/[”」』"。\r\n]/u).at(-1) ?? ''
+      if (!sinceLastQuote.includes(ins.voiceTag)) {
+        chunk += `（音色参考${ins.voiceTag}）`
+      }
+      pos = ins.insertAt
+    }
+    if (pos < to) chunk += omitMissingMarkers(body.slice(pos, to), pos, missingMarkers)
+    return chunk
+  }
+
+  const renderedVoiceMarkers = [...scan.inlineVoiceMarkers]
+    .sort((a, b) => a.start - b.start)
+    .map(marker => {
+      const insideMentions = scan.mentions.filter(hit => hit.start >= marker.start && hit.end <= marker.end)
+      const names = [...new Set(
+        marker.speakerIds
+          .map(id => byId.get(id)?.name)
+          .filter((name): name is string => Boolean(name)),
+      )]
+      const tags: string[] = []
+      const pushTag = (tag?: string) => {
+        if (tag && !tags.includes(tag)) tags.push(tag)
+      }
+      for (const sid of marker.speakerIds) {
+        const hit = insideMentions.find(m => m.id === sid && m.usage === 'speaker')
+        const pickedAudioId = hit?.manualAudioId && audioIds.has(hit.manualAudioId)
+          ? hit.manualAudioId
+          : hit?.declaredAudioId && audioIds.has(hit.declaredAudioId)
+            ? hit.declaredAudioId
+            : sid
+        pushTag(audioByAssetId.get(pickedAudioId) ?? audioByAssetId.get(sid))
+      }
+      for (const aid of marker.audioIds) {
+        pushTag(audioByAssetId.get(aid))
+      }
+      const rendered = referenceGuide
+        ? (names.length ? `（${names.join('、')}${marker.label}）` : `（${marker.label}）`)
+        : names.length && tags.length
+          ? `（${names.join('、')}${marker.label}，音色参考${tags.join('、')}）`
+          : names.length
+            ? `（${names.join('、')}${marker.label}）`
+            : tags.length
+              ? `（${marker.label}，音色参考${tags.join('、')}）`
+              : body.slice(marker.start, marker.end)
+      return { start: marker.start, end: marker.end, rendered }
+    })
+
+  let markerIdx = 0
   let cursor = 0
+  let outputCursor = 0
   let output = ''
   let canonicalBody = ''
   const missingMarkers = missingMarkerOffsets(scan.problems)
@@ -1738,12 +1947,28 @@ export function buildScriptVideoDelivery<A extends ScriptVideoDeliveryAsset>(
   const visualSpeakerNames = new Set<string>()
   const dubbingVoicesByLineStart = new Map<number, string[]>()
   let previousMention: ExplicitMention | undefined
+
+  const appendOutputText = (from: number, to: number) => {
+    if (to <= from) return
+    if (referenceGuide) output = appendWithoutLifted(output, from, to)
+    else output += appendInlineSlice(from, to)
+  }
+  const flushVoiceMarkersBefore = (limitOffset: number) => {
+    while (markerIdx < renderedVoiceMarkers.length && renderedVoiceMarkers[markerIdx]!.end <= limitOffset) {
+      const mk = renderedVoiceMarkers[markerIdx]!
+      markerIdx++
+      if (mk.start < outputCursor) continue
+      appendOutputText(outputCursor, mk.start)
+      output += mk.rendered
+      outputCursor = mk.end
+    }
+  }
+
   for (const mention of scan.mentions) {
-    const { start, end, id, usage, inDubbingInstruction } = mention
+    const { start, end, id, usage, inDubbingInstruction, inInlineVoiceMarker } = mention
     const asset = byId.get(id)!
     const originalText = body.slice(start, end)
     const surface = originalText.replace(/^@/u, '')
-    const precedingText = omitMissingMarkers(body.slice(cursor, start), cursor, missingMarkers)
     const imageIndex = includedImageIds.has(id) ? indexByImage.get(asset.image) : undefined
     if (usage === 'speaker' && !imageIndex) {
       audioOnlySpeakers.add(surface)
@@ -1757,11 +1982,23 @@ export function buildScriptVideoDelivery<A extends ScriptVideoDeliveryAsset>(
     const voiceTag = audioByAssetId.get(effectiveAudioId) ?? audioByAssetId.get(id)
     const pickedSpeaker = usage === 'audio' && previousMention?.manualAudioId === id ? previousMention.id : undefined
 
-    // 规范编辑正文：始终保留显式 @ 资产名，不区分置前/逐处
+    // 规范编辑正文：始终保留显式 @ 资产名（包括行内【对白/OS/旁白：@角色】），不区分置前/逐处
     canonicalBody += body.slice(cursor, start) + originalText
 
+    if (inInlineVoiceMarker) {
+      cursor = end
+      previousMention = mention
+      continue
+    }
+
+    flushVoiceMarkersBefore(start)
+    const sliceFrom = outputCursor
+    const precedingText = referenceGuide
+      ? omitMissingMarkers(body.slice(sliceFrom, start), sliceFrom, missingMarkers)
+      : appendInlineSlice(sliceFrom, start)
+
     if (liftedMentions.has(mention)) {
-      output = appendWithoutLifted(output, cursor, start)
+      output = appendWithoutLifted(output, sliceFrom, start)
     } else if (referenceGuide) {
       const roleVoice = usage === 'audio' && isVoiceAssetKind(asset.kind)
       const speaker = pickedSpeaker ?? (roleVoice && previousMention?.id === id ? id : undefined)
@@ -1771,9 +2008,9 @@ export function buildScriptVideoDelivery<A extends ScriptVideoDeliveryAsset>(
           output += roleVoice ? `（使用${asset.name}的音色）` : `（使用${surface}音色）`
         }
       } else if (roleVoice) {
-        output = appendWithoutLifted(output, cursor, start) + `${asset.name}的音色`
+        output = appendWithoutLifted(output, sliceFrom, start) + `${asset.name}的音色`
       } else {
-        output = appendWithoutLifted(output, cursor, start) + surface
+        output = appendWithoutLifted(output, sliceFrom, start) + surface
       }
     } else {
       const rendered = !options.allowMissingReferences && unavailable.has(id) ? originalText
@@ -1791,10 +2028,12 @@ export function buildScriptVideoDelivery<A extends ScriptVideoDeliveryAsset>(
       output += precedingText + separator + rendered + inlineVoice
     }
     cursor = end
+    outputCursor = end
     previousMention = mention
   }
   canonicalBody += body.slice(cursor)
-  output = appendWithoutLifted(output, cursor, body.length)
+  flushVoiceMarkersBefore(body.length)
+  appendOutputText(outputCursor, body.length)
   if (liftedSpans.length) {
     output = output.replace(/\n{3,}/gu, '\n\n').replace(/^\n+|\n+$/gu, '')
   }
@@ -1833,16 +2072,18 @@ export function buildScriptVideoDelivery<A extends ScriptVideoDeliveryAsset>(
     output = retimeShotText(output, card, duration)
     canonicalBody = retimeShotText(canonicalBody, card, duration)
   }
-  const canonicalCultivation = isEditedBody || preserveFormat ? undefined : renderScriptVideoCultivationTimeline(canonicalBody)
+  const isStageContinuousPrompt = /(?:^|\r?\n)[ \t]*(?:\*{0,2})(?:第[一二三四五六七八九十\d]+阶段|阶段[一二三四五六七八九十\d]+)(?:\*{0,2})[ \t]*(?:[：:]|[ \t]*$)/mu.test(body)
+    && !/(?:^|\r?\n)[ \t]*镜头[ \t]*\d+/mu.test(body)
+  const canonicalCultivation = isEditedBody || preserveFormat || isStageContinuousPrompt ? undefined : renderScriptVideoCultivationTimeline(canonicalBody)
   const editableBody = (canonicalCultivation ?? canonicalBody).trim()
-  const cultivationTimeline = isEditedBody || preserveFormat ? undefined : renderScriptVideoCultivationTimeline(output)
+  const cultivationTimeline = isEditedBody || preserveFormat || isStageContinuousPrompt ? undefined : renderScriptVideoCultivationTimeline(output)
   if (cultivationTimeline) output = cultivationTimeline
-  else if (!isEditedBody && !preserveFormat && seedance25) {
+  else if (!isEditedBody && !preserveFormat && !isStageContinuousPrompt && seedance25) {
     const rendered = seedanceShotText(output, duration, {
       audioOnlySpeakers: [...audioOnlySpeakers], visualSpeakerNames: [...visualSpeakerNames], hasMultipleCharacters, vocalizationShots: new Set(),
     })
     output = rendered.text
-  } else if (!isEditedBody && !preserveFormat && (aicostSeedance20 || seedanceModelLimits(model)?.version === '2.0')) output = output.replace(shotHeading, '镜头$1')
+  } else if (!isEditedBody && !preserveFormat && !isStageContinuousPrompt && (aicostSeedance20 || seedanceModelLimits(model)?.version === '2.0')) output = output.replace(shotHeading, '镜头$1')
   const castContinuity = (referenceGuide && images.some(asset => asset.kind === 'character') || seedance25 && hasMultipleCharacters)
     ? '各角色沿用各自参考图的脸、发型和服装。各镜的走位、动作与画内对白由该镜指定的人物完成。'
     : ''
@@ -1851,12 +2092,22 @@ export function buildScriptVideoDelivery<A extends ScriptVideoDeliveryAsset>(
     const picks = voiceMentions.filter(mention => mention.usage === 'speaker' &&
       (mention.manualAudioId && ids.has(mention.manualAudioId) ||
         mention.declaredAudioId && ids.has(mention.declaredAudioId)))
-    const picked = picks.flatMap(mention => {
-      const asset = byId.get(mention.id)
-      return isVoiceAssetKind(asset?.kind) ? [asset] : []
-    })
+    const prosePicks = scan.proseSpeakers.filter(ps => ps.audioId && ids.has(ps.audioId))
+    const picked = [
+      ...picks.flatMap(mention => {
+        const asset = byId.get(mention.id)
+        return isVoiceAssetKind(asset?.kind) ? [asset] : []
+      }),
+      ...prosePicks.flatMap(ps => {
+        const asset = byId.get(ps.characterId)
+        return isVoiceAssetKind(asset?.kind) ? [asset] : []
+      }),
+    ]
     const owners = roles.filter(asset => isVoiceAssetKind(asset.kind) &&
-      (automatic.has(asset.id) || !picks.some(mention => (mention.manualAudioId ?? mention.declaredAudioId) === asset.id)))
+      (automatic.has(asset.id) || (
+        !picks.some(mention => (mention.manualAudioId ?? mention.declaredAudioId) === asset.id)
+        && !prosePicks.some(ps => ps.audioId === asset.id)
+      )))
     return [...new Map([...owners, ...picked].map(asset => [asset.id, asset])).values()]
   }
   const voiceGuideRows = referenceGuide ? voiceGroups.map(({ roles, speakers }, i): ReferenceGuideRow => {

@@ -49,6 +49,7 @@ test('real workspace .agents/skills/01-script, 02-assets, 03-storyboard are all 
   assert.ok(byStage('storyboard').includes('female-storyboard-pack'))
   assert.ok(byStage('storyboard').includes('xiaosuji-aesthetic-asset-storyboard'))
   assert.ok(byStage('storyboard').includes('short-drama-director-custom'))
+  assert.ok(byStage('storyboard').includes('laotang-seedance25-30s'))
   assert.ok(skills.every(s => s.builtin === true), 'all default repository skills must be marked builtin')
 
   const suites = await listDramaSkillSuites(DEFAULT_REPO_ROOT)
@@ -57,6 +58,11 @@ test('real workspace .agents/skills/01-script, 02-assets, 03-storyboard are all 
   assert.equal(femaleSuite.novelSkillId, 'female-novel-to-script')
   assert.equal(femaleSuite.assetsSkillId, 'drama-asset-pack')
   assert.equal(femaleSuite.storyboardSkillId, 'female-storyboard-pack')
+
+  const laotangSuite = suites.find(s => s.id === 'laotang-female-full')
+  assert.ok(laotangSuite, 'laotang-female-full suite must be registered')
+  assert.equal(laotangSuite.builtin, true)
+  assert.equal(laotangSuite.storyboardSkillId, 'laotang-seedance25-30s')
 })
 
 test('drama-skills routes support zip/blank/copy creation, Agy chat TUNING.md sync, undo, export, and 1-click local pack import', async () => {

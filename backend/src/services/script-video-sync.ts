@@ -142,6 +142,18 @@ export function applyScriptVideoChanges<T extends Document>(project: T, changes:
       parent[parts.at(-1)!] = clone(value)
     }
     if (
+      change.target === 'card'
+      && entity.preservePromptFormat === true
+      && change.fields?.duration !== undefined
+      && Number.isFinite(entity.duration)
+      && entity.duration > 0
+      && Array.isArray(entity.shots)
+      && entity.shots.length === 1
+      && object(entity.shots[0])
+    ) {
+      entity.shots[0].duration = entity.duration
+    }
+    if (
       change.target === 'asset'
       && priorAssetName
       && typeof entity.name === 'string'

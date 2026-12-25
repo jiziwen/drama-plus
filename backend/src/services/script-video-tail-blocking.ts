@@ -4,7 +4,7 @@ import type { ScriptVideoDeliveryAsset, ScriptVideoDeliveryCard } from './script
 export const SAME_SCENE_TAIL_BLOCKING_WINDOW_MIN_SEC = 0.8
 export const SAME_SCENE_TAIL_BLOCKING_WINDOW_MAX_SEC = 1.2
 
-export const SAME_SCENE_TAIL_PANORAMIC_RE = /正面全景|俯视全景|微俯视全景|高机位全景|全景站位|全景定格|全景收尾|大景站位/u
+export const SAME_SCENE_TAIL_PANORAMIC_RE = /正面全景|俯视全景|微俯视全景|高机位全景|全景站位|全景定格|全景收尾|大景站位|站位俯视|垂直俯拍|垂直俯视/u
 
 export const SAME_SCENE_TAIL_BLOCKING_GUIDANCE = [
   '【同场景段尾全景站位锚点规则（0.8–1.2 秒 · 严控单段总时长 ≤ 30 秒 · 智能跨段/跨集判断）】',

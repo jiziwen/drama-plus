@@ -356,17 +356,68 @@ export async function patchLiveStoryboardCard(params: {
     throw new Error('patch-card 需要提供 (--find/--replace | --prompt | --prompt-file | --title | --duration | --summary)')
   }
 
+  const changes: Array<Record<string, unknown>> = [{
+    target: 'card',
+    episodeId: episode.id,
+    id: card.id,
+    ...(Object.keys(fields).length ? { fields } : {}),
+    ...(unset.length ? { unset } : {}),
+  }]
+
+  // Keep structured `shots` synchronized when rewriting a preservePromptFormat card
+  // so legacy multi-shot durations (e.g. 7 shots = 22.8s) never linger after patching to 30s.
+  if (fields.preservePromptFormat === true && typeof fields.prompt === 'string') {
+    const syncDuration = typeof fields.duration === 'number'
+      ? fields.duration
+      : (Number.isFinite(Number(card.duration)) && Number(card.duration) > 0 ? Number(card.duration) : 30)
+    const existingShots = Array.isArray((card as any).shots) ? (card as any).shots as Array<{ id?: string }> : []
+    if (existingShots.length > 0 && existingShots[0]?.id) {
+      changes.push({
+        target: 'shot',
+        episodeId: episode.id,
+        cardId: card.id,
+        id: existingShots[0].id,
+        fields: {
+          duration: syncDuration,
+          camera: '—',
+          action: fields.prompt,
+          dialogue: '',
+        },
+      })
+      for (const extra of existingShots.slice(1)) {
+        if (extra?.id) {
+          changes.push({
+            target: 'shot',
+            episodeId: episode.id,
+            cardId: card.id,
+            id: extra.id,
+            remove: true,
+          })
+        }
+      }
+    } else {
+      const newShotId = randomUUID()
+      changes.push({
+        target: 'shot',
+        episodeId: episode.id,
+        cardId: card.id,
+        id: newShotId,
+        value: {
+          id: newShotId,
+          duration: syncDuration,
+          camera: '—',
+          action: fields.prompt,
+          dialogue: '',
+        },
+      })
+    }
+  }
+
   await params.transport.patchChanges(projectId, {
     clientId: `bridge-${randomUUID()}`,
     sequence: 1,
     loadedEpisodeIds: [episode.id],
-    changes: [{
-      target: 'card',
-      episodeId: episode.id,
-      id: card.id,
-      ...(Object.keys(fields).length ? { fields } : {}),
-      ...(unset.length ? { unset } : {}),
-    }],
+    changes,
   })
 
   const untouchedVideoSegments = cards

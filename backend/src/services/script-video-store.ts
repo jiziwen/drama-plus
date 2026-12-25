@@ -86,6 +86,8 @@ export type ScriptVideoJob = {
   videoProvider?: string
   videoPromptMode?: ScriptVideoPromptMode
   videoDuration?: number
+  videoWaitingForCardId?: string
+  videoWaitingForEpisodeId?: string
   staleResult?: boolean
   staleCardCount?: number
   lightingChecks?: LightingCheck[]
@@ -1501,13 +1503,18 @@ export class ScriptVideoStore {
         // Submitted video tasks can still be polled after restart. An interrupted
         // submission without a task ID is ambiguous and must not auto-retry.
         if (job.action === 'video' && job.taskId) continue
+        const wasQueuedFollower = job.action === 'video' && job.status === 'queued' && Boolean(job.videoWaitingForCardId)
         job.status = 'failed'
         job.error =
-          job.action === 'video'
-            ? '服务重启时未收到提交结果。重新提交可能重复计费。'
-            : '服务重启，任务未完成，请重试'
+          wasQueuedFollower
+            ? '服务重启，排队中的视频任务已停止，可直接重新生成'
+            : job.action === 'video'
+              ? '服务重启时未收到提交结果。重新提交可能重复计费。'
+              : '服务重启，任务未完成，请重试'
         job.code =
-          job.action === 'video' ? 'SUBMISSION_UNKNOWN' : 'INTERRUPTED'
+          wasQueuedFollower ? 'INTERRUPTED' : job.action === 'video' ? 'SUBMISSION_UNKNOWN' : 'INTERRUPTED'
+        job.videoWaitingForCardId = undefined
+        job.videoWaitingForEpisodeId = undefined
         job.updatedAt = new Date().toISOString()
         if (job.action === 'video') {
           const task = record.project.episodes
@@ -2435,7 +2442,7 @@ export class ScriptVideoStore {
       if (value === null) delete next[field]
       else next[field] = value
       validateAsset(next)
-      const assets = field === 'voiceAudio' && asset.voiceProfile
+      const assets = field === 'voiceAudio' && !asset.isCrowd
         ? setScriptVideoProfileAudio(project.assets, asset, value as ScriptVideoVoiceAudio | null)
         : project.assets.map((item, i) => i === index ? next : item)
       record.project = await sanitizeProjectInBatches({ ...project, assets }, project)

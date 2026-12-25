@@ -5,6 +5,7 @@ import {
   formatScriptVideoVoiceDescription,
   isScriptVideoVoiceAssetKind,
   mergeScriptVideoVoiceDrafts,
+  scriptVideoVoiceDisguiseFromLabel,
   scriptVideoVoiceProfileDraftSchema,
   scriptVideoVoiceProfileKey,
   type ScriptVideoVoiceAgeStage,
@@ -24,6 +25,10 @@ type VoiceAsset = {
   isCrowd?: boolean
   id: string
   kind: string
+  name?: string
+  subjectId?: string
+  assetIdentity?: string
+  voiceMode?: 'reference' | 'model'
   voiceAudio?: ScriptVideoVoiceAudio
   voiceDescription?: ScriptVideoVoiceDescription
   voiceProfile?: ScriptVideoVoiceProfile
@@ -34,12 +39,60 @@ export type ScriptVideoVoiceAssignment = {
   observedAge?: VoiceAsset['confirmedVoiceAge']
 }
 
+function subjectVoiceGroupKey(asset: VoiceAsset): string | undefined {
+  if (asset.isCrowd || !isScriptVideoVoiceAssetKind(asset.kind)) return undefined
+  const rawSubject = asset.subjectId?.trim() || asset.assetIdentity?.split(/[｜|]/u, 1)[0]?.trim()
+  if (!rawSubject) return undefined
+  const normalizedSubject = rawSubject.replace(/^subject-/u, '').normalize('NFKC').toLowerCase().replace(/\s+/gu, '')
+  if (!normalizedSubject) return undefined
+  const disguise = scriptVideoVoiceDisguiseFromLabel(asset.assetIdentity) ?? scriptVideoVoiceDisguiseFromLabel(asset.name) ?? ''
+  const age = asset.confirmedVoiceAge ?? ''
+  return `${asset.kind}:${normalizedSubject}:${disguise}:${age}`
+}
+
 export function scriptVideoVoiceMembers<T extends VoiceAsset>(assets: T[], asset: T): T[] {
-  if (asset.isCrowd) return []
+  if (asset.isCrowd || !isScriptVideoVoiceAssetKind(asset.kind)) return []
   const profile = asset.voiceProfile
-  return profile && !profile.ageConflict?.length
-    ? assets.filter(item => !item.isCrowd && item.kind === asset.kind && isScriptVideoVoiceAssetKind(item.kind) && item.voiceProfile?.id === profile.id && !item.voiceProfile?.ageConflict?.length)
-    : [asset]
+  if (profile && !profile.ageConflict?.length) {
+    return assets.filter(item => !item.isCrowd && item.kind === asset.kind && isScriptVideoVoiceAssetKind(item.kind) && item.voiceProfile?.id === profile.id && !item.voiceProfile?.ageConflict?.length)
+  }
+  if (!profile) {
+    const key = subjectVoiceGroupKey(asset)
+    if (key) {
+      const matches = assets.filter(item => !item.voiceProfile?.ageConflict?.length && subjectVoiceGroupKey(item) === key)
+      if (matches.length) return matches
+    }
+  }
+  return [asset]
+}
+
+/** Propagate a single shared reference voice audio to same-subject sub-assets lacking one. */
+export function inheritScriptVideoSubjectVoices<T extends VoiceAsset>(assets: T[]): T[] {
+  const groups = new Map<string, T[]>()
+  for (const asset of assets) {
+    if (asset.voiceProfile?.ageConflict?.length) continue
+    const key = subjectVoiceGroupKey(asset)
+    if (!key) continue
+    const list = groups.get(key) ?? []
+    list.push(asset)
+    groups.set(key, list)
+  }
+  const updates = new Map<string, T>()
+  for (const group of groups.values()) {
+    if (group.length < 2) continue
+    const audioByUrl = new Map(group.flatMap(item => item.voiceAudio?.url ? [[item.voiceAudio.url, item.voiceAudio] as const] : []))
+    if (audioByUrl.size !== 1) continue
+    const sharedAudio = audioByUrl.values().next().value!
+    for (const item of group) {
+      if (item.voiceAudio?.url || item.voiceMode === 'model') continue
+      updates.set(item.id, {
+        ...item,
+        voiceAudio: { ...sharedAudio },
+        ...(item.voiceMode ? {} : { voiceMode: 'reference' as const }),
+      })
+    }
+  }
+  return updates.size ? assets.map(item => updates.get(item.id) ?? item) : assets
 }
 
 const preservedDescription = (asset: VoiceAsset) => asset.voiceDescription &&
@@ -177,8 +230,34 @@ export function confirmScriptVideoVoiceAge<T extends VoiceAsset>(assets: T[], as
 }
 
 export function setScriptVideoProfileAudio<T extends VoiceAsset>(assets: T[], asset: T, audio: ScriptVideoVoiceAudio | null): T[] {
-  const group = scriptVideoVoiceMembers(assets, asset)
-  const distinctAudio = new Set(group.flatMap(item => item.voiceAudio ? [item.voiceAudio.url] : []))
+  const members = scriptVideoVoiceMembers(assets, asset)
+  const group = members.length ? members : [asset]
+  const applyAudio = (item: T) => {
+    const next = { ...item }
+    if (audio) {
+      next.voiceAudio = { ...audio }
+      if (!next.voiceMode) next.voiceMode = 'reference'
+    } else {
+      delete next.voiceAudio
+    }
+    return next
+  }
+  if (!asset.voiceProfile) {
+    const distinctAudio = new Set(group.flatMap(item => item.voiceAudio ? [item.voiceAudio.url] : []))
+    const updated = new Map<string, T>()
+    for (const item of group) {
+      if (distinctAudio.size > 1 && item.id !== asset.id) continue
+      if (audio && item.id !== asset.id && item.voiceMode === 'model') continue
+      updated.set(item.id, applyAudio(item))
+    }
+    return assets.map(item => updated.get(item.id) ?? item)
+  }
+  const key = subjectVoiceGroupKey(asset)
+  const extraSiblings = key
+    ? assets.filter(item => !item.voiceProfile && !group.some(member => member.id === item.id) && subjectVoiceGroupKey(item) === key)
+    : []
+  const allMembers = [...group, ...extraSiblings]
+  const distinctAudio = new Set(allMembers.flatMap(item => item.voiceAudio ? [item.voiceAudio.url] : []))
   const changed = group.map(item => {
     if (distinctAudio.size > 1 && item.id !== asset.id) return item
     const next = { ...item }
@@ -186,7 +265,13 @@ export function setScriptVideoProfileAudio<T extends VoiceAsset>(assets: T[], as
     else delete next.voiceAudio
     return next
   })
-  const { id, audioConflict: _audioConflict, generatedOutputId: _generatedOutputId, ...draft } = asset.voiceProfile!
-  const updated = new Map(updateVoiceGroup(changed, draft, id).map(item => [item.id, item]))
+  const { id, audioConflict: _audioConflict, generatedOutputId: _generatedOutputId, ...draft } = asset.voiceProfile
+  const updated = new Map<string, T>(updateVoiceGroup(changed, draft, id).map(item => [item.id, item]))
+  if (distinctAudio.size <= 1) {
+    for (const sibling of extraSiblings) {
+      if (audio && sibling.voiceMode === 'model') continue
+      updated.set(sibling.id, applyAudio(sibling))
+    }
+  }
   return assets.map(item => updated.get(item.id) ?? item)
 }

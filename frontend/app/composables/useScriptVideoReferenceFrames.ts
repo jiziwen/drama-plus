@@ -1,7 +1,7 @@
 import { computed, onScopeDispose, ref, shallowRef, toRaw, watch } from 'vue'
 import { uploadAPI } from '~/composables/useApi'
 import { prepareImageUpload } from '~/utils/prepareImageUpload'
-import { updateScriptVideoReferenceChoice, validScriptVideoFrameTime } from '../../../backend/src/services/script-video-reference-settings'
+import { DEFAULT_FRAME_INSTRUCTION, updateScriptVideoReferenceChoice, validScriptVideoFrameTime } from '../../../backend/src/services/script-video-reference-settings'
 import type { ScriptVideoFrameChoice, ScriptVideoReferenceFrameRow, ScriptVideoReferenceFrames, ScriptVideoReferenceSettings } from '../../../backend/src/services/script-video-reference-settings'
 
 type Scope = { projectId: string; episodeId: string; card: { id: string; version?: number; referenceFrameSettings?: ScriptVideoReferenceSettings } }
@@ -40,6 +40,9 @@ export function useScriptVideoReferenceFrames(
   let timer: ReturnType<typeof setTimeout> | undefined
   let sourceVersion = 0
   let refreshQueued = false
+  let lastSyncedSettingsKey = ''
+  const settingsWatchKey = () => JSON.stringify(current()?.card.referenceFrameSettings,
+    (key, value) => key === 'instruction' ? undefined : value)
   const path = computed(() => {
     const scope = current()
     return scope ? `/projects/${scope.projectId}/episodes/${scope.episodeId}/cards/${scope.card.id}/reference-frames` : ''
@@ -62,6 +65,34 @@ export function useScriptVideoReferenceFrames(
       if (!controller.signal.aborted) {
         if (initial) error.value = ''
         rows.value = result
+        const autoRow = result.frames?.find(row => row.frameId === 'frame-auto-blocking' && row.mode === 'manual' && row.videoUrl && validScriptVideoFrameTime(row.seconds))
+        if (autoRow?.videoUrl && validScriptVideoFrameTime(autoRow.seconds)) {
+          const existing = scope.card.referenceFrameSettings?.frames?.['frame-auto-blocking']
+          const same = existing?.mode === 'manual'
+            && existing.videoUrl === autoRow.videoUrl
+            && existing.seconds === autoRow.seconds
+            && existing.sourceCardId === autoRow.sourceCardId
+            && existing.sourceEpisodeId === autoRow.sourceEpisodeId
+          if (!same && scope.card.referenceFrameSettings?.autoBlockingDismissed !== autoRow.videoUrl) {
+            const nextSettings: ScriptVideoReferenceSettings = {
+              ...scope.card.referenceFrameSettings,
+              frames: {
+                ...(scope.card.referenceFrameSettings?.frames ?? {}),
+                'frame-auto-blocking': {
+                  mode: 'manual',
+                  videoUrl: autoRow.videoUrl,
+                  seconds: autoRow.seconds,
+                  ...(autoRow.sourceCardId && { sourceCardId: autoRow.sourceCardId }),
+                  ...(autoRow.sourceEpisodeId && { sourceEpisodeId: autoRow.sourceEpisodeId }),
+                  instruction: autoRow.instruction ?? existing?.instruction ?? DEFAULT_FRAME_INSTRUCTION,
+                },
+              },
+            }
+            delete nextSettings.autoBlockingDismissed
+            scope.card.referenceFrameSettings = nextSettings
+            lastSyncedSettingsKey = settingsWatchKey()
+          }
+        }
       }
     } catch (cause) {
       if (!controller.signal.aborted && (!keepError || initial))
@@ -123,10 +154,13 @@ export function useScriptVideoReferenceFrames(
   watch(path, reset, { flush: 'sync' })
   watch(sourceRevision, () => { sourceVersion++ }, { flush: 'sync' })
   // 用途随项目自动保存，单独编辑文字不需要重新截帧。
-  watch([path, sourceRevision, () => current()?.card.version, () => JSON.stringify(current()?.card.referenceFrameSettings,
-    (key, value) => key === 'instruction' ? undefined : value)], ([next], [prior]) => {
+  watch([path, sourceRevision, () => current()?.card.version, settingsWatchKey], ([next, nextRev, nextVer, nextSettings], [prior, priorRev, priorVer]) => {
     if (!next) return
-    if (next !== prior) { void refresh(); return }
+    if (next !== prior) { lastSyncedSettingsKey = ''; void refresh(); return }
+    if (nextRev === priorRev && nextVer === priorVer && nextSettings && nextSettings === lastSyncedSettingsKey) {
+      lastSyncedSettingsKey = ''
+      return
+    }
     queueRefresh()
   }, { immediate: true })
   onScopeDispose(reset)

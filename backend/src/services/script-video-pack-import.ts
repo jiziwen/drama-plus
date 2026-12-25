@@ -8,6 +8,7 @@ import { episodeAssetSourceDigest } from './script-video-episode-assets.js'
 import { reconcileImportedPackEpisodeAssets } from './script-video-pack-episode-assets.js'
 import { cardHasGeneratedVideo, mergeImportedEpisodeCards } from './script-video-pack-card-merge.js'
 import { createPackVideoImporter } from './script-video-pack-videos.js'
+import { inheritScriptVideoSubjectVoices } from './script-video-project-voices.js'
 import {
   applyPackVoiceFields,
   buildImportedPackCard,
@@ -390,6 +391,7 @@ export async function commitDramaPackImport(
         return target && (!target.baseAssetId || transfer.overwriteIds.has(target.id))
       }) : parsed.pack.assets
       linkPackBaseAssets(baseRows, packNameToId, project.assets, warnings)
+      project.assets = inheritScriptVideoSubjectVoices(project.assets)
       const isPureAssetStagePack = !transfer && parsed.pack.episodes.length === 0 && parsed.pack.assets.length > 0
       const linkedEpisodes = (transfer?.restoreLinks || isPureAssetStagePack)
         ? applyTransferLinks(project, parsed.pack, targets)

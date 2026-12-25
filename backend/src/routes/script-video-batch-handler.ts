@@ -19,6 +19,7 @@ import {
 } from '../services/script-video-scene-batch.js'
 import { ScriptVideoStoreError, type ScriptVideoJob, type ScriptVideoProject, type ScriptVideoStore } from '../services/script-video-store.js'
 import { hasScriptVideoPromptBody } from '../services/script-video-style.js'
+import { officialScriptVideoUrl } from '../services/script-video-versions.js'
 import { AUTO_BLOCKING_FRAME_ID } from '../utils/video-blocking-frame.js'
 import { resolveVideoCliAccountId } from '../services/video-cli-accounts.js'
 import { isVideoPromptMode, type ScriptVideoPromptMode } from '../services/video-prompt-mode.js'
@@ -99,6 +100,7 @@ export function registerScriptVideoSceneBatchRoutes(app: Hono, wiring: SceneBatc
       const model = body.model.trim()
       const requestedPromptMode = isVideoPromptMode(body.promptMode) ? body.promptMode : undefined
       const allowMissingReferences = body.allowMissingReferences === true
+      const skipCompleted = body.skipCompleted === true
       const requestId = body.requestId !== undefined ? String(body.requestId) : undefined
       if (requestId !== undefined && !wiring.isVideoRequestId(requestId)) {
         throw new ScriptVideoStoreError('视频请求标识无效')
@@ -167,12 +169,15 @@ export function registerScriptVideoSceneBatchRoutes(app: Hono, wiring: SceneBatc
       const planned = await wiring.store.mutateEpisode<{
         immediateEntries: QueuedSceneBatchEntry[]
         queuedFollowers: QueuedSceneBatchEntry[]
+        skippedCompleted: number
       }>(projectId, episodeId, (record) => {
         const episode = wiring.episodeOf(record.project, episodeId)
         const promptMode = wiring.projectVideoPromptMode(record.project, requestedPromptMode) ?? getVideoPromptMode()
         const cast = episode.production?.characters
         const stylePreset = episode.production?.stylePreset || record.project.settings?.stylePreset
         const epAssetIds = wiring.deliveryEpisodeAssetIds(record.project, episode)
+        const eligibleIds: string[] = []
+        let skippedCompleted = 0
 
         for (const cid of requestedIds) {
           wiring.queue.assertCanSubmit(projectId, episodeId, cid, session, requestId)
@@ -184,6 +189,10 @@ export function registerScriptVideoSceneBatchRoutes(app: Hono, wiring: SceneBatc
           const card = episode.cards.find((item: any) => item.id === cid)
           const spec = itemByCardId.get(cid)!
           if (!card) throw new ScriptVideoStoreError('分镜不存在', 404, 'NOT_FOUND')
+          if (skipCompleted && officialScriptVideoUrl(card)) {
+            skippedCompleted++
+            continue
+          }
           if (!card.manuallyAdded && !card.preservePromptFormat) wiring.requireStoryboardSource(episode)
           if (card.version !== spec.expectedCardVersion) {
             throw new ScriptVideoStoreError('分镜已更新，请刷新后重试', 409, 'CONFLICT')
@@ -239,9 +248,18 @@ export function registerScriptVideoSceneBatchRoutes(app: Hono, wiring: SceneBatc
               }
             }
           }
+          eligibleIds.push(cid)
         }
 
-        const chains = planEpisodeSameSceneChains(record.project, episodeId, requestedIds, record.jobs, nextEpHint)
+        if (!eligibleIds.length) {
+          return {
+            result: { immediateEntries: [], queuedFollowers: [], skippedCompleted },
+            recordChanged: false,
+            documentChanged: false,
+          }
+        }
+
+        const chains = planEpisodeSameSceneChains(record.project, episodeId, eligibleIds, record.jobs, nextEpHint)
         const immediateEntries: QueuedSceneBatchEntry[] = []
         const queuedFollowers: QueuedSceneBatchEntry[] = []
         episode.tasks ||= []
@@ -271,6 +289,8 @@ export function registerScriptVideoSceneBatchRoutes(app: Hono, wiring: SceneBatc
             wholeSeconds,
             requestId,
             session,
+            waitForCardId: step.waitForCardId,
+            waitForEpisodeId: step.waitForEpisodeId,
             project: record.project,
           })
           record.jobs.push(videoJob)
@@ -316,7 +336,7 @@ export function registerScriptVideoSceneBatchRoutes(app: Hono, wiring: SceneBatc
         }
 
         return {
-          result: { immediateEntries, queuedFollowers },
+          result: { immediateEntries, queuedFollowers, skippedCompleted },
           recordChanged: true,
           documentChanged: true,
         }
@@ -326,11 +346,14 @@ export function registerScriptVideoSceneBatchRoutes(app: Hono, wiring: SceneBatc
         wiring.queue.submitted(projectId, episodeId, cid, session, requestId)
       }
 
-      await wiring.coordinator.registerAndDispatchBatch(planned.immediateEntries, planned.queuedFollowers)
+      if (planned.immediateEntries.length || planned.queuedFollowers.length) {
+        await wiring.coordinator.registerAndDispatchBatch(planned.immediateEntries, planned.queuedFollowers)
+      }
 
       return created(c, {
         startedCount: planned.immediateEntries.length,
         queuedCount: planned.queuedFollowers.length,
+        skippedCompleted: planned.skippedCompleted,
         startedCardIds: planned.immediateEntries.map(e => e.cardId),
         queuedCardIds: planned.queuedFollowers.map(e => e.cardId),
       })

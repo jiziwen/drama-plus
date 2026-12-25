@@ -470,3 +470,92 @@ test('re-importing an episode pack preserves existing card IDs, generated videoU
     await fs.rm(dir, { recursive: true, force: true })
   }
 })
+
+test('same-subject sub-assets inherit primary voiceAudio on pack import and updateCharacterVoice without voiceProfile', async () => {
+  const dir = await fs.mkdtemp(path.join(os.tmpdir(), 'drama-pack-voice-inherit-'))
+  const store = new ScriptVideoStore(dir)
+  const uploadedFiles: string[] = []
+  try {
+    const project = await store.create('子资产声音继承测试')
+    const tinyMp3 = Buffer.from('ID3\x03\x00\x00\x00\x00\x00\x00\xff\xfb\x90\x00' + 'a'.repeat(64))
+    const pack: DramaPack = {
+      schema: 'drama-pack-v1',
+      assets: [
+        {
+          name: '十七_黑色夜行衣_带血迹',
+          kind: 'character',
+          assetIdentity: '十七｜黑色夜行衣_带血迹',
+          audioFile: 'audio/shiqi.mp3',
+          voiceMode: 'reference',
+        },
+        {
+          name: '十七_黑色夜行衣_重伤血迹',
+          kind: 'character',
+          assetIdentity: '十七｜黑色夜行衣_重伤血迹',
+          baseAssetName: '十七_黑色夜行衣_带血迹',
+        },
+        {
+          name: '十七_男扮女装',
+          kind: 'character',
+          assetIdentity: '十七｜男扮女装',
+        },
+        {
+          name: '十七_模型音造型',
+          kind: 'character',
+          assetIdentity: '十七｜模型音造型',
+          voiceMode: 'model',
+        },
+        {
+          name: '十七_群演替身',
+          kind: 'character',
+          isCrowd: true,
+          assetIdentity: '十七｜群演替身',
+        },
+      ],
+      episodes: [],
+    }
+    const zipBuffer = await buildZip([
+      { name: 'drama-pack.json', data: JSON.stringify(pack) },
+      { name: 'audio/shiqi.mp3', data: tinyMp3 },
+    ])
+    const parsedZip = await parseDramaPackUpload(zipBuffer, 'ep2-assets.zip')
+    const { project: imported } = await commitDramaPackImport(store, project.id, parsedZip)
+    const primary = imported.assets.find((a: any) => a.name === '十七_黑色夜行衣_带血迹')
+    const sub = imported.assets.find((a: any) => a.name === '十七_黑色夜行衣_重伤血迹')
+    const disguise = imported.assets.find((a: any) => a.name === '十七_男扮女装')
+    const modelOnly = imported.assets.find((a: any) => a.name === '十七_模型音造型')
+    const crowd = imported.assets.find((a: any) => a.name === '十七_群演替身')
+
+    assert.ok(primary?.voiceAudio?.url)
+    uploadedFiles.push(primary.voiceAudio.url.slice(1))
+    assert.equal(sub?.voiceAudio?.url, primary.voiceAudio.url, 'same-subject sub-asset must inherit primary voiceAudio')
+    assert.equal(sub?.voiceMode, 'reference')
+    assert.equal(disguise?.voiceAudio, undefined, 'disguise variant must not inherit undisguised voiceAudio')
+    assert.equal(modelOnly?.voiceAudio, undefined, 'explicit model voiceMode must not be overwritten')
+    assert.equal(crowd?.voiceAudio, undefined, 'crowd asset must not inherit voiceAudio')
+
+    // Updating voiceAudio on primary without voiceProfile must also propagate to same-subject sub-asset
+    const nextAudio = { url: '/static/uploads/shiqi-v2.mp3', name: 'shiqi-v2.mp3', mimeType: 'audio/mpeg' }
+    const updated = await store.updateCharacterVoice(
+      project.id,
+      imported.episodes[0]!.id,
+      primary.id,
+      null,
+      'voiceAudio',
+      primary.voiceAudio,
+      nextAudio,
+    )
+    const updatedPrimary = updated.assets.find((a: any) => a.id === primary.id)
+    const updatedSub = updated.assets.find((a: any) => a.id === sub.id)
+    const updatedDisguise = updated.assets.find((a: any) => a.id === disguise.id)
+    assert.equal(updatedPrimary?.voiceAudio?.url, nextAudio.url)
+    assert.equal(updatedSub?.voiceAudio?.url, nextAudio.url)
+    assert.equal(updatedDisguise?.voiceAudio, undefined)
+  } finally {
+    await store.close()
+    await fs.rm(dir, { recursive: true, force: true })
+    for (const rel of uploadedFiles) {
+      await fs.rm(getAbsolutePath(rel), { force: true }).catch(() => {})
+    }
+  }
+})

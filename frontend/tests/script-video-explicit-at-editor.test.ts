@@ -761,3 +761,70 @@ test('编辑区删除资产名前的 @ 后不会自动补回 @ 或强制跳光�
   const cards = nodes().filter(n => n.type === 'div' && String(n.props?.class ?? '').includes('sv-asset selected'))
   assert.equal(cards.length, 0)
 })
+
+test('直编模式编辑区高亮资产确认别名 @别名 并映射至主资产，且跳过跨资产重名歧义别名', () => {
+  const dungeonNight: preview.PreviewAsset = {
+    id: 'dungeon-night',
+    kind: 'scene',
+    name: '地牢最里间牢房_室内_夜',
+    aliases: ['地牢最里间牢房_室内_白天', '重名地牢'],
+    image: '/static/dungeon-night.png',
+  }
+  const otherScene: preview.PreviewAsset = {
+    id: 'other-scene',
+    kind: 'scene',
+    name: '偏殿_室内_夜',
+    aliases: ['重名地牢'],
+    image: '/static/other-scene.png',
+  }
+  const hero: preview.PreviewAsset = {
+    id: 'hero',
+    kind: 'character',
+    name: '十七_黑色夜行衣_重伤血迹',
+    image: '/static/hero.png',
+  }
+  const editableBody = '场景：@地牢最里间牢房_室内_白天\n人物：@十七_黑色夜行衣_重伤血迹\n模糊：@重名地牢'
+  const delivery: FinalPromptDelivery = {
+    source: 'preview',
+    prompt: '@图片1 地牢最里间牢房_室内_夜（场景布局），@图片2 十七_黑色夜行衣_重伤血迹（人物造型）\n\n场景：@图片1地牢最里间牢房_室内_白天\n人物：@图片2十七_黑色夜行衣_重伤血迹\n模糊：@重名地牢',
+    editableBody,
+    images: [
+      { index: 1, tag: '@图片1', key: 'image:dungeon-night', name: '地牢最里间牢房_室内_夜', url: dungeonNight.image },
+      { index: 2, tag: '@图片2', key: 'image:hero', name: '十七_黑色夜行衣_重伤血迹', url: hero.image },
+    ],
+    audios: [],
+    missingVoices: [],
+  }
+  const card: preview.PreviewCard = {
+    id: 'c-alias',
+    title: '别名片段',
+    summary: '',
+    duration: 28,
+    assetIds: ['dungeon-night', 'hero'],
+    shots: [],
+    prompt: editableBody,
+    status: 'draft',
+    version: 1,
+    combat: false,
+  }
+  const props = vue.reactive({
+    card,
+    assets: [dungeonNight, otherScene, hero],
+    tab: 'prompt' as const,
+    finalPrompt: { delivery },
+    promptMode: 'inline' as const,
+  })
+  const draw = component.default.setup(props, { expose() {}, emit() {} })
+  const nodes = () => flatten(draw({}, []))
+  const field = nodes().find(n => n.type === menu)
+  const ranges = field.props['resolve-preview-ranges'](editableBody) as Array<{ id: string; start: number; end: number }>
+
+  const matchedTokens = Array.from(ranges, r => [editableBody.slice(r.start, r.end), r.id])
+  assert.deepEqual(matchedTokens, [
+    ['@地牢最里间牢房_室内_白天', 'dungeon-night'],
+    ['@十七_黑色夜行衣_重伤血迹', 'hero'],
+  ])
+  // option 列表应把 aliases 透传给 MentionTextarea，支持输入别名搜索
+  const dungeonOpt = (field.props.options as Array<{ id: string; aliases?: string[] }>).find(o => o.id === 'dungeon-night')
+  assert.deepEqual(Array.from(dungeonOpt?.aliases ?? []), ['地牢最里间牢房_室内_白天', '重名地牢'])
+})

@@ -343,6 +343,8 @@ export async function handleSubmitMultiEpisodeVideoBatch(
           durationOverride: typeof durOverride === 'number' ? durOverride : undefined,
           wholeSeconds,
           session,
+          waitForCardId: step.waitForCardId,
+          waitForEpisodeId: step.waitForEpisodeId,
           project: record.project,
         })
         record.jobs.push(videoJob)

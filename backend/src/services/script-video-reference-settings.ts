@@ -28,6 +28,8 @@ export type ScriptVideoReferenceSettings = {
   tail?: ScriptVideoFrameChoice
   /** One entry per light range, keyed by its one-based starting shot. */
   lighting?: Record<string, ScriptVideoFrameChoice>
+  /** 用户移除自动截取的上段同场景尾帧后，记录对应的上段成片地址，避免反复自动复活。 */
+  autoBlockingDismissed?: string
 }
 
 export type ScriptVideoReferenceFrameRow = {
@@ -83,7 +85,7 @@ export function scriptVideoReferenceImageUrl(value: unknown) {
 export function scriptVideoReferenceSettings(input: unknown): ScriptVideoReferenceSettings | undefined {
   if (input === undefined) return undefined
   const invalid = () => { throw new Error('分镜参考帧设置无效') }
-  if (!object(input) || Object.keys(input).some(key => !['tail', 'lighting', 'frames'].includes(key))) return invalid()
+  if (!object(input) || Object.keys(input).some(key => !['tail', 'lighting', 'frames', 'autoBlockingDismissed'].includes(key))) return invalid()
 
   const choice = (value: unknown): ScriptVideoFrameChoice => {
     if (!object(value)) return invalid()
@@ -129,8 +131,16 @@ export function scriptVideoReferenceSettings(input: unknown): ScriptVideoReferen
       frames[id] = { ...frame, instruction }
     }
   }
-  if (!tail && !Object.keys(lighting).length && !Object.keys(frames).length) return undefined
-  return { ...(tail && { tail }), ...(Object.keys(lighting).length && { lighting }), ...(Object.keys(frames).length && { frames }) }
+  const autoBlockingDismissed = input.autoBlockingDismissed === undefined
+    ? undefined
+    : (scriptVideoReferenceSourceUrl(input.autoBlockingDismissed) ?? invalid())
+  if (!tail && !Object.keys(lighting).length && !Object.keys(frames).length && !autoBlockingDismissed) return undefined
+  return {
+    ...(tail && { tail }),
+    ...(Object.keys(lighting).length && { lighting }),
+    ...(Object.keys(frames).length && { frames }),
+    ...(autoBlockingDismissed && { autoBlockingDismissed }),
+  }
 }
 
 export function validScriptVideoFrameId(id: unknown): id is string {
@@ -151,9 +161,16 @@ export function updateScriptVideoReferenceChoice(
     const id = reference.frameId
     if (!validScriptVideoFrameId(id)) throw new Error('参考帧编号无效')
     const frames = { ...settings?.frames }
-    if (choice?.mode === 'manual' || choice?.mode === 'image') frames[id] = { ...choice,
-      instruction: reference.instruction ?? frames[id]?.instruction ?? DEFAULT_FRAME_INSTRUCTION }
-    else delete frames[id]
+    const previous = frames[id]
+    if (choice?.mode === 'manual' || choice?.mode === 'image') {
+      frames[id] = { ...choice, instruction: reference.instruction ?? frames[id]?.instruction ?? DEFAULT_FRAME_INSTRUCTION }
+      if (id === 'frame-auto-blocking') delete next.autoBlockingDismissed
+    } else {
+      delete frames[id]
+      if (id === 'frame-auto-blocking' && previous?.mode === 'manual') {
+        next.autoBlockingDismissed = previous.videoUrl
+      }
+    }
     if (Object.keys(frames).length) next.frames = frames
     else delete next.frames
   } else if (reference.kind === 'tail') {
@@ -166,5 +183,5 @@ export function updateScriptVideoReferenceChoice(
     if (Object.keys(lighting).length) next.lighting = lighting
     else delete next.lighting
   }
-  return next.tail || next.lighting || next.frames ? next : undefined
+  return next.tail || next.lighting || next.frames || next.autoBlockingDismissed ? next : undefined
 }

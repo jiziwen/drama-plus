@@ -455,25 +455,50 @@ watch(() => [props.options, props.previewOnHover], () => {
   else preview.value.option = option
 })
 
-// 可引用名（按长度降序，保证最长匹配优先）及其分组样式（kind code 判断）
-const mentionNames = computed(() => {
+// 可引用名（按长度降序，保证最长匹配优先）及其分组样式（kind code 判断）与所属选项下标
+const mentionEntries = computed(() => {
   const seen = new Map()
-  const addForm = (form, group) => {
-    if (form && !seen.has(form)) seen.set(form, group)
+  const addForm = (form, group, index) => {
+    if (form && !seen.has(form)) seen.set(form, { group, index })
   }
-  for (const o of props.options) {
-    if (!o.value || o.previewOnly) continue
-    const group = mentionTokenGroup(o.kind)
-    addForm(o.value, group)
-    addForm(o.value.replace(/\(/gu, '（').replace(/\)/gu, '）'), group)
-    addForm(o.value.replace(/（/gu, '(').replace(/）/gu, ')'), group)
-    if (!/[-_－＿]\d+$/u.test(o.value)) {
-      addForm(o.value.replace(/[-－·・]/gu, '_'), group)
-      addForm(o.value.replace(/[_＿·・]/gu, '-'), group)
+  const addVariants = (raw, group, index, collector) => {
+    collector(raw, group, index)
+    collector(raw.replace(/\(/gu, '（').replace(/\)/gu, '）'), group, index)
+    collector(raw.replace(/（/gu, '(').replace(/）/gu, ')'), group, index)
+    if (!/[-_－＿]\d+$/u.test(raw)) {
+      collector(raw.replace(/[-－·・]/gu, '_'), group, index)
+      collector(raw.replace(/[_＿·・]/gu, '-'), group, index)
     }
+  }
+  for (let i = 0; i < props.options.length; i++) {
+    const o = props.options[i]
+    if (!o.value || o.previewOnly) continue
+    addVariants(o.value, mentionTokenGroup(o.kind), i, addForm)
+  }
+  const aliasSeen = new Map()
+  const ambiguous = new Set()
+  const addAliasForm = (form, group, index) => {
+    if (!form || seen.has(form)) return
+    const prev = aliasSeen.get(form)
+    if (prev && prev.index !== index) ambiguous.add(form)
+    else aliasSeen.set(form, { group, index })
+  }
+  for (let i = 0; i < props.options.length; i++) {
+    const o = props.options[i]
+    if (!o.value || o.previewOnly || !Array.isArray(o.aliases) || !o.aliases.length) continue
+    const group = mentionTokenGroup(o.kind)
+    for (const rawAlias of o.aliases) {
+      const alias = typeof rawAlias === 'string' ? rawAlias.trim() : ''
+      if (!alias) continue
+      addVariants(alias, group, i, addAliasForm)
+    }
+  }
+  for (const [form, entry] of aliasSeen) {
+    if (!ambiguous.has(form) && !seen.has(form)) seen.set(form, entry)
   }
   return [...seen.entries()].sort((a, b) => b[0].length - a[0].length)
 })
+const mentionNames = computed(() => mentionEntries.value.map(([name, entry]) => [name, entry.group]))
 
 function escapeHtml(s) {
   return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
@@ -539,13 +564,14 @@ const highlightedHtml = computed(() => {
       last = hit.end
     }
   } else if (re) {
-    const groupOf = Object.fromEntries(mentionNames.value)
+    const entryOf = Object.fromEntries(mentionEntries.value)
     for (const match of text.value.matchAll(re)) {
       // An unimported costume suffix must not preview a different base asset.
       if (/[A-Za-z0-9_-]/u.test(text.value[match.index + match[0].length] || '')) continue
       const matchEnd = match.index + match[0].length
+      const matched = entryOf[match[1]]
       html += renderTextWithSearch(text.value, last, match.index, searchHits)
-      html += `<span class="mention-token" data-reference-asset-kind="${groupOf[match[1]]}" data-mention-index="${indexOf.get(match[1])}">${renderTextWithSearch(text.value, match.index, matchEnd, searchHits)}</span>`
+      html += `<span class="mention-token" data-reference-asset-kind="${matched?.group ?? 'role'}" data-mention-index="${matched?.index ?? indexOf.get(match[1])}">${renderTextWithSearch(text.value, match.index, matchEnd, searchHits)}</span>`
       last = matchEnd
     }
   }
@@ -593,7 +619,7 @@ const normMentionQuery = s => String(s || '').normalize('NFKC').toLowerCase().re
 const optionType = opt => opt.audioNumber ? `音频${opt.audioNumber}` : opt.group
 const matchesOption = (option, query) => {
   const nq = normMentionQuery(query)
-  return [option.value, option.label, optionType(option)]
+  return [option.value, option.label, optionType(option), ...(Array.isArray(option.aliases) ? option.aliases : [])]
     .some(value => normMentionQuery(value).includes(nq))
 }
 const filteredOptions = computed(() => {

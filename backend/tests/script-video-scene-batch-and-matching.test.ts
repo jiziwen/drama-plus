@@ -183,6 +183,40 @@ test('后端同场景串行排队 + 跨场景并行 + 自动截取非黑屏全�
   ])
   assert.equal(pickBestNonBlackTailFrameIndex(syntheticFrames), 1, 'must skip black & fading frames and pick settled panoramic frame 1')
 
+  // Limited-range black tail (RGB = 18) with no visible highlights must still be skipped
+  const limitedRangeBlackTail = Buffer.concat([
+    Buffer.alloc(frameBytes, 150),
+    Buffer.alloc(frameBytes, 150),
+    Buffer.alloc(frameBytes, 18),
+    Buffer.alloc(frameBytes, 18),
+  ])
+  assert.equal(pickBestNonBlackTailFrameIndex(limitedRangeBlackTail), 1, 'must skip limited-range black tail frames')
+
+  // Bright close-up hard-cutting into a settled low-key dark night panorama (meanLuma ~ 20, localized lamp/subject highlights)
+  const makeNightPanoramaFrame = () => {
+    const buf = Buffer.alloc(frameBytes, 12)
+    const pixelCount = 48 * 32
+    const litCount = Math.floor(pixelCount * 0.18)
+    for (let i = 0; i < litCount; i++) {
+      buf[i * 3] = 95
+      buf[i * 3 + 1] = 95
+      buf[i * 3 + 2] = 95
+    }
+    return buf
+  }
+  const brightCutToNightPanorama = Buffer.concat([
+    Buffer.alloc(frameBytes, 55),
+    Buffer.alloc(frameBytes, 55),
+    Buffer.alloc(frameBytes, 55),
+    Buffer.alloc(frameBytes, 55),
+    ...Array.from({ length: 10 }, () => makeNightPanoramaFrame()),
+  ])
+  assert.equal(
+    pickBestNonBlackTailFrameIndex(brightCutToNightPanorama),
+    12,
+    'must pick settled dark night panoramic tail frame instead of stepping back across hard cut into bright close-up',
+  )
+
   const { STORAGE_ROOT } = await import('../src/utils/paths.js')
   const videosDir = path.join(STORAGE_ROOT, 'videos')
   const uploadsDir = path.join(STORAGE_ROOT, 'uploads')

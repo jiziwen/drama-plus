@@ -2,7 +2,7 @@ import { randomUUID } from 'node:crypto'
 import { extractVideoReferenceFrame } from '../utils/video-reference-frame.js'
 import {
   AUTO_BLOCKING_FRAME_ID,
-  AUTO_BLOCKING_FRAME_INSTRUCTION,
+  resolveAutoBlockingFrameInstruction,
   selectNonBlackPanoramicTailTimestamp,
 } from '../utils/video-blocking-frame.js'
 import { resolveScriptVideoCardDuration, scriptVideoModelDuration } from './script-video-capabilities.js'
@@ -129,26 +129,35 @@ export function createSceneBatchCoordinator(deps: SceneBatchCoordinatorDeps) {
           currentJob.status = 'failed'
           currentJob.code = 'NOT_FOUND'
           currentJob.error = '分镜已被删除'
+          currentJob.videoWaitingForCardId = undefined
+          currentJob.videoWaitingForEpisodeId = undefined
           return { result: null, recordChanged: true }
         }
 
+        currentJob.status = 'running'
+        currentJob.videoWaitingForCardId = undefined
+        currentJob.videoWaitingForEpisodeId = undefined
+        currentJob.updatedAt = new Date().toISOString()
+
         let documentChanged = false
-        if (autoFrameChoice) {
+        if (autoFrameChoice && card.referenceFrameSettings?.autoBlockingDismissed !== autoFrameChoice.videoUrl) {
           const prevSettings = card.referenceFrameSettings ?? {}
-          card.referenceFrameSettings = {
+          const nextSettings = {
             ...prevSettings,
             frames: {
               ...(prevSettings.frames ?? {}),
               [AUTO_BLOCKING_FRAME_ID]: {
-                mode: 'manual',
+                mode: 'manual' as const,
                 videoUrl: autoFrameChoice.videoUrl,
                 seconds: autoFrameChoice.seconds,
                 sourceCardId: autoFrameChoice.sourceCardId,
                 ...(autoFrameChoice.sourceEpisodeId && { sourceEpisodeId: autoFrameChoice.sourceEpisodeId }),
-                instruction: AUTO_BLOCKING_FRAME_INSTRUCTION,
+                instruction: resolveAutoBlockingFrameInstruction(prevSettings.frames?.[AUTO_BLOCKING_FRAME_ID]?.instruction),
               },
             },
           }
+          delete nextSettings.autoBlockingDismissed
+          card.referenceFrameSettings = nextSettings
           documentChanged = true
         }
 
@@ -168,7 +177,7 @@ export function createSceneBatchCoordinator(deps: SceneBatchCoordinatorDeps) {
             continuationSource,
             lightingPlan,
           },
-          recordChanged: documentChanged,
+          recordChanged: true,
           documentChanged,
         }
       }, Boolean(autoFrameChoice?.sourceEpisodeId))
@@ -408,7 +417,18 @@ export function createSceneBatchCoordinator(deps: SceneBatchCoordinatorDeps) {
         await advanceEpisodeQueue(projectId, epId)
       }
     },
-    onEpisodeCanceled: (projectId: string, episodeId: string) => {
+    listQueuedCardIds: (projectId: string, episodeId: string): string[] => {
+      const ids = new Set<string>()
+      for (const w of waitingByJobId.values()) {
+        if (w.projectId === projectId && w.episodeId === episodeId) ids.add(w.cardId)
+      }
+      return [...ids]
+    },
+    onEpisodeCanceled: (projectId: string, episodeId: string, canceledJobIds?: readonly string[]) => {
+      if (canceledJobIds?.length) {
+        for (const jobId of canceledJobIds) waitingByJobId.delete(jobId)
+        ensureTicker()
+      }
       const epIds = new Set<string>([episodeId])
       for (const w of waitingByJobId.values()) {
         if (w.projectId === projectId && w.waitForEpisodeId === episodeId) {
@@ -430,6 +450,8 @@ export function createSceneBatchCoordinator(deps: SceneBatchCoordinatorDeps) {
       wholeSeconds?: boolean
       requestId?: string
       session?: string | null
+      waitForCardId?: string | null
+      waitForEpisodeId?: string
       project: ScriptVideoProject
     }): ScriptVideoJob => {
       const time = new Date().toISOString()
@@ -450,6 +472,8 @@ export function createSceneBatchCoordinator(deps: SceneBatchCoordinatorDeps) {
         videoProvider: params.provider,
         videoPromptMode: params.promptMode,
         videoDuration,
+        ...(params.waitForCardId ? { videoWaitingForCardId: params.waitForCardId } : {}),
+        ...(params.waitForEpisodeId ? { videoWaitingForEpisodeId: params.waitForEpisodeId } : {}),
         action: 'video',
         status: 'queued',
         createdAt: time,

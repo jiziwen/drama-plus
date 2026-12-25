@@ -6,8 +6,18 @@ import { extractVideoReferenceFrame, probePlaybackEnd } from './video-reference-
 
 export const AUTO_BLOCKING_FRAME_ID = 'frame-auto-blocking'
 
-export const AUTO_BLOCKING_FRAME_INSTRUCTION =
+export const LEGACY_AUTO_BLOCKING_FRAME_INSTRUCTION =
   '为上一段同场景收尾实拍全景站位参考图：严格沿用图中的空间朝向、各人物相对左右站位、服装道具状态与现场光影衔接（严禁越轴或人物站位突变），本段开场景别与机位运动按本段分镜执行。'
+
+export const AUTO_BLOCKING_FRAME_INSTRUCTION =
+  '为上一段同场景收尾实拍全景站位参考图：仅用于锁定本段开场首镜的人物初始相对站位、姿态、服装道具状态与现场光影基调；本段后续镜头的机位变化、人物转身离场、反打换向或跨场景切换一律按各镜分镜描述执行，严禁将本图背景墙面陈设强行套用到后续反打或异场镜头。'
+
+export function resolveAutoBlockingFrameInstruction(existing?: string): string {
+  if (!existing || existing === LEGACY_AUTO_BLOCKING_FRAME_INSTRUCTION) {
+    return AUTO_BLOCKING_FRAME_INSTRUCTION
+  }
+  return existing
+}
 
 const SAMPLE_WIDTH = 48
 const SAMPLE_HEIGHT = 32
@@ -25,6 +35,7 @@ function computeFrameMetrics(frame: Buffer): { isBlackOrBlank: boolean; meanLuma
   const insetY = 4
   let dark = 0
   let light = 0
+  let visible = 0
   let lumaSum = 0
   let count = 0
   for (let y = insetY; y < SAMPLE_HEIGHT - insetY; y++) {
@@ -36,6 +47,7 @@ function computeFrameMetrics(frame: Buffer): { isBlackOrBlank: boolean; meanLuma
       const maxCh = Math.max(r, g, b)
       const minCh = Math.min(r, g, b)
       if (maxCh < 36) dark++
+      if (maxCh >= 42) visible++
       if (minCh > 235) light++
       lumaSum += 0.299 * r + 0.587 * g + 0.114 * b
       count++
@@ -43,9 +55,9 @@ function computeFrameMetrics(frame: Buffer): { isBlackOrBlank: boolean; meanLuma
   }
   const meanLuma = count > 0 ? lumaSum / count : 0
   const isBlackOrBlank = count === 0
-    || dark >= count * 0.85
     || light >= count * 0.92
-    || meanLuma < 22
+    || (meanLuma < 9 && visible < count * 0.015)
+    || (dark >= count * 0.985 && visible < count * 0.005)
   return { isBlackOrBlank, meanLuma }
 }
 
@@ -65,26 +77,57 @@ export function pickBestNonBlackTailFrameIndex(buf: Buffer): number {
   }
   const frames: Buffer[] = []
   const metrics: Array<{ isBlackOrBlank: boolean; meanLuma: number }> = []
-  let peakLuma = 0
+  let lastValidIdx = -1
   for (let i = 0; i < frameCount; i++) {
     const f = buf.subarray(i * FRAME_BYTES, (i + 1) * FRAME_BYTES)
     const m = computeFrameMetrics(f)
     frames.push(f)
     metrics.push(m)
+    if (!m.isBlackOrBlank) lastValidIdx = i
+  }
+  if (lastValidIdx < 0) return -1
+
+  // Detect the last hard cut into a settled non-fading tail shot so dark wide shots
+  // never step back across a cut into a brighter preceding close-up.
+  let shotStartIdx = 0
+  for (let c = lastValidIdx; c >= 1; c--) {
+    const cutDiff = frameDiff(frames[c - 1]!, frames[c]!)
+    if (cutDiff < 14) continue
+    const tailLen = lastValidIdx - c + 1
+    if (tailLen < 3) continue
+    let tailPeak = 0
+    let stablePairs = 0
+    for (let k = c; k <= lastValidIdx; k++) {
+      const m = metrics[k]!
+      if (!m.isBlackOrBlank && m.meanLuma > tailPeak) tailPeak = m.meanLuma
+      if (k > c && !m.isBlackOrBlank && !metrics[k - 1]!.isBlackOrBlank && frameDiff(frames[k - 1]!, frames[k]!) < 8) {
+        stablePairs++
+      }
+    }
+    const endLuma = metrics[lastValidIdx]!.meanLuma
+    if (tailPeak > 0 && stablePairs >= 2 && endLuma >= tailPeak * 0.75) {
+      shotStartIdx = c
+      break
+    }
+  }
+
+  let peakLuma = 0
+  for (let i = shotStartIdx; i <= lastValidIdx; i++) {
+    const m = metrics[i]!
     if (!m.isBlackOrBlank && m.meanLuma > peakLuma) peakLuma = m.meanLuma
   }
   if (peakLuma <= 0) return -1
 
   const fadeThreshold = peakLuma * 0.65
-  const startIdx = frameCount >= 4 ? frameCount - 2 : frameCount - 1
+  const startIdx = frameCount >= 4 ? Math.min(lastValidIdx, frameCount - 2) : lastValidIdx
   let bestIdx = -1
   let fallbackNonBlackIdx = -1
 
-  for (let i = startIdx; i >= 0; i--) {
+  for (let i = Math.max(shotStartIdx, startIdx); i >= shotStartIdx; i--) {
     const m = metrics[i]!
     if (m.isBlackOrBlank || m.meanLuma < fadeThreshold) continue
     if (fallbackNonBlackIdx < 0) fallbackNonBlackIdx = i
-    const prevDiff = i > 0 ? frameDiff(frames[i - 1]!, frames[i]!) : 0
+    const prevDiff = i > shotStartIdx ? frameDiff(frames[i - 1]!, frames[i]!) : 0
     if (prevDiff < 18) {
       bestIdx = i
       break

@@ -462,6 +462,7 @@
             @cancel-revision="cancelTextGeneration"
             @consume-restored-revision="clearRestoredRevision"
             :running="selectedVideoRunning"
+            :queued="selectedCardQueued"
             :can-cancel-video="canCancelSelectedVideo"
             :canceling-video="selectedVideoCanceling"
             @update="updateCard"
@@ -590,17 +591,25 @@
             </div>
           </details>
           <div class="vp-inspector-actions">
-            <button v-if="videoRequestPending || videoCanceling" class="btn vp-wide" type="button" :disabled="videoCanceling" @click="cancelVideoGeneration()">
-              <X :size="13" />{{ videoCanceling ? '正在取消…' : '取消本集视频生成' }}
-            </button>
-            <button v-else
+            <button
+              v-if="episodeHasActiveVideo"
               class="btn vp-wide"
               type="button"
-              :disabled="!cards.length || running || !!activeCardIds.length || batchVideoBlocked || frameEditor.changing.value"
-              :aria-describedby="batchVideoBlocked ? 'vp-episode-checks-summary' : undefined"
-              @click="requestVideoGeneration(cards.map(card => card.id))"
+              :disabled="videoCanceling"
+              @click="cancelVideoGeneration()"
             >
-              <Layers :size="13" />批量生成视频
+              <X :size="13" />{{ videoCanceling ? '正在取消…' : activeVideoTotalCount > 0 ? `取消本集视频生成（${activeVideoTotalCount} 段）` : '取消本集视频生成' }}
+            </button>
+            <button
+              v-if="!episodeHasActiveVideo || pendingBatchVideoCards.length > 0"
+              class="btn vp-wide"
+              type="button"
+              :disabled="!pendingBatchVideoCards.length || videoRequestPending || videoCanceling || batchVideoBlocked || frameEditor.changing.value"
+              :title="!pendingBatchVideoCards.length && officialVideoCount > 0 ? '本集分镜均已生成成片；如需重抽单段，请选中该段后点击「生成视频」，或使用下方「多集批量生成视频」选择重抽全部' : undefined"
+              :aria-describedby="batchVideoBlocked ? 'vp-episode-checks-summary' : undefined"
+              @click="requestVideoGeneration(pendingBatchVideoCards.map(card => card.id), { skipCompleted: true, useSceneBatch: true })"
+            >
+              <Layers :size="13" />{{ batchVideoButtonLabel }}
             </button>
             <button
               v-if="currentProject.episodes.length > 0"
@@ -621,6 +630,8 @@
             <strong>分镜片段</strong>
             <span>{{ cards.length }} 段 / {{ totalDuration }} 秒</span>
             <span class="vp-rail-ready">{{ officialVideoCount }} 段已就绪</span>
+            <span v-if="generatingVideoCount" class="vp-rail-generating">{{ generatingVideoCount }} 段生成中</span>
+            <span v-if="queuedVideoCount" class="vp-rail-queued">{{ queuedVideoCount }} 段排队中</span>
             <template v-if="canScrollLeft || canScrollRight">
               <button
                 type="button" class="btn vp-rail-arrow" :aria-controls="segmentTrackId"
@@ -700,7 +711,7 @@
               <button
                 type="button"
                 class="vp-segment-upload"
-                :disabled="!canEditSharedProject || busy || videoRequestPending || status === 'generating' || uploadingCardVideoId === card.id"
+                :disabled="!canEditSharedProject || busy || videoRequestPending || status === 'generating' || status === 'queued' || uploadingCardVideoId === card.id"
                 :aria-label="`${playable ? '替换' : '上传'}第 ${number} 段 ${card.title} 视频`"
                 :title="playable ? '替换视频' : '上传视频'"
                 @click.stop="triggerCardVideoUpload(card)"
@@ -711,7 +722,7 @@
               <button
                 type="button"
                 class="vp-segment-delete"
-                :disabled="busy || videoRequestPending || status === 'generating'"
+                :disabled="busy || videoRequestPending || status === 'generating' || status === 'queued'"
                 :aria-label="`删除第 ${number} 段 ${card.title}`"
                 title="删除片段"
                 @click="openSegmentDeletion(card)"
@@ -2281,6 +2292,18 @@ import {
   type ScriptVideoAssetExtractionTemplate,
 } from '../../../../backend/src/services/script-video-asset-extraction-mode'
 import { latestScriptVideoTaskUrls, officialScriptVideoUrl } from '../../../../backend/src/services/script-video-versions'
+import {
+  buildSharedEpisodeActivity,
+  clearCanceledFromActivity,
+  collectCardActiveVideoJobIds,
+  collectEpisodeActiveVideoJobIds,
+  createEmptySharedEpisodeActivity,
+  mergeBatchResponseIntoActivity,
+  resolveBatchVideoButtonLabel,
+  resolvePendingBatchVideoCards,
+  resolveSegmentVideoDisplayStatus,
+  type SharedEpisodeActivityState,
+} from '~/utils/scriptVideoBatchStatus'
 import { AICOST_VIDEO_RATIOS, aicostVideoModelCapabilities } from '../../../../backend/src/services/aicost-video-models'
 import { seedanceModelLimits } from '../../../../backend/src/services/seedance-models'
 import { scriptVideoAssetBindingIssues } from '../../../../backend/src/services/script-video-asset-bindings'
@@ -4763,7 +4786,7 @@ function sameProjectSnapshotQuick(previous: PreviewProject, remote: PreviewProje
         a.baseAssetId !== b.baseAssetId ||
         a.voiceMode !== b.voiceMode || a.voiceAudio?.url !== b.voiceAudio?.url ||
         a.assetIdentity !== b.assetIdentity || a.imageGenerationStatus !== b.imageGenerationStatus ||
-        (a.aliases?.length ?? 0) !== (b.aliases?.length ?? 0) ||
+        (a.aliases?.join('\x1f') ?? '') !== (b.aliases?.join('\x1f') ?? '') ||
         (a.sourceEpisodes?.length ?? 0) !== (b.sourceEpisodes?.length ?? 0)) return false
   }
   if (previous.settings?.defaultVideoResolution !== remote.settings?.defaultVideoResolution ||
@@ -6876,15 +6899,17 @@ function addCard() {
 }
 const processingSegmentIds = computed(() => new Set(tasks.value.filter(task => task.status === 'processing').map(task => task.cardId)))
 function segmentDisplayStatus(card: PreviewCard) {
-  if (queuedCardIds.value.includes(card.id)) return 'queued'
-  if (activeCardIds.value.includes(card.id) || processingSegmentIds.value.has(card.id)) return 'generating'
-  const pending = videoRunForCard(episodeKey.value, card.id)?.cardStatuses.get(card.id)
-  if (pending) return pending
-  if (segmentPlayback.value.get(card.id)?.kind === 'previous') return 'previous'
   const latest = latestTaskByCard.value.get(card.id)
-  if (card.status !== 'ready' && isVideoDeliveryRecovery(latest)) return 'awaitingResult'
-  if ((latest?.status === 'failed' || latest?.status === 'canceled') && card.status !== 'ready') return latest.status
-  return card.status
+  return resolveSegmentVideoDisplayStatus({
+    card,
+    queuedCardIds: queuedCardIds.value,
+    activeCardIds: activeCardIds.value,
+    processingSegmentIds: processingSegmentIds.value,
+    runStatus: videoRunForCard(episodeKey.value, card.id)?.cardStatuses.get(card.id),
+    playbackKind: segmentPlayback.value.get(card.id)?.kind,
+    latestTaskStatus: latest?.status,
+    isDeliveryRecovery: isVideoDeliveryRecovery(latest),
+  })
 }
 
 const pendingSegmentDeletion = ref<{ scope: string; id: string; title: string }>()
@@ -6899,7 +6924,8 @@ async function confirmSegmentDeletion() {
   const card = cards.value[index]
   const project = currentProject.value
   const episode = currentEpisode.value
-  if (!card || segmentDisplayStatus(card) === 'generating' || !isSelectedEpisode(project.id, episode.id)) return
+  const segStatus = card ? segmentDisplayStatus(card) : ''
+  if (!card || segStatus === 'generating' || segStatus === 'queued' || !isSelectedEpisode(project.id, episode.id)) return
   const selected = selectedCardId.value === card.id
   const neighbor = cards.value[index + 1] || cards.value[index - 1]
   removeCard(card.id)
@@ -7031,6 +7057,9 @@ const segmentRailItems = computed(() => cards.value.map((card, index) => {
     description: `第 ${number} 段 ${card.title}，${card.duration} 秒，${card.shots.length} 镜，${label}`,
   }
 }))
+const generatingVideoCount = computed(() => segmentRailItems.value.filter(item => item.status === 'generating').length)
+const queuedVideoCount = computed(() => segmentRailItems.value.filter(item => item.status === 'queued').length)
+const activeVideoTotalCount = computed(() => generatingVideoCount.value + queuedVideoCount.value)
 const canScrollLeft = ref(false)
 const canScrollRight = ref(false)
 function updateSegmentRailEdges() {
@@ -7103,6 +7132,8 @@ type VideoGenerationRequest = {
   promptMode: ScriptVideoPromptMode
   allowMissingReferences: boolean
   forceRegenerate?: boolean
+  skipCompleted?: boolean
+  useSceneBatch?: boolean
 }
 const pendingVideoRetry = ref<(VideoGenerationRequest & { jobs: Map<string, string> }) | null>(null)
 const { activeVideoRequests, activeVideoRuns, videoRunForCard, startVideoRun, finishVideoRun, enqueueVideoSubmission } = useScriptVideoRuns(episodeKey)
@@ -7124,9 +7155,30 @@ const selectedVideoTask = computed(() => {
 })
 const selectedVideoRun = computed(() => videoRunForCard(episodeKey.value, selectedCardId.value))
 const selectedVideoCanceling = computed(() => videoCanceling.value || cancelingVideo.value.has(`${episodeKey.value}/${selectedCardId.value}`))
+const selectedCardQueued = computed(() => selectedCard.value ? segmentDisplayStatus(selectedCard.value) === 'queued' : false)
+const selectedCardActiveJobIds = computed(() =>
+  selectedCardId.value ? collectCardActiveVideoJobIds(selectedCardId.value, tasks.value, sharedActivity.value, episodeKey.value) : [],
+)
+const activeEpisodeVideoJobIds = computed(() =>
+  collectEpisodeActiveVideoJobIds(tasks.value, sharedActivity.value, episodeKey.value),
+)
+const episodeHasActiveVideo = computed(() =>
+  videoRequestPending.value
+  || videoCanceling.value
+  || activeCardIds.value.length > 0
+  || queuedCardIds.value.length > 0
+  || activeEpisodeVideoJobIds.value.length > 0
+  || processingSegmentIds.value.size > 0,
+)
 const selectedVideoRunning = computed(() => !!selectedVideoRun.value || selectedVideoCanceling.value ||
-  activeCardIds.value.includes(selectedCardId.value) || tasks.value.some(task => task.cardId === selectedCardId.value && task.status === 'processing'))
-const canCancelSelectedVideo = computed(() => !!selectedVideoTask.value || selectedVideoRun.value?.cardIds.length === 1 || selectedVideoCanceling.value)
+  activeCardIds.value.includes(selectedCardId.value) || queuedCardIds.value.includes(selectedCardId.value) ||
+  tasks.value.some(task => task.cardId === selectedCardId.value && task.status === 'processing'))
+const canCancelSelectedVideo = computed(() =>
+  !!selectedVideoTask.value
+  || selectedCardActiveJobIds.value.length > 0
+  || selectedVideoRun.value?.cardIds.length === 1
+  || selectedVideoCanceling.value,
+)
 async function cancelVideoGeneration(task?: Task, cardId?: string) {
   const projectId = currentProject.value.id, episodeId = currentEpisode.value.id
   const scope = `${projectId}/${episodeId}`
@@ -7134,27 +7186,40 @@ async function cancelVideoGeneration(task?: Task, cardId?: string) {
   const key = targetCardId ? `${scope}/${targetCardId}` : scope
   if (cancelingVideo.value.has(key) || videoCanceling.value || !isSelectedEpisode(projectId, episodeId)) return
   const runs = task ? [] : activeVideoRuns.value.filter(run => !cardId || run.cardIds.length === 1 && run.cardIds[0] === cardId)
-  if (!task && !runs.length) return
+  const targetJobIds = targetCardId
+    ? [...new Set([
+        ...(task?.id ? [task.id] : []),
+        ...collectCardActiveVideoJobIds(targetCardId, tasks.value, sharedActivity.value, scope),
+      ])]
+    : collectEpisodeActiveVideoJobIds(tasks.value, sharedActivity.value, scope)
+  const wasSelectedQueued = Boolean(targetCardId && targetCardId === selectedCardId.value && selectedCardQueued.value)
+  if (!runs.length && !targetJobIds.length) return
   cancelingVideo.value.add(key)
   for (const run of runs) run.controller.abort()
   try {
     const cancel = (target: { jobIds?: string[]; requestId?: string }) =>
       scriptVideoRequest<{ canceled: number; upstreamUnconfirmed: number }>(
         `/projects/${projectId}/episodes/${episodeId}/video-cancel`, 'POST',
-        { ...target, ...(cardId && { cardId }) },
+        { ...target, ...(targetCardId && { cardId: targetCardId }) },
       )
-    const results = await Promise.allSettled(task ? [cancel({ jobIds: [task.id] })] : runs.map(async run => {
+    const calls: Array<Promise<{ canceled: number; upstreamUnconfirmed: number }>> = runs.map(async run => {
       const result = await cancel({ requestId: run.id })
       finishVideoRun(run)
       return result
-    }))
+    })
+    if (targetJobIds.length) {
+      calls.push(cancel({ jobIds: targetJobIds }))
+    }
+    const results = await Promise.allSettled(calls)
+    sharedActivity.value = clearCanceledFromActivity(sharedActivity.value, scope, targetCardId)
     await refreshProject(projectId, episodeId).catch(() =>
       toast.error('取消请求已处理，任务列表加载失败。刷新页面可查看最新状态。'),
     )
+    if (isSelectedEpisode(projectId, episodeId)) requestActivityRefresh?.()
     const failure = results.find(result => result.status === 'rejected')
     if (failure) throw failure.reason
     if (results.some(result => result.status === 'fulfilled' && result.value.upstreamUnconfirmed)) toast.info('已停止站内等待。未确认服务商已取消，可能仍在生成或已计费。')
-    else if (runs.length || results.some(result => result.status === 'fulfilled' && result.value.canceled)) toast.info('视频生成已取消')
+    else if (runs.length || results.some(result => result.status === 'fulfilled' && result.value.canceled)) toast.info(wasSelectedQueued ? '已取消排队' : '视频生成已取消')
     else toast.info('该视频任务已结束')
   } catch (error) {
     toast.error(error instanceof Error ? error.message : '取消视频生成失败，请重试')
@@ -7207,9 +7272,23 @@ const batchVideoVoicesByCard = computed(() => new Map(cards.value.flatMap(card =
   return names.length ? [[card.id, names] as const] : []
 })))
 const batchVideoAssetBindingCheck = ref({ checking: false, cardIds: [] as string[] })
+const pendingBatchVideoInfo = computed(() => resolvePendingBatchVideoCards(cards.value, {
+  activeCardIds: activeCardIds.value,
+  queuedCardIds: queuedCardIds.value,
+  processingCardIds: processingSegmentIds.value,
+  hasActiveRun: cardId => Boolean(videoRunForCard(episodeKey.value, cardId)),
+}))
+const pendingBatchVideoCards = computed(() => pendingBatchVideoInfo.value.pendingCards)
+const batchVideoButtonLabel = computed(() => resolveBatchVideoButtonLabel({
+  totalCards: cards.value.length,
+  pendingCount: pendingBatchVideoCards.value.length,
+  completedCount: officialVideoCount.value,
+  activeCount: pendingBatchVideoInfo.value.activeCount,
+}))
 const batchVideoBlocked = computed(() => {
   const blocked = new Set([...batchVideoVoicesByCard.value.keys(), ...batchVideoAssetBindingCheck.value.cardIds])
-  return cards.value.length > 0 && cards.value.every(card => blocked.has(card.id))
+  const targets = pendingBatchVideoCards.value
+  return targets.length > 0 && targets.every(card => blocked.has(card.id))
 })
 watch(
   () => episodeOpen.value && stage.value === 'production' ? {
@@ -7291,6 +7370,7 @@ function readyVideoCardIds(request: VideoGenerationRequest) {
   const warnings: string[] = []
   for (const card of episode.cards) {
     if (!requested.has(card.id)) continue
+    if (request.skipCompleted && officialScriptVideoUrl(card)) continue
     const task = taskIndex.get(card.id)
     const warning = task?.status === 'processing' || (!request.forceRegenerate && isVideoDeliveryRecovery(task))
       ? '' : videoMaterialWarning(card, project.assets, options, request.allowMissingReferences)
@@ -7340,15 +7420,31 @@ function openVideoRetry(request: VideoGenerationRequest, jobs = retryJobs(reques
   dialog.value = 'video-retry'
   return true
 }
-async function requestVideoGeneration(cardIds: string[], { allowMissingReferences = false, forceRegenerate = false } = {}) {
-  if (cardIds.some(id => activeCardIds.value.includes(id) || videoRunForCard(episodeKey.value, id))) return
+async function requestVideoGeneration(
+  cardIds: string[],
+  { allowMissingReferences = false, forceRegenerate = false, skipCompleted = false, useSceneBatch = false } = {},
+) {
+  let targetCardIds = cardIds
+  if (skipCompleted) {
+    const busyIds = new Set([...activeCardIds.value, ...queuedCardIds.value, ...processingSegmentIds.value])
+    const completedIds = new Set(cards.value.filter(card => officialScriptVideoUrl(card)).map(card => card.id))
+    targetCardIds = cardIds.filter(id => !busyIds.has(id) && !completedIds.has(id) && !videoRunForCard(episodeKey.value, id))
+    if (!targetCardIds.length) {
+      toast.info('本集未出片分镜均已在处理中或已全部生成成片。')
+      return
+    }
+  } else if (cardIds.some(id => activeCardIds.value.includes(id) || queuedCardIds.value.includes(id) || videoRunForCard(episodeKey.value, id))) {
+    return
+  }
   if (videoModelLoading.value || videoSelectionPending.value) { toast.info('正在读取视频模型，请稍后再试'); return }
   if (!navigator.onLine) { toast.info('联网后可生成视频'); return }
   const episode = currentEpisode.value
   const request: VideoGenerationRequest = {
-    projectId: currentProject.value.id, episodeId: episode.id, cardIds,
+    projectId: currentProject.value.id, episodeId: episode.id, cardIds: targetCardIds,
     durations: { ...episode.videoDurations }, promptMode: videoPromptMode.value, allowMissingReferences,
     ...(forceRegenerate && { forceRegenerate: true }),
+    ...(skipCompleted && { skipCompleted: true }),
+    ...(useSceneBatch && { useSceneBatch: true }),
   }
   const voiceReplacement = pendingAudioEdits(request.projectId)
   if (voiceReplacement) {
@@ -7427,6 +7523,7 @@ async function runVideoRequests(request: VideoGenerationRequest, approvedJobs?: 
     const current = videoEpisode(projectId, episodeId)
     const card = current?.cards.find(item => item.id === cardId)
     if (!current || !card) return
+    if (request.skipCompleted && officialScriptVideoUrl(card)) return
     const task = indexVideoTasksForGeneration(current.tasks).get(cardId)
     if (task?.status === 'processing') return
     if (task && isVideoDeliveryRecovery(task) && !request.forceRegenerate) {
@@ -7463,7 +7560,7 @@ async function runVideoRequests(request: VideoGenerationRequest, approvedJobs?: 
         finally { renewing = false }
       }, 30_000)
     }
-    if (request.cardIds.length > 1) {
+    if (request.useSceneBatch || request.cardIds.length > 1) {
       const current = videoEpisode(projectId, episodeId)
       const saved = projects.value.find(item => item.id === projectId)
       if (saved && current && current.modelConfigId && current.modelName && current.modelMaxDuration > 0) {
@@ -7480,6 +7577,7 @@ async function runVideoRequests(request: VideoGenerationRequest, approvedJobs?: 
         for (const id of request.cardIds) {
           const card = current.cards.find(item => item.id === id)
           if (!card) continue
+          if (request.skipCompleted && officialScriptVideoUrl(card)) continue
           const task = indexVideoTasksForGeneration(current.tasks).get(id)
           if (task?.status === 'processing') continue
           if (task && isVideoDeliveryRecovery(task) && !request.forceRegenerate) {
@@ -7511,12 +7609,18 @@ async function runVideoRequests(request: VideoGenerationRequest, approvedJobs?: 
           await recoverFailedVideo(projectId, episodeId, rTask)
         }
 
-        if (batchItems.length > 1) {
-          for (const item of batchItems) run.cardStatuses.set(item.cardId, 'generating')
+        if (batchItems.length >= (request.useSceneBatch ? 1 : 2)) {
+          for (const item of batchItems) run.cardStatuses.set(item.cardId, 'queued')
+          const earlyRefreshTimer = setTimeout(() => {
+            if (isSelectedEpisode(projectId, episodeId) && !run.controller.signal.aborted) requestActivityRefresh?.()
+          }, 600)
           try {
             const batchRes = await scriptVideoRequest<{
               startedCount: number
               queuedCount: number
+              skippedCompleted?: number
+              startedCardIds?: string[]
+              queuedCardIds?: string[]
             }>(`/projects/${projectId}/episodes/${episodeId}/video-batch`, 'POST', {
               requestId: run.id,
               configId: current.modelConfigId,
@@ -7524,19 +7628,32 @@ async function runVideoRequests(request: VideoGenerationRequest, approvedJobs?: 
               aspectRatio: effectiveVideoAspectRatio(current, saved),
               promptMode: request.promptMode,
               ...(request.allowMissingReferences && { allowMissingReferences: true }),
+              ...(request.skipCompleted && { skipCompleted: true }),
               items: batchItems,
             }, run.controller.signal)
             for (const item of batchItems) run.waitingToSubmit.delete(item.cardId)
-            if (batchRes.queuedCount > 0) {
-              toast.info(`已按场景智能排队：${batchRes.startedCount} 个场景首段并发生成中，${batchRes.queuedCount} 个同场景后续片段将在前段出片截尾帧后自动续抽`)
+            sharedActivity.value = mergeBatchResponseIntoActivity(sharedActivity.value, scope, batchRes)
+            if (batchRes.startedCount === 0 && batchRes.queuedCount === 0 && (batchRes.skippedCompleted ?? 0) > 0) {
+              toast.info('所选片段均已生成成片，已自动跳过。')
+            } else if (batchRes.queuedCount > 0) {
+              const skippedText = (batchRes.skippedCompleted ?? 0) > 0 ? `，已自动跳过 ${batchRes.skippedCompleted} 段已出片` : ''
+              toast.info(`已按场景智能排队：${batchRes.startedCount} 个场景首段并发生成中，${batchRes.queuedCount} 个同场景后续片段将在前段出片截尾帧后自动续抽${skippedText}`)
+            } else if ((batchRes.skippedCompleted ?? 0) > 0) {
+              toast.info(`已提交 ${batchRes.startedCount} 段未出片分镜，自动跳过 ${batchRes.skippedCompleted} 段已出片`)
             }
             await refreshVideoEpisodeAfterTaskUpdate(projectId, episodeId)
+            if (isSelectedEpisode(projectId, episodeId)) requestActivityRefresh?.()
           } finally {
+            clearTimeout(earlyRefreshTimer)
             for (const item of batchItems) {
               run.cardStatuses.delete(item.cardId)
               run.waitingToSubmit.delete(item.cardId)
             }
           }
+          if (needsApproval.length && canContinue()) openVideoRetry({ ...request, cardIds: needsApproval })
+          return
+        }
+        if (request.useSceneBatch) {
           if (needsApproval.length && canContinue()) openVideoRetry({ ...request, cardIds: needsApproval })
           return
         }
@@ -8478,7 +8595,13 @@ function saveCharacterVoiceAudio(
     if (!alive) return
     const current = project.assets.find(item => item.id === assetId)
     if (!current || !isVoiceAssetKind(current.kind)) throw new Error('资产已移除')
-    if (current.voiceProfile) {
+    const currentSubject = (current.subjectId?.trim() || current.assetIdentity?.split(/[｜|]/u, 1)[0]?.trim() || '')
+      .replace(/^subject-/u, '').normalize('NFKC').toLowerCase().replace(/\s+/gu, '')
+    const hasSharedSubjectVoice = !current.isCrowd && Boolean(currentSubject && project.assets.some(item =>
+      item.id !== current.id && !item.isCrowd && item.kind === current.kind
+      && (item.subjectId?.trim() || item.assetIdentity?.split(/[｜|]/u, 1)[0]?.trim() || '')
+        .replace(/^subject-/u, '').normalize('NFKC').toLowerCase().replace(/\s+/gu, '') === currentSubject))
+    if (current.voiceProfile || hasSharedSubjectVoice) {
       await saveProjectNow(project.id)
       const assetPath = `/projects/${encodeURIComponent(project.id)}/episodes/${encodeURIComponent(episodeId)}/assets/${encodeURIComponent(assetId)}`
       await scriptVideoRequest(`${assetPath}/voice`, 'PATCH', { field: 'voiceAudio', expected, value })
@@ -9043,7 +9166,7 @@ async function confirmAssetDeletion() {
     deletingAssets.value = false
   }
 }
-const sharedActivity = ref<{ scope: string; activeCardIds: string[]; queuedCardIds: string[] }>({ scope: '', activeCardIds: [], queuedCardIds: [] })
+const sharedActivity = ref<SharedEpisodeActivityState>(createEmptySharedEpisodeActivity())
 const activeCardIds = computed(() => sharedActivity.value.scope === episodeKey.value ? sharedActivity.value.activeCardIds : [])
 const queuedCardIds = computed(() => sharedActivity.value.scope === episodeKey.value ? sharedActivity.value.queuedCardIds : [])
 const frameEditor = useScriptVideoReferenceFrames(
@@ -9052,12 +9175,19 @@ const frameEditor = useScriptVideoReferenceFrames(
   () => {
     const card = selectedCard.value, episode = currentEpisode.value, project = currentProject.value
     if (!episodeOpen.value || stage.value !== 'production' || !card) return ''
-    return JSON.stringify(manualVideoReferenceChoices(card).map(choice => {
-      const source = choice.sourceEpisodeId ? project.episodes.find(item => item.id === choice.sourceEpisodeId) : episode
-      const sourceCard = source?.cards.find(item => item.id === choice.sourceCardId)
-      return [sourceCard?.title, sourceCard && officialScriptVideoUrl(sourceCard), sourceCard?.videoVersions,
-        source?.tasks.filter(task => task.cardId === choice.sourceCardId && task.status === 'completed').map(task => task.videoUrl)]
-    }))
+    const cardIdx = episode.cards.findIndex(item => item.id === card.id)
+    const epIdx = project.episodes.findIndex(item => item.id === episode.id)
+    const prevEpisode = epIdx > 0 ? project.episodes[epIdx - 1] : undefined
+    const predCard = cardIdx > 0 ? episode.cards[cardIdx - 1] : prevEpisode?.cards.at(-1)
+    return JSON.stringify([
+      predCard ? [predCard.id, officialScriptVideoUrl(predCard)] : null,
+      manualVideoReferenceChoices(card).map(choice => {
+        const source = choice.sourceEpisodeId ? project.episodes.find(item => item.id === choice.sourceEpisodeId) : episode
+        const sourceCard = source?.cards.find(item => item.id === choice.sourceCardId)
+        return [sourceCard?.title, sourceCard && officialScriptVideoUrl(sourceCard), sourceCard?.videoVersions,
+          source?.tasks.filter(task => task.cardId === choice.sourceCardId && task.status === 'completed').map(task => task.videoUrl)]
+      }),
+    ])
   },
   (projectId: string) => (writeStatus(projectId) || saveQueues.has(projectId)) ? saveProjectNow(projectId) : Promise.resolve(),
   (path, body, signal) => scriptVideoRequest(path, 'POST', body, signal),
@@ -9344,7 +9474,7 @@ watch(() => pageVisible.value && episodeOpen.value ? episodeKey.value : '', (sco
       const status = await scriptVideoRequest<unknown>(`/projects/${projectId}/episodes/${episodeId}/activity?refresh=background`, 'GET', undefined, signal)
       if (ctrl.signal.aborted || episodeKey.value !== scope || !isEpisodeActivity(status)) return
       if (status.voiceWork) projectVoices.accept(projectId, status.voiceWork)
-      sharedActivity.value = { scope, activeCardIds: status.activeCardIds, queuedCardIds: status.queuedCardIds || [] }
+      sharedActivity.value = buildSharedEpisodeActivity(scope, status)
       const episode = currentEpisode.value
       const bodyChanged = status.episodeRevision > (episode._episodeRevision ?? -1)
       const sharedChanged = status.revision > (sharedLoaded.get(projectId) ?? -1)
@@ -10116,6 +10246,12 @@ onBeforeUnmount(() => {
 .vp-rail-head .vp-rail-ready {
   color: var(--accent-text);
 }
+.vp-rail-head .vp-rail-generating {
+  color: #64d9ed;
+}
+.vp-rail-head .vp-rail-queued {
+  color: var(--warning, #f0b44c);
+}
 .vp-rail-actions :is(.btn, .vp-link) {
   flex-shrink: 0;
   min-height: 26px;
@@ -10224,6 +10360,13 @@ onBeforeUnmount(() => {
 .vp-segment-card[data-status='generating'] {
   --vp-segment-running-edge: #64d9ed;
   border-color: var(--vp-segment-running-edge);
+}
+.vp-segment-card[data-status='queued'] {
+  border-color: color-mix(in srgb, var(--warning, #f0b44c) 72%, transparent);
+}
+.vp-segment-card[data-status='queued'] .vp-segment-state {
+  color: #fde3a7;
+  font-weight: 600;
 }
 .vp-segment-edge-light {
   position: absolute;

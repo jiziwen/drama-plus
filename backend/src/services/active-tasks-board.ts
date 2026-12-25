@@ -257,7 +257,9 @@ export async function buildActiveTasksBoard(
           title: videoTitle,
           projectId: job.projectId, projectTitle: proj.title, episodeLabel, episodeId: job.episodeId, cardId: job.cardId ?? null,
           status: job.status === 'queued' ? 'queued' : 'running',
-          stage: job.status === 'queued' ? '等待提交视频任务' : '准备参考素材并提交上游',
+          stage: job.status === 'queued'
+            ? (job.videoWaitingForCardId ? '排队等待前序同场景出片截尾帧' : '排队等待提交视频任务')
+            : '准备参考素材并提交上游',
           provider: formatProviderLabel(job.videoProvider), model: job.videoModel || '默认模型',
           elapsedSec, progress: null, slow: job.status === 'running' && elapsedSec >= 180,
           upstreamId: job.id, startedAt: job.createdAt, owner: proj.ownerUsername || '系统',

@@ -1,7 +1,12 @@
 import { registerScriptVideoQueueRoutes } from './script-video-queue.js'
 import { registerScriptVideoSceneBatchRoutes } from './script-video-batch-handler.js'
 import { createSceneBatchCoordinator } from '../services/script-video-scene-batch.js'
-import type { selectNonBlackPanoramicTailTimestamp } from '../utils/video-blocking-frame.js'
+import {
+  AUTO_BLOCKING_FRAME_ID,
+  resolveAutoBlockingFrameInstruction,
+  selectNonBlackPanoramicTailTimestamp,
+} from '../utils/video-blocking-frame.js'
+import { areCardsSameSceneContinuation } from '../services/script-video-tail-blocking.js'
 import { registerScriptVideoProjectExportRoutes } from './script-video-project-export.js'
 import { registerScriptVideoPackImportRoutes } from './script-video-pack-import.js'
 import {
@@ -21,7 +26,7 @@ import { ProjectPlaybackMeter } from '../services/script-video-playback-duration
 import { listGalleryHomeMediaByScriptProject, resolveGalleryDramaForScriptProject, softDeleteGalleryForScriptProject } from './asset-gallery.js'
 import { Hono } from 'hono'
 import { randomUUID, createHash } from 'node:crypto'
-import { eq } from 'drizzle-orm'
+import { eq, inArray } from 'drizzle-orm'
 import { scriptVideoCharacterName, scriptVideoCharacterBase } from '../services/script-video-asset-identity.js'
 import { isAicostHost } from '../agents/openai-model.js'
 import { db, schema } from '../db/index.js'
@@ -657,6 +662,116 @@ export function createScriptVideoRoutes(
   const app = new Hono()
   const queue = store.queue
 
+  async function ensureAutoSameSceneBlockingFrame(
+    project: ScriptVideoProject,
+    episodeId: string,
+    cardId: string,
+  ): Promise<boolean> {
+    const episode = project.episodes.find(ep => ep.id === episodeId)
+    const card = episode?.cards.find((item: ScriptVideoCard) => item.id === cardId)
+    if (!episode || !card) return false
+    const adjacent = previousScriptVideoCard(project, episodeId, cardId)
+    if (!adjacent || adjacent.episode.id !== episodeId || !areCardsSameSceneContinuation(adjacent.card, card, project.assets)) return false
+    const predVideoUrl = scriptVideoReferenceSourceUrl(officialScriptVideoUrl(adjacent.card))
+    if (!predVideoUrl) return false
+    const settings = card.referenceFrameSettings
+    if (settings?.autoBlockingDismissed === predVideoUrl) return false
+    const existingAuto = settings?.frames?.[AUTO_BLOCKING_FRAME_ID]
+    if (existingAuto?.mode === 'manual' && existingAuto.videoUrl === predVideoUrl) {
+      const nextInstruction = resolveAutoBlockingFrameInstruction(existingAuto.instruction)
+      if (existingAuto.instruction === nextInstruction) return false
+      const upgraded = await store.mutateEpisode(project.id, episodeId, (record) => {
+        const liveEp = record.project.episodes.find(ep => ep.id === episodeId)
+        const liveCard = liveEp?.cards.find((item: ScriptVideoCard) => item.id === cardId)
+        if (!liveCard) return { result: null, recordChanged: false }
+        const liveSettings = liveCard.referenceFrameSettings
+        const liveAuto = liveSettings?.frames?.[AUTO_BLOCKING_FRAME_ID]
+        if (liveAuto?.mode !== 'manual' || liveAuto.videoUrl !== predVideoUrl) {
+          return { result: null, recordChanged: false }
+        }
+        const resolved = resolveAutoBlockingFrameInstruction(liveAuto.instruction)
+        if (liveAuto.instruction === resolved) return { result: liveSettings, recordChanged: false }
+        const nextSettings = {
+          ...liveSettings,
+          frames: {
+            ...(liveSettings?.frames ?? {}),
+            [AUTO_BLOCKING_FRAME_ID]: {
+              ...liveAuto,
+              instruction: resolved,
+            },
+          },
+        }
+        liveCard.referenceFrameSettings = nextSettings
+        return { result: nextSettings, recordChanged: true, documentChanged: true }
+      }, false)
+      if (upgraded) {
+        card.referenceFrameSettings = upgraded
+        return true
+      }
+      return false
+    }
+    if (!existingAuto && (settings?.tail || settings?.lighting || (settings?.frames && Object.keys(settings.frames).length > 0))) {
+      return false
+    }
+    const readable = await resolveStoredVideo(predVideoUrl).catch(() => null)
+    if (!readable) return false
+    const selectTail = dependencies.selectTailTimestamp ?? selectNonBlackPanoramicTailTimestamp
+    const picked = await selectTail(predVideoUrl, adjacent.card.duration)
+    if (!picked.imageUrl) return false
+    const autoFrame = {
+      mode: 'manual' as const,
+      videoUrl: predVideoUrl,
+      seconds: picked.seconds,
+      sourceCardId: adjacent.card.id,
+      instruction: resolveAutoBlockingFrameInstruction(existingAuto?.instruction),
+    }
+    const persisted = await store.mutateEpisode(project.id, episodeId, (record) => {
+      const liveEp = record.project.episodes.find(ep => ep.id === episodeId)
+      const liveCard = liveEp?.cards.find((item: ScriptVideoCard) => item.id === cardId)
+      if (!liveCard) return { result: null, recordChanged: false }
+      const liveSettings = liveCard.referenceFrameSettings
+      if (liveSettings?.autoBlockingDismissed === predVideoUrl) return { result: null, recordChanged: false }
+      const liveAuto = liveSettings?.frames?.[AUTO_BLOCKING_FRAME_ID]
+      if (liveAuto?.mode === 'manual' && liveAuto.videoUrl === predVideoUrl) {
+        const resolved = resolveAutoBlockingFrameInstruction(liveAuto.instruction)
+        if (liveAuto.instruction === resolved) return { result: liveSettings, recordChanged: false }
+        const upgradedSettings = {
+          ...liveSettings,
+          frames: {
+            ...(liveSettings?.frames ?? {}),
+            [AUTO_BLOCKING_FRAME_ID]: {
+              ...liveAuto,
+              instruction: resolved,
+            },
+          },
+        }
+        liveCard.referenceFrameSettings = upgradedSettings
+        return { result: upgradedSettings, recordChanged: true, documentChanged: true }
+      }
+      if (!liveAuto && (liveSettings?.tail || liveSettings?.lighting || (liveSettings?.frames && Object.keys(liveSettings.frames).length > 0))) {
+        return { result: null, recordChanged: false }
+      }
+      const nextSettings = {
+        ...liveSettings,
+        frames: {
+          ...(liveSettings?.frames ?? {}),
+          [AUTO_BLOCKING_FRAME_ID]: {
+            ...autoFrame,
+            instruction: resolveAutoBlockingFrameInstruction(liveAuto?.instruction ?? autoFrame.instruction),
+          },
+        },
+      }
+      delete nextSettings.autoBlockingDismissed
+      liveCard.referenceFrameSettings = nextSettings
+      return { result: nextSettings, recordChanged: true, documentChanged: true }
+    }, false)
+    if (persisted) {
+      card.referenceFrameSettings = persisted
+      return true
+    }
+    return false
+  }
+
   // Enforce group/user isolation across every /projects/:id and nested sub-route (queue, export, extraction, images, voice, video).
   const requireProjectAccess = async (c: any, next: () => Promise<void>) => {
     const id = c.req.param('id')
@@ -1145,7 +1260,32 @@ export function createScriptVideoRoutes(
       if (!background) await refreshEpisodeVideos(id, eid)
       const activity = await store.activity(id, eid)
       if (background) void refreshEpisodeVideos(id, eid, true)
-      const queuedCardIds = queue.list(id, eid).map(item => item.cardId)
+      const queuedSet = new Set<string>([
+        ...queue.list(id, eid).map(item => item.cardId),
+        ...sceneBatchCoordinator.listQueuedCardIds(id, eid),
+      ])
+      const taskIds = activity.jobs.flatMap(job =>
+        job.action === 'video' && typeof job.taskId === 'number' ? [job.taskId] : [],
+      )
+      const sysTaskStateById = new Map<number, { status: string | null; stage: string | null }>()
+      if (taskIds.length) {
+        const rows = db.select({
+          id: schema.sysTask.id,
+          status: schema.sysTask.status,
+          stage: schema.sysTask.stage,
+        }).from(schema.sysTask).where(inArray(schema.sysTask.id, taskIds)).all()
+        for (const row of rows) sysTaskStateById.set(row.id, { status: row.status, stage: row.stage })
+      }
+      for (const job of activity.jobs) {
+        if (job.action !== 'video' || !job.cardId) continue
+        if (typeof job.taskId === 'number') {
+          const st = sysTaskStateById.get(job.taskId)
+          if (st && (st.status === 'pending' || st.stage === 'queued')) queuedSet.add(job.cardId)
+        } else if (job.status === 'queued' && !videoSubmissions.has(job.id)) {
+          queuedSet.add(job.cardId)
+        }
+      }
+      const queuedCardIds = [...queuedSet]
       return success(c, { ...activity, voiceWork: voiceWork.snapshot(id), queuedCardIds, activeCardIds: [...new Set([...activity.activeCardIds, ...queuedCardIds])] })
     } catch (e) { return respondError(c, e) }
   })
@@ -1344,6 +1484,7 @@ export function createScriptVideoRoutes(
       const adjacentCandidate = !selectedOnly && previousEntry
         ? await playableSource(sourceVersions(previousEntry).map(url => sourceInfo(previousEntry.card.id, url)))
         : undefined
+      if (!seek) await ensureAutoSameSceneBlockingFrame(project, episodeId, cardId)
       const plans = planScriptVideoLighting(project, episodeId)[cardId] || []
       const tailChoice = card.referenceFrameSettings?.tail
       const selectedTail = manualScriptVideoContinuationSource(project, episodeId, cardId, tailChoice)
@@ -2478,12 +2619,13 @@ export function createScriptVideoRoutes(
         const session = scriptVideoSession(c.req.header(SESSION_HEADER))
         if (body.requestId !== undefined && !isVideoRequestId(body.requestId))
           throw new ScriptVideoStoreError('视频请求标识无效')
-        const snapshot = await store.episodeSnapshot(id, episodeId)
+        const snapshot = await store.episodeSnapshot(id, episodeId, true)
         const active = (job: ScriptVideoJob) => job.action === 'video' && job.episodeId === episodeId && job.cardId === cardId &&
           (job.status === 'queued' || job.status === 'running')
         const rejectActive = () => new ScriptVideoStoreError('此分镜已有视频任务正在提交或处理中', 409, 'VIDEO_ACTIVE')
         queue.assertCanSubmit(id, episodeId, cardId, session, body.requestId)
         if (snapshot.jobs.some(active)) throw rejectActive()
+        await ensureAutoSameSceneBlockingFrame(snapshot.project, episodeId, cardId)
         const rejected = await Promise.all(snapshot.jobs.filter(job =>
           job.episodeId === episodeId && job.cardId === cardId && job.status === 'failed' && job.code === 'SUBMISSION_UNKNOWN' && job.taskId,
         ).map(async job => ({ job, state: await dependencies.getScriptVideoGeneration(job.taskId!).catch(() => null) })))
@@ -2790,7 +2932,7 @@ export function createScriptVideoRoutes(
           documentChanged: targets.length > 0,
         }
       })
-      sceneBatchCoordinator.onEpisodeCanceled(id, episodeId)
+      sceneBatchCoordinator.onEpisodeCanceled(id, episodeId, canceled.map(item => item.jobId))
       const confirmed = (await Promise.all(canceled.flatMap(task =>
         !task.stopped && task.taskId ? [cancelDispatchedVideoTask(task.taskId).then(stopped => stopped ? task.jobId : undefined)] : [],
       ))).filter(Boolean)

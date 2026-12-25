@@ -571,7 +571,7 @@
             class="sv-button sv-quiet"
             :disabled="cancelingVideo"
             @click="$emit('cancel-video')"
-          >{{ cancelingVideo ? '正在取消…' : '取消生成' }}</button>
+          >{{ cancelingVideo ? '正在取消…' : queued ? '取消排队' : '取消生成' }}</button>
           <template v-else>
             <button
               v-if="videoFailure?.canRecover"
@@ -590,7 +590,7 @@
               :aria-describedby="actionWarnings.length ? actionWarningId : undefined"
               @click="$emit('generate')"
             >
-              {{ isGenerating ? '正在生成视频…' : videoFailure?.canRecover ? '查询原任务' : '生成视频' }}
+              {{ queued ? '排队中…' : isGenerating ? '正在生成视频…' : videoFailure?.canRecover ? '查询原任务' : '生成视频' }}
               <span>↗</span>
             </button>
           </template>
@@ -836,6 +836,7 @@ const props = withDefaults(
     uploadingPromptMedia?: 'image' | 'audio'
     uploadingCardVideo?: boolean
     running?: boolean
+    queued?: boolean
     canCancelVideo?: boolean
     cancelingVideo?: boolean
     recoveringVideoDelivery?: boolean
@@ -853,7 +854,7 @@ const props = withDefaults(
       instruction: string,
     ) => Promise<ScriptVideoRevisionCandidate>
   }>(),
-  { running: false, videoVersions: () => [] },
+  { running: false, queued: false, videoVersions: () => [] },
 )
 const emit = defineEmits<{
   update: [card: PreviewCard]
@@ -1033,6 +1034,8 @@ const finalPromptModalParts = computed<Array<{ text: string; kind?: string; medi
       assetKind: 'audio',
     })
   }
+  const aliasMediaByToken = new Map<string, { assetId: string; media: FinalPromptModalMedia }>()
+  const ambiguousModalAliases = new Set<string>()
   for (const asset of props.assets) {
     if (!asset.name) continue
     const kind = asset.kind !== 'audio' && isScriptVideoPromptUpload(asset) ? 'reference' : (asset.kind || 'prop')
@@ -1040,10 +1043,6 @@ const finalPromptModalParts = computed<Array<{ text: string; kind?: string; medi
       ? { mediaKind: 'audio', url: asset.voiceAudio?.url ?? '', label: `@${asset.name}`, assetKind: 'audio' }
       : { mediaKind: 'image', url: asset.image, label: `@${asset.name}`, assetKind: kind }
     if (!byToken.has('@' + asset.name)) byToken.set('@' + asset.name, media)
-    for (const alias of asset.aliases ?? []) {
-      const trimmed = alias.trim()
-      if (trimmed && !byToken.has('@' + trimmed)) byToken.set('@' + trimmed, media)
-    }
     if ((asset.kind === 'character' || asset.kind === 'creature') && asset.voiceAudio?.url && !byToken.has(`@音色[${asset.name}]`)) {
       byToken.set(`@音色[${asset.name}]`, {
         mediaKind: 'audio',
@@ -1052,6 +1051,28 @@ const finalPromptModalParts = computed<Array<{ text: string; kind?: string; medi
         assetKind: 'audio',
       })
     }
+  }
+  for (const asset of props.assets) {
+    if (!asset.name || !asset.aliases?.length) continue
+    const kind = asset.kind !== 'audio' && isScriptVideoPromptUpload(asset) ? 'reference' : (asset.kind || 'prop')
+    const media: FinalPromptModalMedia = kind === 'audio'
+      ? { mediaKind: 'audio', url: asset.voiceAudio?.url ?? '', label: `@${asset.name}`, assetKind: 'audio' }
+      : { mediaKind: 'image', url: asset.image, label: `@${asset.name}`, assetKind: kind }
+    for (const rawAlias of asset.aliases) {
+      const trimmed = rawAlias?.trim()
+      if (!trimmed) continue
+      const variants = trimmed.normalize('NFKC') !== trimmed ? [trimmed, trimmed.normalize('NFKC')] : [trimmed]
+      for (const variant of variants) {
+        const token = '@' + variant
+        if (byToken.has(token)) continue
+        const prev = aliasMediaByToken.get(token)
+        if (prev && prev.assetId !== asset.id) ambiguousModalAliases.add(token)
+        else aliasMediaByToken.set(token, { assetId: asset.id, media })
+      }
+    }
+  }
+  for (const [token, entry] of aliasMediaByToken) {
+    if (!ambiguousModalAliases.has(token) && !byToken.has(token)) byToken.set(token, entry.media)
   }
   if (!byToken.size) return [{ text }]
   const patterns = [...byToken.keys()].sort((a, b) => b.length - a.length).map(token => {
@@ -1566,6 +1587,7 @@ const mentionOptions = computed(() => {
       assetId: asset.id,
       label: asset.name,
       value: asset.name,
+      ...(asset.aliases?.length ? { aliases: asset.aliases } : {}),
       replaceBase: asset.assetIdentity?.split(/[｜|]/u, 1)[0]?.trim() || undefined,
       kind: isScriptVideoPromptUpload(asset) ? 'reference' : asset.kind,
       group: assetKindLabel(asset),
@@ -1821,10 +1843,30 @@ const finalReferenceMatcher = computed(() => {
     if (option.previewOnly || byToken.has('@' + option.value)) continue
     byToken.set('@' + option.value, option.id)
   }
+  const aliasByToken = new Map<string, string>()
+  const ambiguousAliases = new Set<string>()
+  for (const option of promptDisplayOptions.value) {
+    if (option.previewOnly || !('aliases' in option) || !Array.isArray(option.aliases) || !option.aliases.length) continue
+    for (const rawAlias of option.aliases) {
+      const trimmed = typeof rawAlias === 'string' ? rawAlias.trim() : ''
+      if (!trimmed) continue
+      const variants = trimmed.normalize('NFKC') !== trimmed ? [trimmed, trimmed.normalize('NFKC')] : [trimmed]
+      for (const variant of variants) {
+        const token = '@' + variant
+        if (byToken.has(token)) continue
+        const prev = aliasByToken.get(token)
+        if (prev && prev !== option.id) ambiguousAliases.add(token)
+        else aliasByToken.set(token, option.id)
+      }
+    }
+  }
+  for (const [token, id] of aliasByToken) {
+    if (!ambiguousAliases.has(token) && !byToken.has(token)) byToken.set(token, id)
+  }
   const patterns = [...byToken.keys()].sort((a, b) => b.length - a.length).map(token => {
     const prefix = token.startsWith('@') ? '(?<![A-Za-z0-9_.-])' : '(?<!@)'
     const suffix = /\d$/u.test(token) ? '(?!\\d)'
-      : /[A-Za-z0-9_-]$/u.test(token) ? '(?![A-Za-z0-9_-])' : ''
+      : token.startsWith('@') || /[A-Za-z0-9_-]$/u.test(token) ? '(?![A-Za-z0-9_-])' : ''
     return prefix + token.replace(/[.*+?^${}()|[\]\\]/gu, '\\$&') + suffix
   })
   return { byToken, matcher: patterns.length ? new RegExp(patterns.join('|'), 'gu') : undefined }
